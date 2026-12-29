@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ТЕЛЕЖКА PRO — интеллектуальная система мониторинга тележек</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<style>
+:root{
+  --bg:#071019;--panel:#0b1622;--panel2:#101f2d;--line:#1c3242;--text:#edf5f7;--muted:#8fa5b2;
+  --green:#16c784;--yellow:#f3b33d;--red:#ef5a5a;--cyan:#35c7d5;--blue:#66a8ff;--shadow:0 18px 50px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 20% -10%,#133149 0,#071019 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{height:100vh;display:grid;grid-template-columns:84px 1fr;grid-template-rows:72px 1fr}
+.sidebar{grid-row:1/3;background:#061019;border-right:1px solid #142738;display:flex;flex-direction:column;align-items:center;padding:16px 10px;gap:12px;z-index:1000}
+.logoMark{width:48px;height:48px;border:1px solid #1d3a4e;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#0e2638,#07121d);box-shadow:var(--shadow);font-weight:900;color:#39d0a0}
+.navBtn{width:52px;height:52px;border:0;border-radius:15px;background:transparent;color:#7892a1;font-size:22px;display:grid;place-items:center;transition:.2s}.navBtn:hover,.navBtn.active{background:#112331;color:#fff}.navSpacer{flex:1}
+.topbar{grid-column:2;background:rgba(7,16,25,.88);backdrop-filter:blur(18px);border-bottom:1px solid #142738;display:flex;align-items:center;padding:0 22px;gap:18px;z-index:999}
+.brand{display:flex;align-items:center;gap:12px;min-width:275px}.brand strong{font-size:20px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px;text-transform:uppercase;letter-spacing:1.1px}
+.statusDot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(22,199,132,.11)}
+.topActions{margin-left:auto;display:flex;gap:10px;align-items:center}.pill{border:1px solid #1d3445;background:#0d1a25;color:#dce8ec;padding:9px 12px;border-radius:12px}.pill strong{color:#fff}.seg{display:flex;background:#0c1924;border:1px solid #1b3243;border-radius:12px;padding:3px}.seg button{border:0;background:transparent;color:#7995a5;padding:7px 10px;border-radius:9px;font-size:12px}.seg button.active{background:#173248;color:#fff}
+.main{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) 355px;min-height:0}
+.mapWrap{position:relative;min-width:0;overflow:hidden}.map{position:absolute;inset:0;background:#0d1821}.leaflet-container{background:#0d1821}.leaflet-control-attribution{font-size:9px!important}.site-tooltip{background:#071019!important;color:#fff!important;border:1px solid #23506a!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;font-weight:800!important;padding:6px 9px!important}.site-tooltip:before{border-top-color:#23506a!important}
+.mapTint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,9,15,.05),rgba(3,9,15,.12));z-index:400}
+.kpiRow{position:absolute;left:18px;right:18px;top:18px;display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;z-index:500;pointer-events:none}.kpi{pointer-events:auto;background:rgba(7,17,26,.86);backdrop-filter:blur(12px);border:1px solid #1b3344;border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}.kpi .label{color:#8aa0ad;font-size:11px;text-transform:uppercase;letter-spacing:.8px}.kpi .value{font-size:25px;font-weight:800;margin-top:3px}.kpi .hint{font-size:11px;color:#6f8797;margin-top:2px}.vGreen{color:var(--green)}.vYellow{color:var(--yellow)}.vRed{color:var(--red)}
+.mapToolbar{position:absolute;left:18px;bottom:18px;z-index:500;display:flex;gap:8px;flex-wrap:wrap;max-width:72%}.mapToolbar button,.mapToolbar label{border:1px solid #1d394b;background:rgba(7,17,26,.9);color:#dce8ec;padding:10px 12px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.22);font-size:12px}.mapToolbar button.primary{border-color:#154d42;background:#0e3b32;color:#b8ffe6}.mapToolbar button.danger{border-color:#6c2e33;background:#3b181d;color:#ffd5d8}.mapToolbar input{display:none}
+.rightPanel{background:#08131d;border-left:1px solid #142738;display:flex;flex-direction:column;min-height:0}.tabs{display:flex;padding:12px;border-bottom:1px solid #142738;gap:6px}.tab{flex:1;border:0;background:transparent;color:#6f8797;padding:10px;border-radius:10px;font-size:12px}.tab.active{background:#122636;color:#fff}.panelScroll{overflow:auto;padding:14px;min-height:0}.sectionTitle{display:flex;align-items:center;justify-content:space-between;margin:4px 0 10px}.sectionTitle h3{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.7px}.sectionTitle span{font-size:11px;color:#718a99}
+.alert{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:#0e1b27;border:1px solid #1a3142;border-radius:14px;padding:11px;margin-bottom:8px}.alert .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}.alert.red .ico{background:rgba(239,90,90,.13);color:var(--red)}.alert.yellow .ico{background:rgba(243,179,61,.13);color:var(--yellow)}.alert.green .ico{background:rgba(22,199,132,.13);color:var(--green)}.alert strong{font-size:12px;display:block}.alert small{font-size:10px;color:#718796}.alert time{font-size:10px;color:#5d7382}
+.cartCard{background:linear-gradient(180deg,#0f1e2a,#0a1721);border:1px solid #1d3546;border-radius:18px;padding:15px;margin-bottom:14px}.cartHead{display:flex;justify-content:space-between;gap:10px;align-items:center}.cartId{font-size:17px;font-weight:800}.badge{font-size:10px;padding:5px 8px;border-radius:999px;font-weight:800;letter-spacing:.5px}.badge.green{color:#aaffd8;background:rgba(22,199,132,.12)}.badge.yellow{color:#ffe0a0;background:rgba(243,179,61,.12)}.badge.red{color:#ffc0c0;background:rgba(239,90,90,.13)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.metric{border:1px solid #183042;background:#0b1924;border-radius:12px;padding:9px}.metric span{font-size:10px;color:#6e8796;display:block}.metric b{font-size:12px}.battery{height:6px;border-radius:5px;background:#18303d;overflow:hidden;margin-top:5px}.battery i{display:block;height:100%;background:var(--green)}
+.productCard{border:1px solid #1b3446;background:#0c1a25;border-radius:14px;padding:12px;margin-bottom:9px}.productCard .pTop{display:flex;justify-content:space-between;gap:10px}.productCard h4{margin:0;font-size:13px}.productCard p{margin:6px 0 0;color:#7e95a4;font-size:11px;line-height:1.45}.priceTag{font-size:10px;color:#8ad9c1;background:#103229;border-radius:8px;padding:4px 6px;height:max-content}
+.settings{display:grid;gap:10px}.field label{font-size:10px;color:#7690a0;display:block;margin-bottom:5px}.field input,.field select{width:100%;background:#0d1b26;border:1px solid #1b3445;border-radius:10px;color:#eaf1f4;padding:9px}.saveBtn{border:0;background:#1d8f72;color:white;border-radius:11px;padding:10px;font-weight:700}.note{font-size:10px;color:#6c8594;line-height:1.5}
+.custom-marker{background:transparent;border:none}.cart-dot{width:18px;height:18px;border:3px solid rgba(255,255,255,.8);border-radius:50%;box-shadow:0 3px 10px rgba(0,0,0,.35);position:relative}.cart-dot.green{background:var(--green)}.cart-dot.yellow{background:var(--yellow)}.cart-dot.red{background:var(--red)}.cart-dot.selected:after{content:"";position:absolute;inset:-8px;border:2px solid #fff;border-radius:50%;opacity:.8}.cart-dot.alerting{animation:pulse 1.5s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,90,90,.65)}70%{box-shadow:0 0 0 16px rgba(239,90,90,0)}100%{box-shadow:0 0 0 0 rgba(239,90,90,0)}}
+.schematic{position:absolute;inset:0;background:#111b24;display:none;overflow:hidden}.schematic.show{display:block}.schematic:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#172633 1px,transparent 1px),linear-gradient(90deg,#172633 1px,transparent 1px);background-size:40px 40px;opacity:.5}.mall{position:absolute;left:30%;top:29%;width:38%;height:33%;border-radius:18px;background:#1b2b38;border:1px solid #284456;box-shadow:inset 0 0 60px rgba(56,124,155,.1)}.mall:after{content:"ТОРГОВЫЙ ЦЕНТР";position:absolute;inset:0;display:grid;place-items:center;color:#496779;font-weight:800;letter-spacing:2px}.zoneRing{position:absolute;border-radius:28px;pointer-events:none}.zoneGreen{left:21%;top:17%;width:56%;height:56%;border:3px solid rgba(22,199,132,.65)}.zoneYellow{left:17%;top:13%;width:64%;height:64%;border:3px solid rgba(243,179,61,.65)}.zoneRed{left:12%;top:8%;width:74%;height:74%;border:3px solid rgba(239,90,90,.7)}
+.toast{position:absolute;right:18px;top:98px;z-index:800;background:#32171a;border:1px solid #6f3037;border-radius:14px;padding:12px 14px;width:300px;box-shadow:var(--shadow);transform:translateY(-20px);opacity:0;pointer-events:none;transition:.25s}.toast.show{transform:none;opacity:1}.toast b{color:#ffd4d7;font-size:12px}.toast p{color:#b8999c;font-size:11px;margin:5px 0 0}
+
+.statusStrip{position:absolute;left:18px;top:116px;z-index:500;display:flex;gap:7px;flex-wrap:wrap;max-width:75%}.sysFlag{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;border:1px solid #1f3b4c;background:rgba(7,17,26,.88);font-size:10px;color:#b9c9d1;box-shadow:0 8px 18px rgba(0,0,0,.16)}.sysFlag i{width:7px;height:7px;border-radius:50%;display:block}.sysFlag.ok i{background:var(--green);box-shadow:0 0 8px rgba(22,199,132,.6)}.sysFlag.warn i{background:var(--yellow)}.sysFlag.bad i{background:var(--red)}
+.operatorBox{border:1px solid #214052;background:linear-gradient(180deg,#0e1f2c,#0a1822);border-radius:16px;padding:13px;margin-bottom:12px}.operatorBox h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.6px}.recLine{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid #18303f}.recLine:first-of-type{border-top:0}.recLine .num{width:22px;height:22px;border-radius:7px;background:#153246;color:#9fd7ef;display:grid;place-items:center;font-size:10px;font-weight:800;flex:0 0 auto}.recLine b{display:block;font-size:11px}.recLine small{color:#78909e;font-size:10px;line-height:1.35}.actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.actionBtn{border:1px solid #234154;background:#0d1d29;color:#dce9ee;border-radius:10px;padding:9px 8px;font-size:10px;text-align:left}.actionBtn:hover{background:#143044}.actionBtn.primary{border-color:#17684f;background:#10372d;color:#b8ffe4}.actionBtn.danger{border-color:#70343a;background:#34191d;color:#ffd0d4}.flagRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.miniFlag{font-size:9px;padding:5px 7px;border-radius:999px;border:1px solid #214052;background:#0c1a24;color:#95aab5}.miniFlag.ok{color:#9ef0cf;border-color:#1f5a48}.miniFlag.warn{color:#ffd995;border-color:#6b5424}.miniFlag.bad{color:#ffc0c0;border-color:#6c3438}.moveHandleLabel{background:#0b1822!important;color:#eaf4f7!important;border:1px solid #2d566c!important;border-radius:10px!important;padding:5px 8px!important;font-size:10px!important;box-shadow:0 8px 18px rgba(0,0,0,.3)!important}.moveHandleLabel:before{border-top-color:#2d566c!important}.cart-dot.watched:before{content:'★';position:absolute;left:14px;top:-11px;color:#ffd765;font-size:11px;text-shadow:0 1px 4px #000}.incidentState{margin-top:10px;padding:9px 10px;border:1px solid #213b4b;border-radius:10px;background:#0a1721;font-size:10px;color:#89a1ae}.incidentState b{color:#e9f3f6}.mapMoveHint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:600;background:rgba(6,15,23,.94);border:1px solid #2b5368;padding:9px 12px;border-radius:12px;color:#c9dae2;font-size:11px;display:none;box-shadow:var(--shadow)}.mapMoveHint.show{display:block}
+@media(max-width:1050px){.main{grid-template-columns:1fr}.rightPanel{display:none}.kpiRow{grid-template-columns:repeat(2,1fr);right:14px}.sidebar{display:none}.app{grid-template-columns:1fr}.topbar{grid-column:1}.main{grid-column:1}.brand{min-width:auto}.topActions .pill:nth-child(1){display:none}}
+
+.editHint{margin-top:10px;padding:11px 12px;border:1px solid #244052;background:#0c1821;border-radius:12px;color:#9fb4c1;font-size:11px;line-height:1.45}
+.editHint b{color:#dce9f0}.coordMini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.coordBox{background:#09131b;border:1px solid #203846;border-radius:10px;padding:8px 9px}.coordBox span{display:block;color:#678393;font-size:9px;text-transform:uppercase;letter-spacing:.7px}.coordBox b{display:block;margin-top:3px;font-size:11px;color:#d9e7ee;font-variant-numeric:tabular-nums}.zoneBtn.active{border-color:#19c98a!important;color:#6af0bd!important;box-shadow:0 0 0 1px rgba(25,201,138,.15) inset}.leaflet-marker-icon.zone-center-handle{filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}.radius-handle{width:16px;height:16px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+</style>
+
+<style id="aliproject-back-button-style">
+.aliproject-back-to-developments{
+  position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,154,91,.38);
+  background:rgba(8,12,20,.82);color:#e1b06d;text-decoration:none;
+  font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 12px 34px rgba(0,0,0,.28);backdrop-filter:blur(10px);
+}
+.aliproject-back-to-developments:hover{background:#c99a5b;color:#111;}
+@media(max-width:640px){.aliproject-back-to-developments{left:10px;bottom:10px;min-height:34px;padding:0 11px;font-size:11px;}}
+</style>
+
+
+<style id="aliproject-back-site-style">
+.aliproject-back-site{
+ position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+ min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,154,91,.40);
+ background:rgba(8,12,20,.86);color:#e1b06d;text-decoration:none;font:800 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-shadow:0 12px 34px rgba(0,0,0,.30);backdrop-filter:blur(10px)
+}
+.aliproject-back-site:hover{background:#c99a5b;color:#111}
+@media(max-width:640px){.aliproject-back-site{left:10px;bottom:10px;min-height:34px;padding:0 11px;font-size:11px}}
+</style>
+
+</head>
+<body>
+<a class="aliproject-back-site" href="index.html?catalog=developments#developments">← На сайт</a>
+<a class="aliproject-back-to-developments" href="index.html?catalog=developments#developments">← К списку разработок</a>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logoMark">CG</div>
+    <button class="navBtn active" title="Карта">⌖</button>
+    <button class="navBtn" title="Тележки">🛒</button>
+    <button class="navBtn" title="События">⚠</button>
+    <button class="navBtn" title="Аналитика">▥</button>
+    <button class="navBtn" title="Отчёты">≡</button>
+    <div class="navSpacer"></div>
+    <button class="navBtn" title="Настройки">⚙</button>
+  </aside>
+
+  <header class="topbar">
+    <div class="brand"><span class="statusDot"></span><div><strong>ТЕЛЕЖКА PRO</strong><small>Интеллектуальная система мониторинга парка тележек</small></div></div>
+    <div class="pill">Объект: <strong>ТЦ «Демо»</strong></div>
+    <div class="topActions"><div class="pill">Связь: <strong style="color:var(--green)">онлайн</strong></div><div class="pill" id="clock">--:--:--</div></div>
+  </header>
+
+  <main class="main">
+    <section class="mapWrap">
+      <div id="map" class="map"></div>
+      <div id="schematic" class="schematic"><div class="zoneRing zoneRed"></div><div class="zoneRing zoneYellow"></div><div class="zoneRing zoneGreen"></div><div class="mall"></div></div>
+      <div class="mapTint"></div>
+
+      <div class="kpiRow">
+        <div class="kpi"><div class="label">Всего тележек</div><div class="value" id="kTotal">50</div><div class="hint">парк объекта</div></div>
+        <div class="kpi"><div class="label">Зелёная зона</div><div class="value vGreen" id="kGreen">42</div><div class="hint">в пределах территории</div></div>
+        <div class="kpi"><div class="label">Жёлтая зона</div><div class="value vYellow" id="kYellow">5</div><div class="hint">повышенный контроль</div></div>
+        <div class="kpi"><div class="label">Красная зона</div><div class="value vRed" id="kRed">3</div><div class="hint">требуется внимание</div></div>
+      </div>
+      <div class="statusStrip">
+        <div class="sysFlag ok"><i></i>Шлюз LoRaWAN: онлайн</div>
+        <div class="sysFlag ok"><i></i>GNSS: доступен</div>
+        <div class="sysFlag ok"><i></i>Геозоны: активны</div>
+        <div class="sysFlag ok"><i></i>Тревоги: включены</div>
+        <div class="sysFlag warn"><i></i>Под наблюдением: <b id="watchCount">0</b></div>
+      </div>
+      <div class="mapMoveHint" id="moveHint">Перетащите крупный маркер центра в любую сторону — весь контур переместится вместе.</div>
+
+      <div class="mapToolbar">
+        <button class="primary" id="incidentBtn">▶ Демонстрация инцидента</button>
+        <button id="viewMap">Карта OSM</button><button id="viewScheme">Схема</button>
+        <button class="danger" id="resetBtn">Восстановить состояние</button>
+      </div>
+      <div class="toast" id="toast"><b>🚨 Критическое событие</b><p id="toastText"></p></div>
+    </section>
+
+    <aside class="rightPanel">
+      <div class="tabs"><button class="tab active" data-tab="monitor">Мониторинг</button><button class="tab" data-tab="operator">Оператор</button><button class="tab" data-tab="products">PRO</button><button class="tab" data-tab="settings">Карта</button></div>
+      <div class="panelScroll" id="tabMonitor">
+        <div class="cartCard" id="cartCard"></div>
+        <div class="sectionTitle"><h3>Последние события</h3><span>в реальном времени</span></div>
+        <div id="events"></div>
+      </div>
+      <div class="panelScroll" id="tabOperator" style="display:none">
+        <div class="sectionTitle"><h3>Центр действий оператора</h3><span>рекомендации по событиям</span></div>
+        <div class="operatorBox" id="operatorBox"></div>
+        <div class="sectionTitle"><h3>Контрольные признаки</h3><span>PRO-мониторинг</span></div>
+        <div class="productCard"><p><b>Периметр:</b> зелёная / жёлтая / красная зоны.<br><b>Связь:</b> LoRaWAN, RSSI, SNR, последний пакет.<br><b>Позиционирование:</b> GNSS, расстояние и направление.<br><b>Состояние:</b> движение, стоянка, батарея, снятие датчика.<br><b>Инцидент:</b> подтверждение, наблюдение, действия охраны, возврат.</p></div>
+        <div class="sectionTitle"><h3>Журнал действий</h3><span>оперативная фиксация</span></div>
+        <div id="actionLog"></div>
+      </div>
+      <div class="panelScroll" id="tabProducts" style="display:none">
+        <div class="sectionTitle"><h3>ТЕЛЕЖКА PRO</h3><span>максимальная комплектация</span></div>
+        <div class="productCard"><div class="pTop"><h4>Контроль периметра</h4><span class="priceTag">АКТИВЕН</span></div><p>Трёхуровневая геозона, раннее предупреждение, критический выход и возможность интеграции с блокируемым колесом.</p></div>
+        <div class="productCard"><div class="pTop"><h4>Трекинг и телеметрия</h4><span class="priceTag">АКТИВЕН</span></div><p>GNSS + акселерометр + LoRaWAN: координаты, движение, история маршрута, батарея, RSSI/SNR, последний пакет.</p></div>
+        <div class="productCard"><div class="pTop"><h4>Оператор и инциденты</h4><span class="priceTag">PRO</span></div><p>Рекомендованные действия, наблюдение за выбранными тележками, подтверждение тревог, журнал действий, возврат объекта в норму.</p></div>
+        <div class="productCard"><div class="pTop"><h4>Аналитика парка</h4><span class="priceTag">PRO</span></div><p>Состояние 50 тележек, зоны риска, тенденции, события, контроль связи и подготовка к тепловым картам и отчётности.</p></div>
+        <div class="sectionTitle"><h3>Логика энергосбережения</h3><span>по событиям</span></div>
+        <div class="productCard"><p><b>Стоянка:</b> GPS спит, работает акселерометр.<br><b>Движение:</b> устройство просыпается.<br><b>Жёлтая зона:</b> повышается частота телеметрии.<br><b>Красная зона:</b> GNSS + LoRaWAN работают чаще, формируется тревога.</p></div>
+      </div>
+      <div class="panelScroll" id="tabSettings" style="display:none">
+        <div class="sectionTitle"><h3>Настройка зон</h3><span>перетаскиванием на карте</span></div>
+        <div class="settings">
+          <div class="field"><label>Название объекта</label><input id="siteName" value="ТЦ «Демо»"></div>
+          <button class="saveBtn zoneBtn" id="editZones">✥ Настроить зоны на карте</button>
+          <button class="saveBtn" id="moveByClick">⌖ Переместить весь контур</button>
+          <div class="editHint"><b>Как настроить:</b> включите режим и перетащите крупный центральный маркер в любую сторону — все три контура перемещаются вместе. Либо нажмите «Переместить весь контур» и укажите новую точку на карте. Цветные маркеры на границах меняют радиусы зон.</div>
+          <div class="coordMini"><div class="coordBox"><span>Широта центра</span><b id="latRead">43.502236</b></div><div class="coordBox"><span>Долгота центра</span><b id="lngRead">43.620418</b></div></div>
+          <div class="field"><label>Зелёная зона, м</label><input id="rGreen" type="number" value="82"></div>
+          <div class="field"><label>Жёлтая зона, м</label><input id="rYellow" type="number" value="120"></div>
+          <div class="field"><label>Красная граница, м</label><input id="rRed" type="number" value="165"></div>
+          <button id="fitZones">Показать все зоны</button>
+          <button class="saveBtn" id="applyMap">Применить радиусы</button>
+          <div class="note">Зелёная зона охватывает сам торговый центр и парковки. Жёлтая — зона внимания. Красная — внешний контрольный периметр.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let center=[43.502236,43.620418], radii={g:82,y:120,r:165};
+let carts=[], markers=new Map(), selectedId=27, eventLog=[], actionLog=[], zoneLayers=[], radiusHandles=[], watched=new Set();
+let editMode=false, clickMoveMode=false, siteMarker;
+let map=L.map('map',{zoomControl:false,attributionControl:true}).setView(center,19);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap'}).addTo(map);
+const centerIcon=L.divIcon({className:'zone-center-handle',html:'<div style="width:34px;height:34px;background:#16c784;border:4px solid white;border-radius:50%;box-shadow:0 0 0 7px rgba(22,199,132,.18),0 8px 20px rgba(0,0,0,.35);display:grid;place-items:center;color:#072017;font-size:18px;font-weight:900">↔</div>',iconSize:[34,34],iconAnchor:[17,17]});
+siteMarker=L.marker(center,{icon:centerIcon,draggable:false,zIndexOffset:1000}).addTo(map).bindTooltip('ТЦ «Демо»',{permanent:true,direction:'top',offset:[0,-13],className:'site-tooltip'});
+function metersToLat(m){return m/111320} function metersToLng(m,lat){return m/(111320*Math.cos(lat*Math.PI/180))}
+function makePoint(distance,bearing){let a=bearing*Math.PI/180;return [center[0]+metersToLat(distance*Math.cos(a)),center[1]+metersToLng(distance*Math.sin(a),center[0])];}
+function radiusPoint(m){return [center[0],center[1]+metersToLng(m,center[0])];}
+function distanceMeters(a,b){const R=6371000,p1=a.lat*Math.PI/180,p2=b.lat*Math.PI/180,dp=(b.lat-a.lat)*Math.PI/180,dl=(b.lng-a.lng)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function makeRadiusHandle(key,color){let h=L.marker(radiusPoint(radii[key]),{draggable:true,opacity:editMode?1:0,zIndexOffset:900,icon:L.divIcon({className:'',html:`<div class="radius-handle" style="background:${color}"></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);h.dragging[editMode?'enable':'disable']();h.on('drag',e=>{let d=Math.max(35,Math.round(distanceMeters({lat:center[0],lng:center[1]},e.latlng)));radii[key]=d;enforceRadii(key);drawZones(false);syncRadiusInputs();});h.on('dragend',()=>{reclassifyCarts();refreshAll();});return h;}
+function enforceRadii(changed){if(changed==='g'){radii.y=Math.max(radii.y,radii.g+20);radii.r=Math.max(radii.r,radii.y+25)}if(changed==='y'){radii.g=Math.min(radii.g,radii.y-20);radii.r=Math.max(radii.r,radii.y+25)}if(changed==='r'){radii.y=Math.min(radii.y,radii.r-25);radii.g=Math.min(radii.g,radii.y-20)}}
+function syncRadiusInputs(){if($('#rGreen'))$('#rGreen').value=Math.round(radii.g);if($('#rYellow'))$('#rYellow').value=Math.round(radii.y);if($('#rRed'))$('#rRed').value=Math.round(radii.r);if($('#latRead'))$('#latRead').textContent=center[0].toFixed(6);if($('#lngRead'))$('#lngRead').textContent=center[1].toFixed(6);radiusHandles.forEach((h,i)=>h.setLatLng(radiusPoint([radii.g,radii.y,radii.r][i])));}
+function drawZones(refit=true){zoneLayers.forEach(x=>map.removeLayer(x));zoneLayers=[]; const defs=[[radii.r,'#ef5a5a',.055],[radii.y,'#f3b33d',.06],[radii.g,'#16c784',.075]];defs.forEach(([r,c,o])=>{let x=L.circle(center,{radius:r,color:c,weight:2,fillColor:c,fillOpacity:o,dashArray:r===radii.g?null:'7 7',interactive:false}).addTo(map);zoneLayers.push(x)});if(refit)map.fitBounds(zoneLayers[0].getBounds(),{padding:[35,35]});}
+drawZones();
+radiusHandles=[makeRadiusHandle('g','#16c784'),makeRadiusHandle('y','#f3b33d'),makeRadiusHandle('r','#ef5a5a')];syncRadiusInputs();
+siteMarker.on('drag',e=>{center=[e.latlng.lat,e.latlng.lng];drawZones(false);syncRadiusInputs();});
+siteMarker.on('dragend',()=>{repositionCartsAroundCenter();refreshAll();});
+function zoneByDistance(d){return d<=radii.g?'green':d<=radii.y?'yellow':'red'}
+function localPoint(north,east){return [center[0]+metersToLat(north),center[1]+metersToLng(east,center[0])];}
+function randomAround(base,n=10){let north=base[0]+(Math.random()-.5)*n,east=base[1]+(Math.random()-.5)*n;return localPoint(north,east)}
+function randomCart(i){
+  let bucket=i<=42?'green':i<=47?'yellow':'red', p, d, b;
+  if(bucket==='green'){
+    // 21 тележка — возле главного входа/надписи ТЦ, 12 — по территории, 7 — основная парковка P, 2 — вторая парковка.
+    if(i<=21) p=randomAround([5,2],24);
+    else if(i<=33){d=25+Math.random()*45;b=Math.random()*360;p=makePoint(d,b)}
+    else if(i<=40) p=randomAround([-24,48],26);
+    else p=randomAround([36,-38],18);
+  } else if(bucket==='yellow') {d=radii.g+8+Math.random()*Math.max(8,radii.y-radii.g-16);b=Math.random()*360;p=makePoint(d,b)}
+  else {d=radii.y+15+Math.random()*75;b=Math.random()*360;p=makePoint(d,b)}
+  d=Math.max(1,distanceMeters({lat:center[0],lng:center[1]},{lat:p[0],lng:p[1]}));
+  b=Math.atan2((p[1]-center[1])*Math.cos(center[0]*Math.PI/180),(p[0]-center[0]))*180/Math.PI;b=(b+360)%360;
+  return{id:i,lat:p[0],lng:p[1],zone:bucket,distance:d,bearing:b,speed:bucket==='red'?2.4+Math.random()*2.3:Math.random()*2.2,battery:62+Math.floor(Math.random()*38),rssi:-78-Math.floor(Math.random()*32),snr:(3+Math.random()*7).toFixed(1),moving:Math.random()>.52,last:new Date(),tamper:(i===49),offline:(i===50),ack:false}}
+function iconFor(c){return L.divIcon({className:'custom-marker',html:`<div class="cart-dot ${c.zone} ${c.id===selectedId?'selected':''} ${c.zone==='red'?'alerting':''} ${watched.has(c.id)?'watched':''}"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}
+function initCarts(){markers.forEach(m=>map.removeLayer(m));markers.clear();carts=[];for(let i=1;i<=50;i++){let c=randomCart(i);carts.push(c);let m=L.marker([c.lat,c.lng],{icon:iconFor(c)}).addTo(map);m.on('click',()=>selectCart(c.id));markers.set(i,m)} selectedId=27; refreshAll();}
+function reclassifyCarts(){carts.forEach(c=>{c.distance=distanceMeters({lat:center[0],lng:center[1]},{lat:c.lat,lng:c.lng});c.zone=zoneByDistance(c.distance);let m=markers.get(c.id);if(m)m.setIcon(iconFor(c))})}
+function repositionCartsAroundCenter(){carts.forEach(c=>{let p=makePoint(c.distance,c.bearing);c.lat=p[0];c.lng=p[1];let m=markers.get(c.id);if(m)m.setLatLng(p)});syncRadiusInputs();}
+function updateCounts(){let c={green:0,yellow:0,red:0};carts.forEach(x=>c[x.zone]++);$('#kGreen').textContent=c.green;$('#kYellow').textContent=c.yellow;$('#kRed').textContent=c.red;$('#kTotal').textContent=carts.length}
+function selectCart(id){selectedId=id;markers.forEach((m,i)=>m.setIcon(iconFor(carts.find(c=>c.id===i))));renderCart()}
+function renderCart(){let c=carts.find(x=>x.id===selectedId)||carts[0]; if(!c)return;let zName={green:'НОРМА',yellow:'ВНИМАНИЕ',red:'ТРЕВОГА'}[c.zone];let state=c.moving?'Движение':'Стоянка';let conn=c.offline?'Нет связи':'LoRaWAN онлайн';$('#cartCard').innerHTML=`<div class="cartHead"><div><div class="cartId">CART-${String(c.id).padStart(3,'0')}</div><div style="color:#758d9c;font-size:10px;margin-top:2px">${c.zone==='red'?'критический контроль':'тележка активна в системе'}</div></div><span class="badge ${c.zone}">${zName}</span></div><div class="flagRow"><span class="miniFlag ${c.offline?'bad':'ok'}">${conn}</span><span class="miniFlag ok">GNSS</span><span class="miniFlag ${c.tamper?'bad':'ok'}">${c.tamper?'Снятие датчика':'Корпус в норме'}</span><span class="miniFlag ${c.battery<25?'warn':'ok'}">АКБ ${c.battery}%</span>${watched.has(c.id)?'<span class="miniFlag warn">★ Под наблюдением</span>':''}</div><div class="grid2"><div class="metric"><span>Состояние</span><b>${state}</b></div><div class="metric"><span>Расстояние</span><b>${Math.round(c.distance)} м</b></div><div class="metric"><span>Скорость</span><b>${c.speed.toFixed(1)} км/ч</b></div><div class="metric"><span>Связь</span><b>${c.offline?'—':c.rssi+' dBm / '+c.snr+' dB'}</b></div><div class="metric"><span>Батарея</span><b>${c.battery}%</b><div class="battery"><i style="width:${c.battery}%"></i></div></div><div class="metric"><span>Последний пакет</span><b>${c.last.toLocaleTimeString('ru-RU')}</b></div></div><div class="incidentState"><b>Статус инцидента:</b> ${c.zone==='red'?(c.ack?'тревога подтверждена оператором':'ожидает подтверждения'):'критических событий нет'}</div>`;renderOperator()}
+function renderOperator(){let c=carts.find(x=>x.id===selectedId)||carts[0];if(!c||!$('#operatorBox'))return;let rec=[];if(c.offline)rec=[['1','Проверить связь','Уточнить состояние шлюза и последнюю известную позицию.'],['2','Передать охране','Попросить визуально проверить тележку в последней известной зоне.']];else if(c.tamper)rec=[['1','Немедленно проверить объект','Зафиксирован признак снятия или вскрытия датчика.'],['2','Связаться с охраной','Передать номер тележки и её координаты.']];else if(c.zone==='red')rec=[['1','Подтвердить тревогу','Зафиксировать принятие события оператором.'],['2','Связаться с охраной','Передать CART-'+String(c.id).padStart(3,'0')+' и текущее направление.'],['3','Взять под наблюдение','Усилить контроль телеметрии до возврата.'],['4','Отслеживать маршрут','Контролировать расстояние и последнюю координату.']];else if(c.zone==='yellow')rec=[['1','Взять под наблюдение','Тележка приблизилась к контрольному периметру.'],['2','Проверить направление','Если движение продолжается наружу — предупредить охрану.']];else rec=[['1','Наблюдение не требуется','Тележка находится внутри разрешённой территории.'],['2','Контроль телеметрии','Связь, GNSS и батарея работают штатно.']];$('#operatorBox').innerHTML=`<h4>CART-${String(c.id).padStart(3,'0')} · рекомендации</h4>${rec.map(x=>`<div class="recLine"><div class="num">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div></div>`).join('')}<div class="actionGrid"><button class="actionBtn primary" onclick="operatorAction('security')">☎ Связаться с охраной</button><button class="actionBtn" onclick="operatorAction('watch')">★ Наблюдать</button><button class="actionBtn" onclick="operatorAction('ack')">✓ Подтвердить тревогу</button><button class="actionBtn danger" onclick="operatorAction('return')">↩ Отметить возврат</button></div>`}
+function operatorAction(type){let c=carts.find(x=>x.id===selectedId);if(!c)return;let text='';if(type==='security')text='Охране передана информация по тележке';if(type==='watch'){watched.add(c.id);text='Тележка взята под усиленное наблюдение';}if(type==='ack'){c.ack=true;text='Тревога подтверждена оператором';}if(type==='return'){c.distance=Math.max(20,radii.g*.55);c.zone='green';c.ack=false;c.tamper=false;c.offline=false;let p=makePoint(c.distance,c.bearing);c.lat=p[0];c.lng=p[1];markers.get(c.id).setLatLng(p);text='Тележка отмечена как возвращённая на территорию';}actionLog.unshift({time:new Date(),id:c.id,text});actionLog=actionLog.slice(0,8);addEvent(c,type==='return'?'green':type==='ack'?'yellow':'green',text);markers.get(c.id).setIcon(iconFor(c));refreshAll();renderActionLog()}
+function renderActionLog(){if(!$('#actionLog'))return;$('#actionLog').innerHTML=actionLog.length?actionLog.map(a=>`<div class="alert green"><div class="ico">✓</div><div><strong>CART-${String(a.id).padStart(3,'0')}</strong><small>${a.text}</small></div><time>${a.time.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</time></div>`).join(''):'<div class="note">Действия оператора пока не зафиксированы.</div>';$('#watchCount').textContent=watched.size}
+function addEvent(c,type,text){let e={id:c.id,type,text,time:new Date()};eventLog.unshift(e);eventLog=eventLog.slice(0,8);renderEvents()}
+function renderEvents(){if(!eventLog.length){eventLog=[{id:27,type:'red',text:'Тележка находится за пределами периметра',time:new Date()},{id:45,type:'yellow',text:'Приближение к границе территории',time:new Date(Date.now()-90000)},{id:12,type:'green',text:'Возврат в разрешённую зону',time:new Date(Date.now()-180000)}]} $('#events').innerHTML=eventLog.map(e=>`<div class="alert ${e.type}"><div class="ico">${e.type==='red'?'!':e.type==='yellow'?'⚠':'✓'}</div><div><strong>CART-${String(e.id).padStart(3,'0')}</strong><small>${e.text}</small></div><time>${e.time.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</time></div>`).join('')}
+function refreshAll(){updateCounts();renderCart();renderEvents();renderActionLog();if($('#watchCount'))$('#watchCount').textContent=watched.size}
+function moveCart(c){if(!c.moving)return;let jitter=(Math.random()-.5)*12;let radial=(Math.random()-.5)*8; if(c.zone==='green'&&Math.random()<.005) radial=18;if(c.zone==='yellow'&&Math.random()<.004) radial=18; c.bearing=(c.bearing+jitter+360)%360;c.distance=Math.max(15,c.distance+radial);let old=c.zone;c.zone=zoneByDistance(c.distance);let p=makePoint(c.distance,c.bearing);c.lat=p[0];c.lng=p[1];c.last=new Date();if(Math.random()<.03)c.moving=!c.moving;if(old!==c.zone){if(c.zone==='red')addEvent(c,'red','Покинула разрешённую территорию');else if(c.zone==='yellow')addEvent(c,'yellow','Вошла в жёлтую зону');else addEvent(c,'green','Вернулась в зелёную зону')}let m=markers.get(c.id);m.setLatLng([c.lat,c.lng]);m.setIcon(iconFor(c))}
+setInterval(()=>{carts.forEach(c=>{if(Math.random()<.28)moveCart(c)});refreshAll()},3200);
+function runIncident(){let c=carts.find(x=>x.zone==='green'&&x.moving)||carts[0];selectedId=c.id;let steps=0;let timer=setInterval(()=>{steps++;c.moving=true;c.distance+=18;c.speed=4.1;c.zone=zoneByDistance(c.distance);let p=makePoint(c.distance,c.bearing);c.lat=p[0];c.lng=p[1];c.last=new Date();let m=markers.get(c.id);m.setLatLng([c.lat,c.lng]);m.setIcon(iconFor(c));refreshAll();if(c.zone==='yellow'&&steps===5)addEvent(c,'yellow','Приближение к границе');if(c.zone==='red'){addEvent(c,'red','Тележка покинула территорию');$('#toastText').textContent=`CART-${String(c.id).padStart(3,'0')} пересекла красную границу. Расстояние ${Math.round(c.distance)} м.`;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),5000);clearInterval(timer)}} ,900)}
+$('#incidentBtn').onclick=runIncident;$('#resetBtn').onclick=initCarts;
+$('#viewScheme').onclick=()=>{$('#schematic').classList.add('show')};
+$('#viewMap').onclick=()=>{$('#schematic').classList.remove('show')};
+$('#applyMap').onclick=()=>{radii={g:+$('#rGreen').value,y:+$('#rYellow').value,r:+$('#rRed').value};enforceRadii('y');drawZones();syncRadiusInputs();reclassifyCarts();refreshAll()};
+$('#editZones').onclick=()=>{editMode=!editMode;siteMarker.dragging[editMode?'enable':'disable']();radiusHandles.forEach(h=>{h.setOpacity(editMode?1:0);h.dragging[editMode?'enable':'disable']()});$('#editZones').classList.toggle('active',editMode);$('#editZones').textContent=editMode?'✓ Завершить настройку':'✥ Настроить зоны на карте';$('#moveHint').classList.toggle('show',editMode)};
+$('#moveByClick').onclick=()=>{clickMoveMode=!clickMoveMode;$('#moveByClick').textContent=clickMoveMode?'✓ Укажите новую точку на карте':'⌖ Переместить весь контур';$('#moveByClick').classList.toggle('zoneBtn',clickMoveMode);$('#moveHint').classList.toggle('show',clickMoveMode||editMode)};
+map.on('click',e=>{if(!clickMoveMode)return;center=[e.latlng.lat,e.latlng.lng];siteMarker.setLatLng(center);drawZones(false);syncRadiusInputs();repositionCartsAroundCenter();reclassifyCarts();refreshAll();clickMoveMode=false;$('#moveByClick').textContent='⌖ Переместить весь контур';$('#moveHint').classList.toggle('show',editMode)});
+$('#fitZones').onclick=()=>map.fitBounds(zoneLayers[0].getBounds(),{padding:[35,35]});
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['monitor','operator','products','settings'].forEach(t=>$('#tab'+t[0].toUpperCase()+t.slice(1)).style.display=t===b.dataset.tab?'block':'none')});
+$('#siteName').addEventListener('input',e=>{let name=e.target.value||'ТЦ «Демо»';siteMarker.setTooltipContent(name);document.querySelector('.pill strong').textContent=name});
+setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString('ru-RU'),1000);
+initCarts();renderActionLog();
+</script>
+</body>
+</html>

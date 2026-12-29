@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Учёт подотчётных средств — стройка</title>
+  <style>
+    :root{
+      --bg:#070b10;
+      --bg2:#0b1119;
+      --panel:#111a25;
+      --panel2:#162233;
+      --card:#0d151f;
+      --card2:#101b28;
+      --line:#26384f;
+      --line2:#334862;
+      --text:#eef5ff;
+      --muted:#9fb2ca;
+      --green:#25d366;
+      --green2:#143626;
+      --yellow:#f5c542;
+      --yellow2:#392f13;
+      --red:#ff4d4d;
+      --red2:#3a1719;
+      --blue:#4da3ff;
+      --cyan:#55e0ff;
+      --white:#fff;
+      --shadow:0 18px 50px rgba(0,0,0,.38);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 15% 0%,rgba(77,163,255,.16),transparent 32%),
+        radial-gradient(circle at 80% 10%,rgba(37,211,102,.10),transparent 28%),
+        linear-gradient(180deg,#0b1119 0%,#06090e 100%);
+      color:var(--text);
+      font-family:Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+      line-height:1.45;
+    }
+    .app{max-width:1180px;margin:0 auto;padding:16px 14px 90px}
+    .hero{
+      background:linear-gradient(135deg,#172536 0%,#0f1722 58%,#0a1018 100%);
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px;opacity:.22;pointer-events:none}
+    .hero:after{content:"₽";position:absolute;right:20px;top:-45px;font-size:180px;color:rgba(255,255,255,.035);font-weight:900;pointer-events:none}
+    .hero > *{position:relative;z-index:1}
+    h1{font-size:29px;margin:0 0 8px;letter-spacing:-.02em}
+    h2{font-size:19px;margin:0}
+    h3{font-size:16px;margin:12px 0 8px}
+    .subtitle{color:var(--muted);margin:0;font-size:15px;max-width:850px}
+    .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .badge{display:inline-flex;gap:7px;align-items:center;padding:8px 11px;border-radius:999px;background:#0d151f;border:1px solid var(--line);color:var(--muted);font-size:13px}
+    .badge b{color:var(--text)}
+    .top-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .btn{border:0;border-radius:14px;padding:13px 15px;font-weight:900;color:#061018;background:var(--green);cursor:pointer;font-size:15px;min-height:46px;box-shadow:0 10px 18px rgba(0,0,0,.18);transition:.15s transform,.15s filter}
+    .btn:hover{filter:brightness(1.04)}
+    .btn:active{transform:scale(.98)}
+    .btn.secondary{background:#25344a;color:var(--text);border:1px solid #354a66}
+    .btn.blue{background:var(--blue);color:#061018}
+    .btn.yellow{background:var(--yellow);color:#151000}
+    .btn.red{background:var(--red);color:#190000}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .btn.cyan{background:var(--cyan);color:#061018}
+    .smallbtn{font-size:13px;min-height:36px;padding:8px 10px;border-radius:10px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:14px;margin-top:14px}
+    .panel{background:rgba(17,26,37,.94);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .step{margin-bottom:14px}
+    .step-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+    .num{width:34px;height:34px;border-radius:12px;background:#21324a;display:grid;place-items:center;color:var(--green);font-weight:900;flex:0 0 auto}
+    .hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .form-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,select,textarea{width:100%;background:#0a121b;color:var(--text);border:1px solid #2b3c53;border-radius:14px;padding:13px;font-size:16px;outline:none;min-height:46px}
+    textarea{min-height:88px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(77,163,255,.12)}
+    input[readonly]{opacity:.92;background:#0c1723;color:#dcecff}
+    .switch-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0b121b;border:1px solid var(--line);border-radius:14px;padding:10px}
+    .switch-row input{width:auto;min-height:auto;transform:scale(1.1)}
+    .expense-card{border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;background:linear-gradient(180deg,#111b27,#0c141e);position:relative;overflow:hidden}
+    .expense-card.bad{border-color:rgba(255,77,77,.55);background:linear-gradient(180deg,#1c141a,#0d141e)}
+    .expense-card.warn{border-color:rgba(245,197,66,.55)}
+    .expense-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+    .expense-title{font-weight:900;font-size:16px}
+    .mini{font-size:12px;color:var(--muted)}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+    .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:12px;font-weight:900;border:1px solid var(--line);background:#0b121b;color:var(--muted)}
+    .chip.ok{border-color:rgba(37,211,102,.45);color:#9ff3bd;background:rgba(37,211,102,.08)}
+    .chip.warn{border-color:rgba(245,197,66,.55);color:#ffe28a;background:rgba(245,197,66,.08)}
+    .chip.bad{border-color:rgba(255,77,77,.55);color:#ffb3b3;background:rgba(255,77,77,.08)}
+    .summary{position:sticky;top:10px;align-self:start}
+    .money-row{display:flex;justify-content:space-between;border-bottom:1px dashed #33445c;padding:10px 0;gap:12px}
+    .money-row span:first-child{color:var(--muted)}
+    .money-row b{font-size:18px;text-align:right}
+    .ok{color:var(--green)}.warn{color:var(--yellow)}.bad{color:var(--red)}
+    .pill{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:13px;font-weight:900;border:1px solid var(--line);background:#0b121b;margin:3px 4px 3px 0}
+    .pill.ok{border-color:rgba(37,211,102,.55);color:#9ff3bd;background:rgba(37,211,102,.08)}
+    .pill.warn{border-color:rgba(245,197,66,.55);color:#ffe28a;background:rgba(245,197,66,.08)}
+    .pill.bad{border-color:rgba(255,77,77,.55);color:#ffb3b3;background:rgba(255,77,77,.08)}
+    .report-box{white-space:pre-wrap;background:#081018;border:1px solid var(--line);border-radius:16px;padding:14px;color:#dbe8fa;max-height:460px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13px}
+    .history-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#0d141e;margin:9px 0}
+    .history-title{font-weight:900}.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+    .alert{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0b121b;margin:10px 0;color:#dbe8fa}
+    .alert.bad{border-color:rgba(255,77,77,.5);background:rgba(255,77,77,.08)}
+    .alert.warn{border-color:rgba(245,197,66,.5);background:rgba(245,197,66,.08)}
+    .alert.ok{border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.08)}
+    .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .footer-note{color:var(--muted);font-size:12px;margin-top:12px}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .stat-card{background:#0b121b;border:1px solid var(--line);border-radius:15px;padding:11px}
+    .stat-card .label{font-size:12px;color:var(--muted);margin-bottom:5px}
+    .stat-card .value{font-weight:900;font-size:18px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:10px}
+    table{width:100%;border-collapse:collapse;min-width:680px;background:#0b121b}
+    th,td{padding:9px;border-bottom:1px solid #223249;text-align:left;font-size:13px;vertical-align:top}
+    th{color:#bcd0ea;background:#101b28;position:sticky;top:0}
+    .quickbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .quickbar .btn{padding:10px 12px;font-size:12px}
+    .next-action{margin-top:12px;padding:12px;border-radius:14px;background:#0b121b;border:1px solid var(--line);font-weight:800}
+    .next-action.ok{border-color:#26724b;color:#adffd0}
+    .next-action.warn{border-color:#8a6a18;color:#ffe28a}
+    .next-action.bad{border-color:#8b2525;color:#ffb3b3}
+    .rule-box{margin-top:12px;padding:12px;border-radius:14px;background:rgba(77,163,255,.08);border:1px solid rgba(77,163,255,.25);color:#cfe7ff;font-size:13px;line-height:1.45}
+    .input-hidden{display:none}
+    .kbd{display:inline-block;border:1px solid var(--line2);border-radius:8px;padding:2px 7px;background:#0b121b;color:#dcecff}
+    .stamp{font-size:11px;color:var(--muted);margin-top:8px}
+    .hidden{display:none!important}
+    @media(max-width:920px){.grid{grid-template-columns:1fr}.summary{position:static}.form-grid,.form-grid.three,.form-grid.four,.filters,.stat-grid{grid-template-columns:1fr}.hero{padding:16px}h1{font-size:24px}.btn{width:100%}.top-actions .btn{width:auto;flex:1 1 180px}.expense-top{align-items:flex-start;flex-direction:column}table{min-width:760px}}
+    @media print{body{background:#fff;color:#111}.hero,.summary,.top-actions,#history,.filters,.btn{display:none!important}.panel{box-shadow:none;border:1px solid #ddd;background:#fff;color:#111}.report-box{color:#111;background:#fff;border:0;max-height:none;font-size:12px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <h1>Учёт подотчётных средств</h1>
+      <p class="subtitle">Авансы, расходы, чеки, остатки и перерасходы. MVP 2.1: справочники, лимиты, риск-оценка, согласования, Word/CSV, резервная копия и WhatsApp.</p>
+      <div class="badge-row">
+        <div class="badge">Мелкий расход: <b>до 20 000 ₽</b></div>
+        <div class="badge">Крупный: <b>от 50 000 ₽</b></div>
+        <div class="badge">Согласование: <b>от 60 000 ₽</b></div>
+        <div class="badge">WhatsApp: <b>+7 928 700-10-57</b></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" onclick="saveReport()">Сохранить отчёт</button>
+        <button class="btn blue" onclick="copyReport()">Скопировать</button>
+        <button class="btn yellow" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
+        <button class="btn cyan" onclick="downloadWord()">Скачать Word</button>
+        <button class="btn secondary" onclick="downloadCSV()">CSV для Excel</button>
+        <button class="btn secondary" onclick="printPDF()">Печать / PDF</button>
+        <button class="btn ghost" onclick="exportJSON()">Резерв JSON</button>
+        <button class="btn ghost" onclick="$('importFile').click()">Импорт JSON</button>
+        <button class="btn ghost" onclick="clearForm()">Очистить</button>
+        <input id="importFile" class="input-hidden" type="file" accept=".json,application/json" onchange="handleImportJSON(this)">
+      </div>
+    </section>
+
+    <div class="grid">
+      <main>
+        <section class="panel step">
+          <div class="step-head"><div class="num">1</div><div><h2>Кто отчитывается</h2><p class="hint">Выбери сотрудника и объект. Должность подставится автоматически.</p></div></div>
+          <div class="form-grid">
+            <div>
+              <label>ФИО сотрудника *</label>
+              <select id="employee" onchange="onEmployeeChange(); renderAll()"></select>
+            </div>
+            <div id="customEmployeeWrap" class="hidden">
+              <label>ФИО, если нет в списке</label>
+              <input id="customEmployee" placeholder="Введите ФИО" oninput="renderAll()" />
+            </div>
+            <div>
+              <label>Должность *</label>
+              <input id="position" readonly />
+            </div>
+            <div>
+              <label>Объект *</label>
+              <select id="object" onchange="onObjectChange(); renderAll()"></select>
+            </div>
+            <div id="customObjectWrap" class="hidden">
+              <label>Объект, если нет в списке</label>
+              <input id="customObject" placeholder="Введите объект" oninput="renderAll()" />
+            </div>
+            <div><label>Корпус / блок / участок</label><input id="block" placeholder="Корпус 2, двор, паркинг, секция А" oninput="renderAll()" /></div>
+            <div><label>Дата отчёта *</label><input id="reportDate" type="date" oninput="renderAll()" /></div>
+            <div><label>Отчётный период</label><select id="period" onchange="renderAll()"><option>день</option><option>неделя</option><option>месяц</option><option>по авансу</option></select></div>
+          </div>
+        </section>
+
+        <section class="panel step">
+          <div class="step-head"><div class="num">2</div><div><h2>Полученные деньги</h2><p class="hint">Фиксируем сумму, источник, назначение и лимит по должности.</p></div></div>
+          <div class="form-grid">
+            <div><label>Дата получения *</label><input id="advanceDate" type="date" oninput="renderAll()" /></div>
+            <div><label>Сумма аванса, ₽ *</label><input id="advanceAmount" type="number" min="0" step="0.01" placeholder="0" oninput="renderAll()" /></div>
+            <div><label>Способ получения</label><select id="advanceMethod" onchange="renderAll()"></select></div>
+            <div><label>От кого получил</label><input id="receivedFrom" placeholder="Руководитель / бухгалтер / снабжение" oninput="renderAll()" /></div>
+            <div class="full"><label>Назначение аванса *</label><input id="advancePurpose" placeholder="Материалы, техника, рабочие, срочные расходы" oninput="renderAll()" /></div>
+            <div class="full"><label>Комментарий руководителя</label><textarea id="managerComment" placeholder="Например: крупные расходы только после согласования" oninput="renderAll()"></textarea></div>
+          </div>
+          <div id="advanceWarning"></div>
+        </section>
+
+        <section class="panel step">
+          <div class="step-head"><div class="num">3</div><div><h2>Расходы</h2><p class="hint">Каждая покупка отдельной строкой. Если чека нет — причина обязательна.</p></div></div>
+          <button class="btn blue" onclick="addExpense()">+ Добавить расход</button>
+          <div class="quickbar">
+            <button class="btn secondary" onclick="quickExpense('material')">+ Материалы</button>
+            <button class="btn secondary" onclick="quickExpense('delivery')">+ Доставка</button>
+            <button class="btn secondary" onclick="quickExpense('workers')">+ Рабочие</button>
+            <button class="btn secondary" onclick="quickExpense('fuel')">+ Топливо</button>
+            <button class="btn secondary" onclick="quickExpense('urgent')">+ Срочно без чека</button>
+          </div>
+          <div class="rule-box">
+            <b>Минимум описания:</b> что купил + сколько + для чего + участок. 
+            Пример: <span class="kbd">Саморезы 70 мм, 2 пачки, для опалубки колонн, блок 1</span>.
+          </div>
+          <div id="expenses"></div>
+        </section>
+
+        <section class="panel step">
+          <div class="step-head"><div class="num">4</div><div><h2>Остаток, возврат и перерасход</h2><p class="hint">Остаток — это не “где-то есть”. Нужно зафиксировать возврат.</p></div></div>
+          <div class="form-grid">
+            <div><label>Остаток возвращён?</label><select id="returnStatus" onchange="renderAll()"><option>нет</option><option>да</option><option>частично</option><option>не требуется</option></select></div>
+            <div><label>Сумма возврата, ₽</label><input id="returnAmountFact" type="number" min="0" step="0.01" placeholder="0" oninput="renderAll()" /></div>
+            <div><label>Дата возврата</label><input id="returnDate" type="date" oninput="renderAll()" /></div>
+            <div><label>Способ возврата</label><select id="returnMethod" onchange="renderAll()"></select></div>
+            <div><label>Кому вернул</label><input id="returnTo" placeholder="Руководитель / касса / бухгалтер" oninput="renderAll()" /></div>
+            <div><label>Перерасход согласован?</label><select id="overrunApproved" onchange="renderAll()"><option>нет</option><option>да</option><option>не требуется</option></select></div>
+            <div><label>Кто согласовал перерасход</label><input id="overrunApprovedBy" placeholder="ФИО руководителя" oninput="renderAll()" /></div>
+            <div><label>Дата согласования</label><input id="overrunApprovedDate" type="date" oninput="renderAll()" /></div>
+            <div class="full"><label>Причина перерасхода</label><textarea id="overrunReason" placeholder="Почему потратили больше, чем получили" oninput="renderAll()"></textarea></div>
+          </div>
+        </section>
+
+        <section class="panel step">
+          <div class="step-head"><div class="num">5</div><div><h2>Итоговый отчёт</h2><p class="hint">Здесь система сама показывает, можно ли закрывать отчёт или надо разбирать.</p></div></div>
+          <div class="form-grid">
+            <div><label>Ручной статус отчёта</label><select id="manualStatus" onchange="renderAll()"><option>черновик</option><option>отправлен</option><option>принят</option><option>требует проверки</option><option>отклонён</option><option>закрыт</option></select></div>
+            <div><label>Комментарий сотрудника</label><input id="employeeComment" placeholder="Коротко: что важно знать" oninput="renderAll()" /></div>
+            <div class="full"><label>Дополнительный комментарий</label><textarea id="extraComment" placeholder="Например: чек обещали прислать вечером, доставка была от частника" oninput="renderAll()"></textarea></div>
+          </div>
+          <div id="warnings"></div>
+          <div class="report-box" id="reportText"></div>
+        </section>
+
+        <section class="panel step">
+          <div class="step-head"><div class="num">6</div><div><h2>История отчётов</h2><p class="hint">Хранится в localStorage этого браузера. На другом телефоне история будет отдельной.</p></div></div>
+          <div class="filters">
+            <input id="filterEmployee" placeholder="Сотрудник" oninput="renderHistory()" />
+            <input id="filterObject" placeholder="Объект" oninput="renderHistory()" />
+            <input id="filterDate" type="date" oninput="renderHistory()" />
+            <select id="filterStatus" onchange="renderHistory()"><option value="">Все статусы</option><option>нормальный</option><option>неполный</option><option>требует проверки</option><option>красный риск</option></select>
+          </div>
+          <div id="history"></div>
+        </section>
+      </main>
+
+      <aside class="panel summary">
+        <h2>Сверка</h2>
+        <p class="hint">Финансовый рентген отчёта.</p>
+        <div id="statusPill" style="margin:10px 0"></div>
+        <div class="money-row"><span>Получено</span><b id="sumReceived">0 ₽</b></div>
+        <div class="money-row"><span>Потрачено</span><b id="sumSpent">0 ₽</b></div>
+        <div class="money-row"><span>С чеками</span><b id="sumWithChecks" class="ok">0 ₽</b></div>
+        <div class="money-row"><span>Без чеков</span><b id="sumNoChecks" class="bad">0 ₽</b></div>
+        <div class="money-row"><span>К возврату</span><b id="sumReturn" class="ok">0 ₽</b></div>
+        <div class="money-row"><span>Перерасход</span><b id="sumOver" class="bad">0 ₽</b></div>
+        <div class="money-row"><span>% без чеков</span><b id="noProofPercent" class="warn">0%</b></div>
+        <div class="money-row"><span>Качество отчёта</span><b id="qualityScore">100</b></div>
+        <div class="money-row"><span>Доверие сотрудника</span><b id="trustScore">100</b></div>
+        <div class="money-row"><span>Лимит аванса по роли</span><b id="roleLimit">0 ₽</b></div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="label">Крупные</div><div class="value" id="largeCount">0</div></div>
+          <div class="stat-card"><div class="label">Согласование</div><div class="value" id="approvalCount">0</div></div>
+          <div class="stat-card"><div class="label">Спорные</div><div class="value" id="disputedCount">0</div></div>
+          <div class="stat-card"><div class="label">Размытые</div><div class="value" id="vagueCount">0</div></div>
+          <div class="stat-card"><div class="label">Средний риск</div><div class="value" id="avgRisk">0</div></div>
+          <div class="stat-card"><div class="label">Факт возврата</div><div class="value" id="cashGap">0 ₽</div></div>
+        </div>
+        <div id="nextAction" class="next-action warn">Следующее действие: заполнить отчёт</div>
+        <div class="footer-note">Правило: нет чека — есть красный флажок. Нет пояснения — расход не закрывается без проверки.</div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const WA_PHONE = '79287001057';
+    const STORAGE_KEY = 'accountable_money_reports_v2';
+    const APP_VERSION = 'MVP 2.1';
+    const SMALL_LIMIT = 20000;
+    const LARGE_LIMIT = 50000;
+    const APPROVAL_LIMIT = 60000;
+
+    const projects = ['ЖК Нальчик','ЖК Комсомол','ЖК Заря','ЖК Индустрия','ЖК Белка','Другое'];
+
+    const employees = [
+      {name:'Хъыданыжь Заур', role:'прораб'},
+      {name:'Семендыр Алешович', role:'прораб'},
+      {name:'Будулай оевич', role:'начальник участка'},
+      {name:'Азамбат Амбаров', role:'завсклад'},
+      {name:'Михаил Антонович', role:'мастер'},
+      {name:'Руслан Казбеков', role:'инженер ПТО'},
+      {name:'Мурат Асланов', role:'мастер монолитных работ'},
+      {name:'Юсуф Темирханов', role:'бетонщик-бригадир'},
+      {name:'Азамат Борисович', role:'ответственный за двери'},
+      {name:'Резуан Хажметов', role:'мастер благоустройства'},
+      {name:'Ислам Алимов', role:'снабженец'},
+      {name:'Шамиль Дауров', role:'механик'},
+      {name:'Заур Канаметов', role:'мастер кладочных работ'},
+      {name:'Ахмед Батыров', role:'бригадир арматурщиков'},
+      {name:'Марат Кучмезов', role:'бригадир опалубщиков'},
+      {name:'Тимур Альбертович', role:'электрик'},
+      {name:'Аскер Жанхотов', role:'инженер по технадзору'},
+      {name:'Беслан Муратович', role:'ответственный за кровлю'},
+      {name:'Рамазан Батов', role:'мастер отделочных работ'},
+      {name:'Назир Олегович', role:'ответственный за технику'},
+      {name:'Виталий Павлович', role:'мастер инженерных сетей'},
+      {name:'Птута Тлифов', role:'прораб по фасадам'},
+      {name:'Казбек Арсенов', role:'геодезист'},
+      {name:'Мухамед Жамбеков', role:'помощник прораба'},
+      {name:'Борис Петрович', role:'ПТО'},
+      {name:'Денис Викторович', role:'сметчик'},
+      {name:'Тамерлан Хачимов', role:'снабженец'},
+      {name:'Сослан Бесланович', role:'рабочий по монолиту'},
+      {name:'Инал Русланов', role:'ответственный за подотчётные средства'},
+      {name:'Арзамас сундукович', role:'главный инженер'},
+      {name:'Михаил Сергеевич', role:'мастер по кладке'},
+      {name:'Другое лицо', role:'другой'}
+    ];
+
+    const categoryMap = {
+      'Материалы':['цемент','песок','щебень','арматура','бетон','проволока','доска','фанера','гвозди / саморезы','гидроизоляция','утеплитель','трубы','кабель','расходники','инструмент','спецодежда','прочее'],
+      'Техника и транспорт':['экскаватор','манипулятор','кран','самосвал','доставка','топливо','ремонт техники','аренда оборудования','прочее'],
+      'Рабочие и услуги':['оплата бригады','аванс рабочим','разовая работа','погрузка / разгрузка','уборка','сварочные работы','электрик','сантехник','прочее'],
+      'Документы и административные расходы':['печать документов','госпошлины','лаборатория','геодезия','технадзор','согласования','прочее'],
+      'Срочные расходы':['аварийная покупка','мелкий ремонт','непредвиденный расход','расход без чека','расход по согласованию']
+    };
+    const workTypes = ['земляные работы','сваи','фундамент','монолит','кладка','кровля','фасад','инженерия','электрика','сантехника','вентиляция','отопление','отделка','благоустройство','демонтаж','временные работы','доставка','документы','общие расходы','прочее'];
+    const methods = ['наличные','перевод на карту','корпоративная карта','расчётный счёт','оплата руководителем','в долг / отсрочка','другое'];
+    const noCheckReasons = ['','Рынок / частник','Срочная покупка','Оплата рабочим','Водитель / доставка','Потерян чек','Продавец не дал чек','Другое'];
+    const units = ['шт','м','м²','м³','кг','т','л','рейс','смена','час','день','услуга','комплект','мешок','пачка','рулон'];
+    const vagueWords = ['мелочи','прочее','разное','отдал','на месте','по месту','договорились','для ребят','без чека','потом дам','срочно','туда-сюда','что надо','как обычно','мелочевка','расходники'];
+
+    let expenses = [];
+    let editingId = null;
+
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => (Number(n)||0).toLocaleString('ru-RU',{maximumFractionDigits:2}) + ' ₽';
+    const num = (v) => Number(String(v ?? '').replace(',','.')) || 0;
+    const today = () => new Date().toISOString().slice(0,10);
+    const nowStamp = () => new Date().toLocaleString('ru-RU');
+    const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    const text = (s) => String(s ?? '').trim();
+
+    function init(){
+      fillStaticSelects();
+      $('reportDate').value = today();
+      $('advanceDate').value = today();
+      $('employee').value = 'Хъыданыжь Заур';
+      $('object').value = 'ЖК Нальчик';
+      onEmployeeChange();
+      onObjectChange();
+      addExpense({render:false});
+      bindAutoRender();
+      renderExpenses();
+      renderAll();
+      renderHistory();
+    }
+
+    function fillStaticSelects(){
+      $('employee').innerHTML = employees.map(e => `<option value="${esc(e.name)}">${esc(e.name)}</option>`).join('');
+      $('object').innerHTML = projects.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+      $('advanceMethod').innerHTML = methods.map(m => `<option>${esc(m)}</option>`).join('');
+      $('returnMethod').innerHTML = methods.map(m => `<option>${esc(m)}</option>`).join('');
+    }
+
+    function bindAutoRender(){
+      document.querySelectorAll('input,select,textarea').forEach(el => {
+        if(!el.dataset.bound){
+          el.addEventListener('input', renderAll);
+          el.addEventListener('change', renderAll);
+          el.dataset.bound = '1';
+        }
+      });
+    }
+
+    function onEmployeeChange(){
+      const value = $('employee').value;
+      const emp = employees.find(e => e.name === value) || employees[0];
+      $('customEmployeeWrap').classList.toggle('hidden', value !== 'Другое лицо');
+      $('position').value = emp.role;
+    }
+
+    function onObjectChange(){
+      $('customObjectWrap').classList.toggle('hidden', $('object').value !== 'Другое');
+    }
+
+    function getEmployeeName(){ return $('employee').value === 'Другое лицо' ? text($('customEmployee').value) : $('employee').value; }
+    function getObjectName(){ return $('object').value === 'Другое' ? text($('customObject').value) : $('object').value; }
+
+    function getAdvanceLimit(role){
+      const r = String(role||'').toLowerCase();
+      if(r.includes('подотч')) return 200000;
+      if(r.includes('главный инженер')) return 200000;
+      if(r.includes('снабжен')) return 150000;
+      if(r.includes('начальник участка')) return 120000;
+      if(r.includes('завсклад')) return 100000;
+      if(r.includes('прораб')) return 50000;
+      if(r.includes('ответственный за технику')) return 70000;
+      if(r.includes('механик')) return 40000;
+      if(r.includes('мастер')) return 30000;
+      if(r.includes('бригадир')) return 30000;
+      if(r.includes('пто') || r.includes('сметчик') || r.includes('геодез')) return 20000;
+      if(r.includes('рабочий')) return 10000;
+      return 10000;
+    }
+
+    function classifyAmount(amount){
+      if(amount >= APPROVAL_LIMIT) return {label:'только с согласованием', cls:'bad'};
+      if(amount >= LARGE_LIMIT) return {label:'крупный расход', cls:'warn'};
+      if(amount > SMALL_LIMIT) return {label:'обычный расход', cls:'ok'};
+      return {label:'мелкий расход', cls:'ok'};
+    }
+
+    function hasVagueText(e){
+      const body = `${e.name||''} ${e.comment||''}`.toLowerCase();
+      return vagueWords.some(w => body.includes(w));
+    }
+
+    function addExpense(data={}, opts={}){
+      expenses.push({
+        id: uid(),
+        date: data.date || today(),
+        mainCategory: data.mainCategory || 'Материалы',
+        subCategory: data.subCategory || 'цемент',
+        name: data.name || '',
+        qty: data.qty ?? 1,
+        unit: data.unit || 'шт',
+        price: data.price ?? '',
+        supplier: data.supplier || '',
+        payMethod: data.payMethod || 'наличные',
+        hasCheck: data.hasCheck || 'да',
+        noCheckReason: data.noCheckReason || '',
+        docNumber: data.docNumber || '',
+        photoName: data.photoName || '',
+        comment: data.comment || '',
+        workType: data.workType || 'общие расходы',
+        approved: data.approved || 'нет',
+        approvedBy: data.approvedBy || ''
+      });
+      if(opts.render !== false){ renderExpenses(); renderAll(); }
+    }
+
+
+    function quickExpense(type){
+      const presets = {
+        material:{mainCategory:'Материалы', subCategory:'расходники', name:'', unit:'шт', workType:'общие расходы', hasCheck:'да', comment:'Материалы для объекта'},
+        delivery:{mainCategory:'Техника и транспорт', subCategory:'доставка', name:'Доставка материалов', unit:'рейс', workType:'доставка', payMethod:'наличные', hasCheck:'нет', noCheckReason:'Водитель / доставка', comment:'Доставка на объект, частный водитель / транспорт'},
+        workers:{mainCategory:'Рабочие и услуги', subCategory:'аванс рабочим', name:'Аванс рабочим', unit:'услуга', workType:'общие расходы', payMethod:'наличные', hasCheck:'нет', noCheckReason:'Оплата рабочим', comment:'Оплата людям, указать ФИО/бригаду, участок и объём'},
+        fuel:{mainCategory:'Техника и транспорт', subCategory:'топливо', name:'Топливо', unit:'л', workType:'доставка', payMethod:'наличные', hasCheck:'да', comment:'Топливо для техники / доставки'},
+        urgent:{mainCategory:'Срочные расходы', subCategory:'непредвиденный расход', name:'Срочная покупка', unit:'шт', workType:'общие расходы', payMethod:'наличные', hasCheck:'нет', noCheckReason:'Срочная покупка', comment:'Срочно, указать причину и кто согласовал'}
+      };
+      addExpense(presets[type] || {});
+      setTimeout(()=> window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}), 50);
+    }
+
+    function removeExpense(id){
+      if(expenses.length <= 1 && !confirm('Это последняя позиция. Удалить всё равно?')) return;
+      expenses = expenses.filter(e => e.id !== id);
+      if(!expenses.length) addExpense({render:false});
+      renderExpenses(); renderAll();
+    }
+
+    function updateExpense(id, field, value){
+      const e = expenses.find(x => x.id === id);
+      if(!e) return;
+      e[field] = value;
+      if(field === 'mainCategory'){
+        e.subCategory = categoryMap[value][0];
+      }
+      renderExpenses();
+      renderAll();
+    }
+
+    function handlePhoto(id, input){
+      const e = expenses.find(x => x.id === id);
+      if(!e) return;
+      e.photoName = input.files && input.files[0] ? input.files[0].name : '';
+      renderExpenses(); renderAll();
+    }
+
+    function expenseAnalysis(e){
+      const amount = num(e.qty) * num(e.price);
+      let risk = 0;
+      const issues = [];
+      const warnings = [];
+      const noCheck = e.hasCheck === 'нет';
+      const vague = hasVagueText(e);
+      const amountClass = classifyAmount(amount);
+
+      if(noCheck){ risk += 45; issues.push('нет чека'); }
+      if(noCheck && !text(e.noCheckReason)){ risk += 25; issues.push('не указана причина отсутствия чека'); }
+      if(noCheck && !text(e.comment)){ risk += 20; issues.push('нет пояснения по расходу без чека'); }
+      if(amount >= LARGE_LIMIT){ risk += 20; warnings.push('крупный расход'); }
+      if(amount >= APPROVAL_LIMIT){ risk += 35; issues.push('требуется согласование от 60 000 ₽'); }
+      if(amount >= LARGE_LIMIT && !text(e.comment)){ risk += 15; issues.push('крупный расход без комментария'); }
+      if(e.mainCategory === 'Срочные расходы'){ risk += 15; warnings.push('срочный расход'); }
+      if(String(e.subCategory||'').toLowerCase().includes('прочее')){ risk += 10; warnings.push('подкатегория “прочее”'); }
+      if(!text(e.supplier)){ risk += 10; warnings.push('не указан поставщик'); }
+      if(String(e.payMethod||'').toLowerCase().includes('наличные')){ risk += 10; warnings.push('наличные'); }
+      if(e.hasCheck === 'да' && !text(e.docNumber)){ risk += 5; warnings.push('чек есть, но номер документа не указан'); }
+      if(!text(e.name)){ risk += 25; issues.push('нет наименования'); }
+      if(vague){ risk += 15; warnings.push('размытое описание'); }
+      if(amount >= APPROVAL_LIMIT && e.approved !== 'да'){ issues.push('нет отметки согласования'); }
+
+      let cls = risk >= 60 ? 'bad' : risk >= 30 ? 'warn' : 'ok';
+      let status = cls === 'bad' ? 'красный риск' : cls === 'warn' ? 'требует внимания' : 'нормально';
+      if(noCheck) status = 'нет чека — красный флажок';
+      return {amount, risk: Math.min(risk,100), issues, warnings, cls, status, amountClass, vague, needsApproval: amount >= APPROVAL_LIMIT};
+    }
+
+    function renderExpenses(){
+      $('expenses').innerHTML = expenses.map((e,i) => {
+        if(!categoryMap[e.mainCategory]) e.mainCategory = 'Материалы';
+        if(!categoryMap[e.mainCategory].includes(e.subCategory)) e.subCategory = categoryMap[e.mainCategory][0];
+        const a = expenseAnalysis(e);
+        const mainOpts = Object.keys(categoryMap).map(x => `<option ${x===e.mainCategory?'selected':''}>${esc(x)}</option>`).join('');
+        const subOpts = categoryMap[e.mainCategory].map(x => `<option ${x===e.subCategory?'selected':''}>${esc(x)}</option>`).join('');
+        const unitOpts = units.map(x => `<option ${x===e.unit?'selected':''}>${esc(x)}</option>`).join('');
+        const methodOpts = methods.map(x => `<option ${x===e.payMethod?'selected':''}>${esc(x)}</option>`).join('');
+        const reasonOpts = noCheckReasons.map(x => `<option value="${esc(x)}" ${x===e.noCheckReason?'selected':''}>${esc(x || 'Выберите причину')}</option>`).join('');
+        const workOpts = workTypes.map(x => `<option ${x===e.workType?'selected':''}>${esc(x)}</option>`).join('');
+        return `
+          <div class="expense-card ${a.cls}">
+            <div class="expense-top">
+              <div>
+                <div class="expense-title">Расход №${i+1}: ${money(a.amount)}</div>
+                <div class="mini">${esc(a.amountClass.label)} · риск ${a.risk}/100</div>
+                <div class="chips">
+                  <span class="chip ${a.cls}">${esc(a.status)}</span>
+                  ${e.hasCheck==='нет'?'<span class="chip bad">чек отсутствует</span>':'<span class="chip ok">чек есть</span>'}
+                  ${a.needsApproval?'<span class="chip bad">нужно согласование</span>':''}
+                  ${a.vague?'<span class="chip warn">размыто</span>':''}
+                </div>
+              </div>
+              <button class="btn red smallbtn" onclick="removeExpense('${e.id}')">Удалить</button>
+            </div>
+            <div class="form-grid three">
+              <div><label>Дата расхода *</label><input type="date" value="${esc(e.date)}" onchange="updateExpense('${e.id}','date',this.value)"></div>
+              <div><label>Категория</label><select onchange="updateExpense('${e.id}','mainCategory',this.value)">${mainOpts}</select></div>
+              <div><label>Подкатегория</label><select onchange="updateExpense('${e.id}','subCategory',this.value)">${subOpts}</select></div>
+              <div class="full"><label>Наименование товара / услуги *</label><input value="${esc(e.name)}" placeholder="Напр.: саморезы 70 мм для опалубки" oninput="updateExpense('${e.id}','name',this.value)"></div>
+              <div><label>Количество</label><input type="number" min="0" step="0.001" value="${esc(e.qty)}" oninput="updateExpense('${e.id}','qty',this.value)"></div>
+              <div><label>Ед. изм.</label><select onchange="updateExpense('${e.id}','unit',this.value)">${unitOpts}</select></div>
+              <div><label>Цена за единицу, ₽</label><input type="number" min="0" step="0.01" value="${esc(e.price)}" oninput="updateExpense('${e.id}','price',this.value)"></div>
+              <div><label>Итого</label><input readonly value="${money(a.amount)}"></div>
+              <div><label>Поставщик / магазин / человек</label><input value="${esc(e.supplier)}" placeholder="Название или ФИО" oninput="updateExpense('${e.id}','supplier',this.value)"></div>
+              <div><label>Способ оплаты</label><select onchange="updateExpense('${e.id}','payMethod',this.value)">${methodOpts}</select></div>
+              <div><label>Есть чек?</label><select onchange="updateExpense('${e.id}','hasCheck',this.value)"><option ${e.hasCheck==='да'?'selected':''}>да</option><option ${e.hasCheck==='нет'?'selected':''}>нет</option></select></div>
+              <div><label>Причина отсутствия чека</label><select onchange="updateExpense('${e.id}','noCheckReason',this.value)">${reasonOpts}</select></div>
+              <div><label>№ чека / накладной</label><input value="${esc(e.docNumber)}" placeholder="если есть" oninput="updateExpense('${e.id}','docNumber',this.value)"></div>
+              <div><label>Вид работ</label><select onchange="updateExpense('${e.id}','workType',this.value)">${workOpts}</select></div>
+              <div><label>Согласовано?</label><select onchange="updateExpense('${e.id}','approved',this.value)"><option ${e.approved==='нет'?'selected':''}>нет</option><option ${e.approved==='да'?'selected':''}>да</option><option ${e.approved==='не требуется'?'selected':''}>не требуется</option></select></div>
+              <div><label>Кто согласовал</label><input value="${esc(e.approvedBy)}" placeholder="ФИО" oninput="updateExpense('${e.id}','approvedBy',this.value)"></div>
+              <div class="full"><label>Фото чека</label><input type="file" accept="image/*" onchange="handlePhoto('${e.id}',this)"><div class="mini">${e.photoName ? 'Прикреплено имя файла: '+esc(e.photoName) : 'Без сервера фото не хранится постоянно. Сейчас фиксируется имя файла; для архива позже добавим облако или сервер.'}</div></div>
+              <div class="full"><label>Комментарий ${e.hasCheck==='нет' || a.amount>=LARGE_LIMIT ? '* обязателен' : ''}</label><textarea placeholder="Что купили, для чего, куда пошло, почему нет чека" oninput="updateExpense('${e.id}','comment',this.value)">${esc(e.comment)}</textarea></div>
+            </div>
+            ${(a.issues.length || a.warnings.length) ? `<div class="alert ${a.issues.length?'bad':'warn'}"><b>Проверка:</b> ${esc([...a.issues,...a.warnings].join('; '))}</div>` : ''}
+          </div>`;
+      }).join('');
+      bindAutoRender();
+    }
+
+    function getData(){
+      return {
+        id: editingId,
+        employee: getEmployeeName(),
+        employeeSelect: $('employee').value,
+        customEmployee: text($('customEmployee').value),
+        position: text($('position').value),
+        object: getObjectName(),
+        objectSelect: $('object').value,
+        customObject: text($('customObject').value),
+        block: text($('block').value),
+        reportDate: $('reportDate').value,
+        period: $('period').value,
+        advanceDate: $('advanceDate').value,
+        advanceAmount: num($('advanceAmount').value),
+        advanceMethod: $('advanceMethod').value,
+        receivedFrom: text($('receivedFrom').value),
+        advancePurpose: text($('advancePurpose').value),
+        managerComment: text($('managerComment').value),
+        returnStatus: $('returnStatus').value,
+        returnAmountFact: num($('returnAmountFact').value),
+        returnDate: $('returnDate').value,
+        returnMethod: $('returnMethod').value,
+        returnTo: text($('returnTo').value),
+        overrunApproved: $('overrunApproved').value,
+        overrunApprovedBy: text($('overrunApprovedBy').value),
+        overrunApprovedDate: $('overrunApprovedDate').value,
+        overrunReason: text($('overrunReason').value),
+        manualStatus: $('manualStatus').value,
+        employeeComment: text($('employeeComment').value),
+        extraComment: text($('extraComment').value),
+        expenses: expenses.map(e => ({...e}))
+      };
+    }
+
+    function calc(d=getData()){
+      const analyses = d.expenses.map(e => ({expense:e, ...expenseAnalysis(e)}));
+      const spent = analyses.reduce((s,a) => s+a.amount,0);
+      const withChecks = analyses.filter(a => a.expense.hasCheck === 'да').reduce((s,a) => s+a.amount,0);
+      const noChecks = spent - withChecks;
+      const balance = d.advanceAmount - spent;
+      const returnAmount = Math.max(balance,0);
+      const overAmount = Math.max(-balance,0);
+      const noProofPercent = spent ? Math.round(noChecks / spent * 100) : 0;
+      const large = analyses.filter(a => a.amount >= LARGE_LIMIT);
+      const approval = analyses.filter(a => a.amount >= APPROVAL_LIMIT);
+      const noCheckList = analyses.filter(a => a.expense.hasCheck === 'нет');
+      const disputed = analyses.filter(a => a.issues.length || a.cls === 'bad');
+      const vague = analyses.filter(a => a.vague);
+      const byCat = {};
+      const byWork = {};
+      analyses.forEach(a => {
+        const e = a.expense;
+        byCat[e.mainCategory] = (byCat[e.mainCategory]||0) + a.amount;
+        byWork[e.workType] = (byWork[e.workType]||0) + a.amount;
+      });
+      const avgRisk = analyses.length ? Math.round(analyses.reduce((s,a)=>s+a.risk,0)/analyses.length) : 0;
+      const cashGap = Math.max(returnAmount - (d.returnAmountFact || 0), 0);
+      const problems = buildProblems(d, {spent, withChecks, noChecks, balance, returnAmount, overAmount, noProofPercent, large, approval, noCheckList, disputed, vague, analyses, avgRisk, cashGap});
+      const quality = calcQuality(d, {spent, noProofPercent, noCheckList, large, approval, disputed, vague, analyses, overAmount, avgRisk, cashGap});
+      const trust = calcTrust(d, {spent, noProofPercent, noCheckList, large, disputed, vague, overAmount});
+      const system = calcSystemStatus(d, problems, quality);
+      const nextAction = getNextAction(d, {problems, system, returnAmount, overAmount, cashGap, noCheckList, approval});
+      return {analyses, spent, withChecks, noChecks, balance, returnAmount, overAmount, noProofPercent, large, approval, noCheckList, disputed, vague, byCat, byWork, problems, quality, trust, system, avgRisk, cashGap, nextAction};
+    }
+
+    function buildProblems(d,c){
+      const arr = [];
+      if(!d.employee) arr.push({level:'warn', text:'Не указан сотрудник'});
+      if(!d.object) arr.push({level:'warn', text:'Не указан объект'});
+      if(!d.reportDate) arr.push({level:'warn', text:'Не указана дата отчёта'});
+      if(!d.advanceDate) arr.push({level:'warn', text:'Не указана дата получения денег'});
+      if(!d.advanceAmount) arr.push({level:'warn', text:'Не указана сумма аванса'});
+      if(!d.advancePurpose) arr.push({level:'warn', text:'Не указано назначение аванса'});
+      if(!d.expenses.length) arr.push({level:'warn', text:'Нет расходных позиций'});
+      const roleLimit = getAdvanceLimit(d.position);
+      if(d.advanceAmount > roleLimit) arr.push({level:'warn', text:`Аванс выше стандартного лимита по должности: ${money(roleLimit)}`});
+      if(c.noCheckList.length) arr.push({level:'bad', text:`Есть расходы без чека: ${c.noCheckList.length} поз., сумма ${money(c.noChecks)}`});
+      if(c.approval.length) arr.push({level:'bad', text:`Есть расходы от 60 000 ₽: ${c.approval.length} поз., нужно согласование`});
+      if(c.overAmount > 0 && d.overrunApproved !== 'да') arr.push({level:'bad', text:`Перерасход ${money(c.overAmount)} без согласования руководителя`});
+      if(c.returnAmount > 0 && d.returnStatus === 'нет') arr.push({level:'warn', text:`Остаток к возврату ${money(c.returnAmount)} не отмечен как возвращённый`});
+      if(c.returnAmount > 0 && d.returnStatus !== 'нет' && c.cashGap > 0) arr.push({level:'warn', text:`Фактический возврат меньше расчётного остатка на ${money(c.cashGap)}`});
+      if(c.noProofPercent > 30) arr.push({level:'bad', text:`Слишком много расходов без чеков: ${c.noProofPercent}%`});
+      if(c.avgRisk >= 60) arr.push({level:'bad', text:`Средний риск расходов высокий: ${c.avgRisk}/100`});
+      if(d.period === 'день' && d.reportDate === today() && new Date().getHours() >= 19 && d.manualStatus === 'черновик') arr.push({level:'warn', text:'Дневной отчёт после 19:00 ещё в черновике'});
+      c.analyses.forEach((a,i) => a.issues.forEach(issue => arr.push({level:'bad', text:`Расход №${i+1}: ${issue}`})));
+      c.analyses.forEach((a,i) => a.warnings.forEach(w => arr.push({level:'warn', text:`Расход №${i+1}: ${w}`})));
+      return arr;
+    }
+
+    function calcQuality(d,c){
+      let score = 100;
+      score -= c.noCheckList.length * 10;
+      score -= c.noCheckList.filter(a => !text(a.expense.noCheckReason)).length * 15;
+      score -= c.large.filter(a => !text(a.expense.comment)).length * 15;
+      score -= c.approval.filter(a => a.expense.approved !== 'да').length * 25;
+      score -= c.vague.length * 10;
+      score -= c.analyses.filter(a => !text(a.expense.supplier)).length * 5;
+      if(c.overAmount > 0 && d.overrunApproved !== 'да') score -= 20;
+      if(c.cashGap > 0) score -= 10;
+      if(c.avgRisk >= 60) score -= 15;
+      if(c.noProofPercent > 30) score -= 25;
+      if(!d.employee || !d.object || !d.advanceAmount || !d.advancePurpose) score -= 20;
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    function calcTrust(d,c){
+      let score = 100;
+      score -= c.noCheckList.length * 8;
+      score -= c.vague.length * 7;
+      score -= c.disputed.length * 5;
+      if(c.noProofPercent > 30) score -= 20;
+      if(c.overAmount > 0) score -= 15;
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    function calcSystemStatus(d, problems, quality){
+      const hasBad = problems.some(p => p.level === 'bad');
+      const hasWarn = problems.some(p => p.level === 'warn');
+      if(hasBad || quality < 50) return {label:'красный риск', cls:'bad'};
+      if(hasWarn || quality < 75) return {label:'требует проверки', cls:'warn'};
+      return {label:'нормальный', cls:'ok'};
+    }
+
+
+    function getNextAction(d,c){
+      const bad = c.problems.filter(p => p.level === 'bad');
+      if(!d.employee || !d.object || !d.advanceAmount) return {cls:'warn', text:'заполнить сотрудника, объект и сумму аванса'};
+      if(bad.length) return {cls:'bad', text:'исправить красные замечания перед закрытием'};
+      if(c.returnAmount > 0 && d.returnStatus !== 'да' && d.returnStatus !== 'не требуется') return {cls:'warn', text:`вернуть остаток ${money(c.returnAmount)} или отметить фактический возврат`};
+      if(c.overAmount > 0 && d.overrunApproved !== 'да') return {cls:'bad', text:`согласовать перерасход ${money(c.overAmount)}`};
+      if(d.manualStatus === 'черновик') return {cls:'warn', text:'сохранить и отправить отчёт руководителю'};
+      return {cls:'ok', text:'отчёт можно принять / закрыть'};
+    }
+
+    function renderAll(){
+      const d = getData();
+      const c = calc(d);
+      $('sumReceived').textContent = money(d.advanceAmount);
+      $('sumSpent').textContent = money(c.spent);
+      $('sumWithChecks').textContent = money(c.withChecks);
+      $('sumNoChecks').textContent = money(c.noChecks);
+      $('sumReturn').textContent = money(c.returnAmount);
+      $('sumOver').textContent = money(c.overAmount);
+      $('noProofPercent').textContent = c.noProofPercent + '%';
+      $('qualityScore').textContent = c.quality + '/100';
+      $('trustScore').textContent = c.trust + '/100';
+      $('roleLimit').textContent = money(getAdvanceLimit(d.position));
+      $('largeCount').textContent = c.large.length;
+      $('approvalCount').textContent = c.approval.length;
+      $('disputedCount').textContent = c.disputed.length;
+      $('vagueCount').textContent = c.vague.length;
+      $('avgRisk').textContent = c.avgRisk + '/100';
+      $('cashGap').textContent = money(c.cashGap);
+      $('nextAction').className = 'next-action ' + c.nextAction.cls;
+      $('nextAction').textContent = 'Следующее действие: ' + c.nextAction.text;
+      $('statusPill').innerHTML = `<span class="pill ${c.system.cls}">${esc(c.system.label)}</span><span class="pill ${d.manualStatus==='принят'||d.manualStatus==='закрыт'?'ok':d.manualStatus==='требует проверки'||d.manualStatus==='отклонён'?'bad':'warn'}">ручной: ${esc(d.manualStatus)}</span>`;
+      $('advanceWarning').innerHTML = d.advanceAmount > getAdvanceLimit(d.position) ? `<div class="alert warn">Аванс ${money(d.advanceAmount)} выше стандартного лимита для должности “${esc(d.position)}” — ${money(getAdvanceLimit(d.position))}. Нужен контроль руководителя.</div>` : '';
+      $('warnings').innerHTML = renderProblems(c.problems);
+      $('reportText').textContent = buildWhatsAppReport(d,c);
+      renderHistory(false);
+    }
+
+    function renderProblems(problems){
+      if(!problems.length) return '<div class="alert ok"><b>Проверка:</b> критичных замечаний нет. Отчёт можно закрывать после фактического возврата остатка.</div>';
+      const top = problems.slice(0,12);
+      return `<div class="alert ${problems.some(p=>p.level==='bad')?'bad':'warn'}"><b>Что исправить перед отправкой:</b><br>${top.map(p => '• '+esc(p.text)).join('<br>')}${problems.length>12?`<br>… ещё ${problems.length-12}`:''}</div>`;
+    }
+
+    function buildWhatsAppReport(d,c){
+      const lines = [];
+      lines.push('📌 ОТЧЁТ ПО ПОДОТЧЁТНЫМ СРЕДСТВАМ');
+      lines.push('');
+      lines.push(`Сотрудник: ${d.employee || 'не указано'}`);
+      lines.push(`Должность: ${d.position || 'не указано'}`);
+      lines.push(`Объект: ${d.object || 'не указан'}${d.block ? ' / '+d.block : ''}`);
+      lines.push(`Дата отчёта: ${d.reportDate || 'не указана'}`);
+      lines.push(`Период: ${d.period}`);
+      lines.push(`Статус системы: ${c.system.label}`);
+      lines.push(`Ручной статус: ${d.manualStatus}`);
+      lines.push('');
+      lines.push('💰 ДЕНЬГИ');
+      lines.push(`Получено: ${money(d.advanceAmount)} (${d.advanceMethod})`);
+      lines.push(`Дата получения: ${d.advanceDate || 'не указана'}`);
+      lines.push(`От кого: ${d.receivedFrom || 'не указано'}`);
+      lines.push(`Назначение: ${d.advancePurpose || 'не указано'}`);
+      lines.push(`Потрачено: ${money(c.spent)}`);
+      lines.push(c.balance >= 0 ? `К возврату: ${money(c.returnAmount)}` : `Перерасход: ${money(c.overAmount)} — требуется подтверждение`);
+      if(c.returnAmount > 0){
+        lines.push(`Возврат остатка: ${d.returnStatus}; факт: ${money(d.returnAmountFact)}; дата: ${d.returnDate || '-'}; кому: ${d.returnTo || '-'}`);
+      }
+      if(c.overAmount > 0){
+        lines.push(`Перерасход согласован: ${d.overrunApproved}; кто: ${d.overrunApprovedBy || '-'}; причина: ${d.overrunReason || '-'}`);
+      }
+      lines.push('');
+      lines.push('📊 СВЕРКА');
+      lines.push(`С чеками: ${money(c.withChecks)}`);
+      lines.push(`Без чеков: ${money(c.noChecks)} (${c.noProofPercent}%)`);
+      lines.push(`Качество отчёта: ${c.quality}/100`);
+      lines.push(`Доверие сотрудника: ${c.trust}/100`);
+      lines.push(`Средний риск: ${c.avgRisk}/100`);
+      lines.push(`Следующее действие: ${c.nextAction.text}`);
+      lines.push(`Крупных расходов от 50 000 ₽: ${c.large.length}`);
+      lines.push(`Расходов от 60 000 ₽: ${c.approval.length}`);
+      lines.push('');
+      lines.push('📦 РАСХОДЫ ПО КАТЕГОРИЯМ');
+      Object.keys(c.byCat).length ? Object.entries(c.byCat).forEach(([k,v]) => lines.push(`${k}: ${money(v)}`)) : lines.push('Расходов нет');
+      lines.push('');
+      lines.push('🧾 РАСХОДНЫЕ ПОЗИЦИИ');
+      c.analyses.forEach((a,i) => {
+        const e = a.expense;
+        lines.push(`${i+1}. ${e.date || '-'} — ${e.mainCategory}/${e.subCategory}: ${e.name || 'без названия'} — ${e.qty || 0} ${e.unit} × ${money(e.price)} = ${money(a.amount)}; чек: ${e.hasCheck}; причина без чека: ${e.noCheckReason || '-'}; поставщик: ${e.supplier || '-'}; работы: ${e.workType}; статус: ${a.status}; риск: ${a.risk}/100; комментарий: ${e.comment || '-'}`);
+      });
+      lines.push('');
+      lines.push('⚠️ РАСХОДЫ БЕЗ ЧЕКОВ');
+      c.noCheckList.length ? c.noCheckList.forEach(a => lines.push(`- ${a.expense.name || 'без названия'} — ${money(a.amount)}; причина: ${a.expense.noCheckReason || 'не указана'}`)) : lines.push('Нет');
+      lines.push('');
+      lines.push('🔎 СПОРНЫЕ / ТРЕБУЮТ ПРОВЕРКИ');
+      c.problems.filter(p => p.level === 'bad').length ? c.problems.filter(p => p.level === 'bad').slice(0,12).forEach(p => lines.push(`- ${p.text}`)) : lines.push('Нет');
+      if(d.managerComment){ lines.push(''); lines.push(`Комментарий руководителя: ${d.managerComment}`); }
+      if(d.employeeComment || d.extraComment){ lines.push(''); lines.push(`Комментарий сотрудника: ${[d.employeeComment,d.extraComment].filter(Boolean).join(' ')}`); }
+      lines.push('');
+      lines.push('Правило: нет чека — есть красный флажок. Нет пояснения — расход требует проверки.');
+      lines.push(`Сформировано: ${nowStamp()} · ${APP_VERSION}`);
+      return lines.join('\n');
+    }
+
+    function saveReport(){
+      const d = getData();
+      const c = calc(d);
+      d.id = editingId || uid();
+      d.savedAt = new Date().toISOString();
+      d.total = c.spent;
+      d.systemStatus = c.system.label;
+      d.quality = c.quality;
+      d.trust = c.trust;
+      d.version = APP_VERSION;
+      d.nextAction = c.nextAction.text;
+      const list = getReports();
+      const idx = list.findIndex(x => x.id === d.id);
+      if(idx >= 0) list[idx] = d; else list.unshift(d);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      editingId = d.id;
+      renderHistory();
+      alert('Отчёт сохранён в браузере.');
+    }
+
+    function getReports(){
+      try{return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')}catch(e){return []}
+    }
+
+    function renderHistory(updateFromRenderAll=true){
+      const box = $('history');
+      if(!box) return;
+      const list = getReports();
+      const fe = text($('filterEmployee').value).toLowerCase();
+      const fo = text($('filterObject').value).toLowerCase();
+      const fd = $('filterDate').value;
+      const fs = $('filterStatus').value;
+      const filtered = list.filter(r =>
+        (!fe || String(r.employee||'').toLowerCase().includes(fe)) &&
+        (!fo || String(r.object||'').toLowerCase().includes(fo)) &&
+        (!fd || r.reportDate === fd) &&
+        (!fs || r.systemStatus === fs)
+      );
+      box.innerHTML = filtered.length ? filtered.map(r => `
+        <div class="history-item">
+          <div class="history-title">${esc(r.employee || 'Без сотрудника')} · ${esc(r.object || 'Без объекта')}</div>
+          <div class="mini">${esc(r.reportDate || '-')} · ${esc(r.period || '-')} · потрачено ${money(r.total || 0)} · система: ${esc(r.systemStatus || '-')} · качество ${r.quality ?? '-'}/100</div>
+          <div class="row-actions">
+            <button class="btn blue smallbtn" onclick="loadReport('${r.id}')">Открыть</button>
+            <button class="btn secondary smallbtn" onclick="duplicateReport('${r.id}')">Дублировать</button>
+            <button class="btn red smallbtn" onclick="deleteReport('${r.id}')">Удалить</button>
+          </div>
+        </div>`).join('') : '<p class="hint">Сохранённых отчётов пока нет.</p>';
+    }
+
+    function loadReport(id){
+      const r = getReports().find(x => x.id === id);
+      if(!r) return;
+      editingId = r.id;
+      setSelectOrCustom('employee', 'customEmployee', 'customEmployeeWrap', r.employeeSelect || r.employee, r.customEmployee || r.employee, 'Другое лицо');
+      onEmployeeChange();
+      $('position').value = r.position || $('position').value;
+      setSelectOrCustom('object', 'customObject', 'customObjectWrap', r.objectSelect || r.object, r.customObject || r.object, 'Другое');
+      onObjectChange();
+      ['block','reportDate','period','advanceDate','advanceMethod','receivedFrom','advancePurpose','managerComment','returnStatus','returnDate','returnMethod','returnTo','overrunApproved','overrunApprovedBy','overrunApprovedDate','overrunReason','manualStatus','employeeComment','extraComment'].forEach(k => { if($(k)) $(k).value = r[k] || ''; });
+      $('advanceAmount').value = r.advanceAmount || '';
+      $('returnAmountFact').value = r.returnAmountFact || '';
+      expenses = (r.expenses && r.expenses.length ? r.expenses : []);
+      if(!expenses.length) addExpense({render:false});
+      renderExpenses(); renderAll();
+      scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function setSelectOrCustom(selectId, inputId, wrapId, selectValue, customValue, customOption){
+      const select = $(selectId);
+      const exists = [...select.options].some(o => o.value === selectValue);
+      select.value = exists ? selectValue : customOption;
+      if(!exists) $(inputId).value = customValue || '';
+      $(wrapId).classList.toggle('hidden', exists);
+    }
+
+    function duplicateReport(id){
+      const r = getReports().find(x => x.id === id);
+      if(!r) return;
+      const copy = JSON.parse(JSON.stringify(r));
+      copy.id = uid();
+      copy.savedAt = new Date().toISOString();
+      copy.manualStatus = 'черновик';
+      copy.reportDate = today();
+      copy.expenses = (copy.expenses || []).map(e => ({...e, id: uid()}));
+      const list = getReports();
+      list.unshift(copy);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderHistory();
+      loadReport(copy.id);
+    }
+
+    function deleteReport(id){
+      if(!confirm('Удалить отчёт из истории?')) return;
+      const list = getReports().filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      if(editingId === id) editingId = null;
+      renderHistory();
+    }
+
+    function clearForm(){
+      if(!confirm('Очистить текущую форму? История сохранённых отчётов останется.')) return;
+      editingId = null;
+      document.querySelectorAll('input,textarea').forEach(el => {
+        if(!['filterEmployee','filterObject','filterDate'].includes(el.id)) el.value = '';
+      });
+      $('employee').value = 'Хъыданыжь Заур';
+      $('object').value = 'ЖК Нальчик';
+      $('period').value = 'день';
+      $('reportDate').value = today();
+      $('advanceDate').value = today();
+      $('advanceMethod').value = 'наличные';
+      $('returnMethod').value = 'наличные';
+      $('returnStatus').value = 'нет';
+      $('overrunApproved').value = 'нет';
+      $('manualStatus').value = 'черновик';
+      onEmployeeChange(); onObjectChange();
+      expenses = [];
+      addExpense({render:false});
+      renderExpenses(); renderAll();
+    }
+
+    async function copyReport(){
+      const report = $('reportText').textContent;
+      try{ await navigator.clipboard.writeText(report); alert('Отчёт скопирован.'); }
+      catch(e){ prompt('Скопируйте отчёт вручную:', report); }
+    }
+
+    function sendWhatsApp(){
+      const text = encodeURIComponent($('reportText').textContent);
+      window.open(`https://wa.me/${WA_PHONE}?text=${text}`, '_blank');
+    }
+
+
+    function printPDF(){
+      window.print();
+    }
+
+    function exportJSON(){
+      const payload = {
+        app: 'accountable-money',
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        currentReport: getData(),
+        reports: getReports()
+      };
+      downloadBlob(JSON.stringify(payload, null, 2), 'podotchet_backup_'+today()+'.json', 'application/json;charset=utf-8');
+    }
+
+    function handleImportJSON(input){
+      const file = input.files && input.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try{
+          const payload = JSON.parse(reader.result);
+          const incoming = Array.isArray(payload) ? payload : (payload.reports || []);
+          if(!Array.isArray(incoming)) throw new Error('В файле нет массива отчётов');
+          const current = getReports();
+          const map = new Map(current.map(r => [r.id, r]));
+          incoming.forEach(r => { if(r && r.id) map.set(r.id, r); });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...map.values()].sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')))));
+          renderHistory();
+          alert('Импорт выполнен. Отчёты добавлены в историю.');
+        }catch(err){
+          alert('Не удалось импортировать JSON: ' + err.message);
+        }finally{
+          input.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function downloadCSV(){
+      const d = getData();
+      const c = calc(d);
+      const rows = [
+        ['Сотрудник','Должность','Объект','Участок','Дата отчёта','Период','Получено','Потрачено','К возврату','Перерасход','Качество','Статус системы'],
+        [d.employee,d.position,d.object,d.block,d.reportDate,d.period,d.advanceAmount,c.spent,c.returnAmount,c.overAmount,c.quality,c.system.label],
+        [],
+        ['№','Дата','Категория','Подкатегория','Наименование','Количество','Ед.','Цена','Сумма','Поставщик','Оплата','Чек','Причина без чека','Документ','Вид работ','Статус','Риск','Комментарий']
+      ];
+      c.analyses.forEach((a,i) => {
+        const e = a.expense;
+        rows.push([i+1,e.date,e.mainCategory,e.subCategory,e.name,e.qty,e.unit,e.price,a.amount,e.supplier,e.payMethod,e.hasCheck,e.noCheckReason,e.docNumber,e.workType,a.status,a.risk,e.comment]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(csvCell).join(';')).join('\n');
+      downloadBlob(csv, filenameBase(d)+'.csv', 'text/csv;charset=utf-8');
+    }
+
+    function csvCell(v){
+      const s = String(v ?? '');
+      return /[;"\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+    }
+
+    function downloadWord(){
+      const d = getData();
+      const c = calc(d);
+      const statusColor = c.system.cls === 'ok' ? '#168a45' : c.system.cls === 'warn' ? '#9a6b00' : '#b71c1c';
+      const rows = c.analyses.map((a,i) => {
+        const e = a.expense;
+        return `<tr>
+          <td>${i+1}</td><td>${esc(e.date)}</td><td>${esc(e.mainCategory)}<br><small>${esc(e.subCategory)}</small></td><td>${esc(e.name || 'без названия')}</td><td>${esc(e.qty)} ${esc(e.unit)}</td><td>${money(e.price)}</td><td><b>${money(a.amount)}</b></td><td>${esc(e.hasCheck)}<br><small>${esc(e.noCheckReason || '-')}</small></td><td>${esc(e.supplier || '-')}</td><td>${esc(e.workType)}</td><td>${esc(a.status)}<br><small>риск ${a.risk}/100</small></td>
+        </tr>`;
+      }).join('');
+      const problems = c.problems.length ? c.problems.map(p => `<li>${esc(p.text)}</li>`).join('') : '<li>Критичных замечаний нет</li>';
+      const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Отчёт подотчёт</title>
+        <style>
+          body{font-family:Arial,sans-serif;color:#111;margin:28px}.top{background:#111827;color:#fff;padding:18px;border-radius:12px}.top h1{margin:0 0 6px;font-size:24px}.muted{color:#cbd5e1}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.card{border:1px solid #d8dee9;border-radius:10px;padding:12px;background:#f8fafc}.label{font-size:11px;color:#64748b;text-transform:uppercase}.value{font-size:18px;font-weight:800;margin-top:4px}.status{display:inline-block;padding:6px 10px;border-radius:20px;background:${statusColor};color:#fff;font-weight:700}.section{margin-top:18px}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #d8dee9;padding:7px;font-size:12px;vertical-align:top}th{background:#e5e7eb}.warn{border-left:5px solid ${statusColor};background:#fff7ed;padding:10px;border-radius:8px}small{color:#64748b}.sign{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}.sign div{border-top:1px solid #111;padding-top:8px}</style>
+        </head><body>
+        <div class="top"><h1>Отчёт по подотчётным средствам</h1><div class="muted">Строительная компания · технический финансовый контроль</div></div>
+        <div class="section"><span class="status">${esc(c.system.label)} · качество ${c.quality}/100</span> <b>Следующее действие:</b> ${esc(c.nextAction.text)}</div>
+        <div class="grid">
+          <div class="card"><div class="label">Сотрудник</div><div class="value">${esc(d.employee || '-')}</div><small>${esc(d.position || '-')}</small></div>
+          <div class="card"><div class="label">Объект</div><div class="value">${esc(d.object || '-')}</div><small>${esc(d.block || '')}</small></div>
+          <div class="card"><div class="label">Дата / период</div><div class="value">${esc(d.reportDate || '-')}</div><small>${esc(d.period)}</small></div>
+          <div class="card"><div class="label">Ручной статус</div><div class="value">${esc(d.manualStatus)}</div></div>
+          <div class="card"><div class="label">Получено</div><div class="value">${money(d.advanceAmount)}</div></div>
+          <div class="card"><div class="label">Потрачено</div><div class="value">${money(c.spent)}</div></div>
+          <div class="card"><div class="label">К возврату</div><div class="value">${money(c.returnAmount)}</div></div>
+          <div class="card"><div class="label">Перерасход</div><div class="value">${money(c.overAmount)}</div></div>
+          <div class="card"><div class="label">С чеками</div><div class="value">${money(c.withChecks)}</div></div>
+          <div class="card"><div class="label">Без чеков</div><div class="value">${money(c.noChecks)}</div><small>${c.noProofPercent}%</small></div>
+          <div class="card"><div class="label">Крупные расходы</div><div class="value">${c.large.length}</div></div>
+          <div class="card"><div class="label">Согласование</div><div class="value">${c.approval.length}</div></div>
+          <div class="card"><div class="label">Средний риск</div><div class="value">${c.avgRisk}/100</div></div>
+          <div class="card"><div class="label">Недовозврат</div><div class="value">${money(c.cashGap)}</div></div>
+        </div>
+        <div class="section"><h2>Назначение аванса</h2><p>${esc(d.advancePurpose || '-')}</p><p><b>Получено:</b> ${esc(d.advanceMethod)} · ${esc(d.advanceDate || '-')} · от ${esc(d.receivedFrom || '-')}</p></div>
+        <div class="section warn"><h2>Что требует внимания</h2><ul>${problems}</ul></div>
+        <div class="section"><h2>Расходы по категориям</h2><table><tr><th>Категория</th><th>Сумма</th></tr>${Object.entries(c.byCat).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('') || '<tr><td colspan="2">Нет расходов</td></tr>'}</table></div>
+        <div class="section"><h2>Расходные позиции</h2><table><tr><th>№</th><th>Дата</th><th>Категория</th><th>Наименование</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th>Чек</th><th>Поставщик</th><th>Работы</th><th>Статус</th></tr>${rows || '<tr><td colspan="11">Нет расходов</td></tr>'}</table></div>
+        <div class="section"><h2>Возврат и перерасход</h2><p><b>Остаток возвращён:</b> ${esc(d.returnStatus)} · <b>факт:</b> ${money(d.returnAmountFact)} · <b>дата:</b> ${esc(d.returnDate || '-')} · <b>кому:</b> ${esc(d.returnTo || '-')}</p><p><b>Перерасход согласован:</b> ${esc(d.overrunApproved)} · <b>кто:</b> ${esc(d.overrunApprovedBy || '-')} · <b>причина:</b> ${esc(d.overrunReason || '-')}</p></div>
+        <div class="section"><h2>Комментарии</h2><p><b>Руководитель:</b> ${esc(d.managerComment || '-')}</p><p><b>Сотрудник:</b> ${esc([d.employeeComment,d.extraComment].filter(Boolean).join(' ') || '-')}</p></div>
+        <div class="section"><small>Сформировано: ${esc(nowStamp())} · ${esc(APP_VERSION)}</small></div>
+        <div class="sign"><div>Сотрудник / подпись</div><div>Руководитель / подпись</div></div>
+        </body></html>`;
+      downloadBlob(html, filenameBase(d)+'.doc', 'application/msword;charset=utf-8');
+    }
+
+    function filenameBase(d){
+      return 'podotchet_'+(d.reportDate || today())+'_'+(d.employee || 'sotrudnik').replace(/[^а-яА-ЯёЁa-zA-Z0-9]+/g,'_');
+    }
+
+    function downloadBlob(content, filename, type){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    init();
+  </script>
+</body>
+</html>

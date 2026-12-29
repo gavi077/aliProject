@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>СтройЭксперт — Hybrid Clean v3</title>
+  <style>
+    :root{
+      --bg:#f4f3ef;
+      --bg2:#ebe8df;
+      --card:#ffffff;
+      --ink:#1f2933;
+      --muted:#68737d;
+      --line:#dde0df;
+      --soft:#f8f8f5;
+      --accent:#163c5a;
+      --accent2:#2f6f62;
+      --sand:#c7a66a;
+      --warn:#b7791f;
+      --shadow:0 18px 50px rgba(28,39,49,.10);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:
+        linear-gradient(90deg, rgba(22,60,90,.035) 1px, transparent 1px),
+        linear-gradient(rgba(22,60,90,.035) 1px, transparent 1px),
+        radial-gradient(circle at top left, rgba(199,166,106,.22), transparent 35%),
+        linear-gradient(135deg,var(--bg),var(--bg2));
+      background-size:34px 34px,34px 34px,100% 100%,100% 100%;
+      min-height:100vh;
+    }
+    button,input,select{font:inherit}
+    .app{width:min(1120px,100%);margin:0 auto;padding:18px 14px 34px}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      margin:-18px -14px 18px;padding:14px;
+      backdrop-filter:blur(18px);
+      background:rgba(244,243,239,.82);
+      border-bottom:1px solid rgba(31,41,51,.08)
+    }
+    .top-inner{width:min(1120px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;flex-direction:column;line-height:1.08}
+    .brand strong{font-size:18px;letter-spacing:.2px}
+    .brand span{font-size:12px;color:var(--muted);margin-top:3px}
+    .progress-wrap{flex:1;max-width:360px;display:flex;align-items:center;gap:10px}
+    .progress{height:8px;background:#dadbd7;border-radius:999px;overflow:hidden;flex:1}
+    .bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.35s ease}
+    .progress-num{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+    .shell{display:grid;grid-template-columns:1fr 310px;gap:18px;align-items:start}
+    .panel{
+      background:rgba(255,255,255,.84);
+      border:1px solid rgba(31,41,51,.08);
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    .step{display:none;padding:26px;min-height:610px;animation:fade .28s ease}
+    .step.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;background:#eef3f4;border:1px solid #dce6e8;padding:8px 11px;border-radius:999px;margin-bottom:18px}
+    h1{font-size:clamp(36px,6vw,68px);line-height:.96;margin:0 0 16px;letter-spacing:-.06em}
+    h2{font-size:clamp(25px,4vw,38px);line-height:1.06;margin:0 0 10px;letter-spacing:-.04em}
+    h3{font-size:18px;margin:0 0 10px}
+    p{color:var(--muted);line-height:1.55;margin:0 0 16px}
+    .hero-text{font-size:18px;max-width:680px;color:#4b5660}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .btn{border:0;border-radius:16px;padding:14px 18px;font-weight:800;cursor:pointer;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#245d82);color:#fff;box-shadow:0 12px 28px rgba(22,60,90,.22)}
+    .btn.secondary{background:#eef0ec;color:var(--ink);border:1px solid var(--line)}
+    .btn:hover{transform:translateY(-1px)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .option{
+      position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#fafaf7);border-radius:20px;padding:18px;cursor:pointer;transition:.18s ease;min-height:104px;
+    }
+    .option:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(28,39,49,.08)}
+    .option.selected{border-color:rgba(22,60,90,.75);box-shadow:0 0 0 3px rgba(22,60,90,.10);background:linear-gradient(180deg,#fff,#f2f6f6)}
+    .option .title{font-weight:850;font-size:17px;margin-bottom:6px}
+    .option .desc{font-size:13px;color:var(--muted);line-height:1.4}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .field{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px}
+    .field label{display:block;font-size:13px;color:var(--muted);font-weight:750;margin-bottom:8px}
+    .field input,.field select{width:100%;border:0;background:#fff;border:1px solid #e1e4e1;border-radius:14px;padding:12px 12px;color:var(--ink);outline:none}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 14px;font-weight:750;color:#394550;cursor:pointer;transition:.18s ease;user-select:none}
+    .chip.active{background:#173e5d;color:#fff;border-color:#173e5d;box-shadow:0 9px 18px rgba(22,60,90,.15)}
+    .hint{margin-top:20px;border:1px solid rgba(199,166,106,.35);background:linear-gradient(135deg,#fffdf7,#f8f3e7);border-radius:20px;padding:16px}
+    .hint b{display:block;color:#7a5618;margin-bottom:6px}
+    .hint p{font-size:14px;margin:0;color:#61513c}
+    .side{position:sticky;top:84px;display:flex;flex-direction:column;gap:12px}
+    .summary-card{padding:20px;background:rgba(255,255,255,.82);border:1px solid rgba(31,41,51,.08);box-shadow:var(--shadow);border-radius:24px}
+    .summary-card h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:12px}
+    .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #d8dad5;padding:10px 0;font-size:14px}
+    .kv span:first-child{color:var(--muted)}
+    .trust{padding:16px;border-radius:20px;background:#1f2933;color:#fff;box-shadow:var(--shadow)}
+    .trust b{display:block;margin-bottom:6px;color:#e9d29b}
+    .trust p{color:#d8dee2;font-size:14px;margin:0}
+    .nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid #e3e5e1;padding-top:16px}
+    .result-hero{background:linear-gradient(135deg,#173e5d,#2f6f62);color:#fff;border-radius:26px;padding:24px;margin:20px 0;box-shadow:0 22px 50px rgba(22,60,90,.22)}
+    .result-hero p{color:#e5eef0;margin:0}
+    .budget{font-size:clamp(28px,5vw,50px);letter-spacing:-.05em;font-weight:900;margin:8px 0}
+    .result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+    .metric small{display:block;color:var(--muted);margin-bottom:7px}
+    .metric strong{font-size:22px;letter-spacing:-.03em}
+    .section-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:12px}
+    .stage{display:grid;grid-template-columns:130px 1fr 56px;gap:12px;align-items:center;margin:12px 0}
+    .stage-name{font-size:13px;font-weight:800;color:#3d4852}
+    .stagebar{height:11px;background:#eceeea;border-radius:999px;overflow:hidden}
+    .stagebar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--sand));border-radius:999px}
+    .stage-val{text-align:right;color:var(--muted);font-size:13px;font-weight:800}
+    .attention{display:grid;gap:9px;margin-top:10px}
+    .attention li{list-style:none;background:#fff9ed;border:1px solid #f0dfb9;border-radius:15px;padding:12px 13px;color:#5d491f;font-size:14px;line-height:1.4}
+    .tips{display:grid;gap:9px;margin-top:10px}
+    .tips li{list-style:none;background:#f3f7f6;border:1px solid #dce8e5;border-radius:15px;padding:12px 13px;color:#314b45;font-size:14px;line-height:1.4}
+    details{background:#fafaf7;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+    summary{cursor:pointer;font-weight:850;color:#24313c}
+    details p, details li{font-size:14px;color:var(--muted);line-height:1.55}
+    .print-only{display:none}
+    @media (max-width:900px){
+      .shell{grid-template-columns:1fr}.side{position:static;order:-1}.progress-wrap{max-width:190px}.step{min-height:auto;padding:22px}.grid,.formgrid,.result-grid{grid-template-columns:1fr}.stage{grid-template-columns:105px 1fr 46px} h1{font-size:44px}
+    }
+    @media print{
+      body{background:#fff}.topbar,.side,.nav,.actions .secondary{display:none!important}.app{padding:0}.shell{display:block}.panel{box-shadow:none;border:0}.step{display:none!important}.step.result{display:block!important}.btn{display:none}.print-only{display:block}.section-card,.metric,.result-hero{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-inner">
+      <div class="brand"><strong>СтройЭксперт</strong><span>цифровой строительный эксперт</span></div>
+      <div class="progress-wrap"><div class="progress"><div class="bar" id="progressBar"></div></div><div class="progress-num" id="progressNum">0%</div></div>
+    </div>
+  </div>
+
+  <main class="app">
+    <div class="shell">
+      <section class="panel">
+        <div class="step active" data-step="0">
+          <div class="eyebrow">КБР · предварительная оценка</div>
+          <h1>Строительство начинается с понимания.</h1>
+          <p class="hero-text">Рассчитайте ориентировочный бюджет объекта, увидьте ключевые этапы и получите понятные инженерные рекомендации без перегруза и строительного тумана.</p>
+          <div class="actions"><button class="btn primary" onclick="nextStep()">Начать расчёт</button><button class="btn secondary" onclick="showDemo()">Показать пример</button></div>
+          <div class="hint"><b>Инженер подсказывает</b><p>Самая дорогая стройка — не та, где дорогие материалы, а та, где важные решения приняли слишком поздно.</p></div>
+        </div>
+
+        <div class="step" data-step="1">
+          <div class="eyebrow">Шаг 1 из 6</div>
+          <h2>Что будем строить?</h2>
+          <p>Выберите тип объекта. От этого зависит логика расчёта и набор обязательных разделов.</p>
+          <div class="grid" data-group="type">
+            <div class="option" data-value="private"><div class="title">Частный дом</div><div class="desc">Дом для семьи: от коробки до варианта под ключ.</div></div>
+            <div class="option" data-value="mkd"><div class="title">Многоквартирный дом</div><div class="desc">МКД, коммерция на первом этаже, лифты, пожарные системы.</div></div>
+            <div class="option" data-value="commercial"><div class="title">Коммерческое здание</div><div class="desc">Магазин, офис, медцентр, склад или здание свободного назначения.</div></div>
+            <div class="option" data-value="recon"><div class="title">Реконструкция</div><div class="desc">Капитальное обновление объекта, инженерии, фасада или кровли.</div></div>
+          </div>
+          <div class="hint"><b>Что обычно упускают</b><p>Тип объекта влияет не только на цену. Он влияет на требования к пожарной безопасности, инженерии, документам и сдаче.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><button class="btn primary" onclick="nextStep()">Дальше</button></div>
+        </div>
+
+        <div class="step" data-step="2">
+          <div class="eyebrow">Шаг 2 из 6</div>
+          <h2>Основные параметры</h2>
+          <p>Минимум данных, чтобы получить первый разумный ориентир.</p>
+          <div class="formgrid">
+            <div class="field"><label>Площадь здания, м²</label><input id="area" type="number" min="20" value="180" oninput="updateAll()"></div>
+            <div class="field"><label>Этажность</label><input id="floors" type="number" min="1" value="2" oninput="updateAll()"></div>
+            <div class="field"><label>Участок</label><select id="slope" onchange="updateAll()"><option value="flat">ровный</option><option value="small">небольшой уклон</option><option value="hard">сложный склон</option></select></div>
+            <div class="field"><label>Исходные данные</label><select id="docs" onchange="updateAll()"><option value="none">проекта и геологии нет</option><option value="project">проект есть</option><option value="geo">геология есть</option><option value="full">проект и геология есть</option></select></div>
+          </div>
+          <div class="chips" data-multi="base">
+            <div class="chip" data-value="basement">Есть подвал</div>
+            <div class="chip" data-value="mansard">Мансарда</div>
+            <div class="chip" data-value="terrace">Терраса</div>
+            <div class="chip" data-value="parking">Паркинг</div>
+          </div>
+          <div class="hint"><b>Важный нюанс</b><p>Подвал и склон почти всегда добавляют не только бетон, но и дренаж, гидроизоляцию, подпорные решения и больше земляных работ.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><button class="btn primary" onclick="nextStep()">Дальше</button></div>
+        </div>
+
+        <div class="step" data-step="3">
+          <div class="eyebrow">Шаг 3 из 6</div>
+          <h2>Конструктив</h2>
+          <p>Выберите фундамент, стены и кровлю. Подсказки остаются короткими, глубина — в результате.</p>
+          <h3>Фундамент</h3>
+          <div class="chips" data-single="foundation">
+            <div class="chip active" data-value="strip">Ленточный</div><div class="chip" data-value="slab">Плитный</div><div class="chip" data-value="pile">Свайно-ростверковый</div><div class="chip" data-value="basementFoundation">С подвалом</div>
+          </div>
+          <h3 style="margin-top:18px">Стены / каркас</h3>
+          <div class="chips" data-single="walls">
+            <div class="chip active" data-value="gasblock">Газоблок</div><div class="chip" data-value="brick">Кирпич</div><div class="chip" data-value="monolith">Монолитный каркас</div><div class="chip" data-value="metal">Металлокаркас</div>
+          </div>
+          <h3 style="margin-top:18px">Кровля</h3>
+          <div class="chips" data-single="roof">
+            <div class="chip active" data-value="pitched">Скатная</div><div class="chip" data-value="flat">Плоская</div><div class="chip" data-value="membrane">Мембранная</div><div class="chip" data-value="soft">Мягкая</div>
+          </div>
+          <div class="hint" id="constructHint"><b>Инженер подсказывает</b><p>Фундамент нельзя выбирать по привычке. Его выбирают по грунту, нагрузке, воде и рельефу.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><button class="btn primary" onclick="nextStep()">Дальше</button></div>
+        </div>
+
+        <div class="step" data-step="4">
+          <div class="eyebrow">Шаг 4 из 6</div>
+          <h2>Инженерия</h2>
+          <p>Отметьте системы, которые нужно учитывать. Это один из самых чувствительных разделов бюджета.</p>
+          <div class="chips" data-multi="systems">
+            <div class="chip active" data-value="electric">Электрика</div><div class="chip active" data-value="water">Вода</div><div class="chip active" data-value="sewer">Канализация</div><div class="chip active" data-value="heating">Отопление</div><div class="chip" data-value="gas">Газ</div><div class="chip" data-value="vent">Вентиляция</div><div class="chip" data-value="ac">Кондиционирование</div><div class="chip" data-value="fire">Пожарная система</div><div class="chip" data-value="cctv">Видеонаблюдение</div><div class="chip" data-value="lift">Лифты</div>
+          </div>
+          <div class="hint"><b>Из практики</b><p>Инженерия дорожает не только из-за оборудования. Часто бюджет растёт из-за трасс, штроб, щитов, насосов, вентиляционных каналов и согласований.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><button class="btn primary" onclick="nextStep()">Дальше</button></div>
+        </div>
+
+        <div class="step" data-step="5">
+          <div class="eyebrow">Шаг 5 из 6</div>
+          <h2>Фасад, отделка и территория</h2>
+          <p>Здесь часто скрывается разница между “вроде построили” и “объектом можно нормально пользоваться”.</p>
+          <h3>Фасад</h3>
+          <div class="chips" data-single="facade"><div class="chip active" data-value="simple">Простой штукатурный</div><div class="chip" data-value="warm">Утепление + декор</div><div class="chip" data-value="travertine">Жидкий травертин</div><div class="chip" data-value="ventfacade">Вентфасад</div></div>
+          <h3 style="margin-top:18px">Отделка</h3>
+          <div class="chips" data-single="finish"><div class="chip active" data-value="none">Без отделки</div><div class="chip" data-value="rough">Черновая</div><div class="chip" data-value="preclean">Предчистовая</div><div class="chip" data-value="clean">Чистовая</div></div>
+          <h3 style="margin-top:18px">Благоустройство</h3>
+          <div class="chips" data-multi="landscape"><div class="chip" data-value="drainage">Ливнёвка</div><div class="chip" data-value="paving">Плитка</div><div class="chip" data-value="asphalt">Асфальт</div><div class="chip" data-value="lights">Освещение</div><div class="chip" data-value="retaining">Подпорные стены</div><div class="chip" data-value="green">Озеленение</div></div>
+          <div class="hint"><b>Что обычно забывают</b><p>Благоустройство часто не считают в первом бюджете. Потом дом готов, но вода стоит во дворе, подъезд неудобный, а территория выглядит незавершённой.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><button class="btn primary" onclick="showResult()">Получить расчёт</button></div>
+        </div>
+
+        <div class="step result" data-step="6">
+          <div class="eyebrow">Паспорт объекта</div>
+          <h2>Ваш предварительный расчёт</h2>
+          <p>Сводка показывает порядок бюджета, ключевые этапы и зоны внимания. Без лишнего шума — только то, что помогает принять решение.</p>
+          <div class="result-hero">
+            <p id="resultType">Частный дом · КБР</p>
+            <div class="budget" id="budgetRange">—</div>
+            <p id="budgetMeta">Рабочий ориентир: —</p>
+          </div>
+          <div class="result-grid">
+            <div class="metric"><small>Стоимость за 1 м²</small><strong id="perMeter">—</strong></div>
+            <div class="metric"><small>Индекс сложности</small><strong id="complexity">—</strong></div>
+            <div class="metric"><small>Готовность данных</small><strong id="readiness">—</strong></div>
+          </div>
+          <div class="section-card"><h3>Анализ бюджета по этапам</h3><div id="stageList"></div></div>
+          <div class="section-card"><h3>Зоны внимания</h3><ul class="attention" id="riskList"></ul></div>
+          <div class="section-card"><h3>Инженер подсказывает</h3><ul class="tips" id="tipList"></ul></div>
+          <div class="section-card"><h3>Что подготовить для точной сметы</h3><ul class="tips"><li>Фото участка с четырёх сторон и короткое видео подъезда.</li><li>Документы на землю или объект, проект, геологию и техусловия, если они уже есть.</li><li>Понимание: нужна ли терраса, подвал, гараж, коммерция, паркинг и уровень отделки.</li></ul></div>
+          <details><summary>Показать дополнительные выводы</summary><p><b>Где можно экономить:</b> простая форма здания, заранее продуманная инженерия, разумный фасад, поэтапное благоустройство.</p><p><b>Где экономить нельзя:</b> фундамент, бетон, арматура, гидроизоляция, электрика, газ, пожарная безопасность и водоотведение.</p><p><b>План строительства:</b> исходные данные → проект → подготовка участка → земляные работы → фундамент → конструктив → кровля → фасад → инженерия → отделка → благоустройство.</p></details>
+          <div class="hint"><b>Важное профессиональное уточнение</b><p>Расчёт носит предварительный характер и помогает понять порядок бюджета. Итоговая стоимость уточняется после изучения участка, проекта, технических условий, выбранных материалов и фактических объёмов работ.</p></div>
+          <div class="nav"><button class="btn secondary" onclick="prevStep()">Назад</button><div class="actions" style="margin:0"><button class="btn secondary" onclick="window.print()">Сохранить / печать</button><button class="btn primary" onclick="restart()">Новый расчёт</button></div></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <div class="summary-card">
+          <h3>Ваш объект</h3>
+          <div class="kv"><span>Регион</span><b>КБР</b></div>
+          <div class="kv"><span>Тип</span><b id="sType">—</b></div>
+          <div class="kv"><span>Площадь</span><b id="sArea">180 м²</b></div>
+          <div class="kv"><span>Этажность</span><b id="sFloors">2</b></div>
+          <div class="kv"><span>Режим</span><b id="sMode">—</b></div>
+        </div>
+        <div class="trust"><b id="trustTitle">Спокойный расчёт</b><p id="trustText">Мы не показываем прайс заранее. Сначала собираем параметры, потом даём понятный ориентир и объяснение.</p></div>
+      </aside>
+    </div>
+  </main>
+
+<script>
+const state={step:0,type:null,base:[],foundation:'strip',walls:'gasblock',roof:'pitched',systems:['electric','water','sewer','heating'],facade:'simple',finish:'none',landscape:[]};
+const labels={private:'Частный дом',mkd:'МКД',commercial:'Коммерция',recon:'Реконструкция',box:'коробка',warm:'тёплый контур',turnkey:'под ключ',engineered:'с инженерией',ready:'под эксплуатацию',handover:'под сдачу'};
+const price={
+ private:{box:{econom:[27200,35700],standard:[36550,49300],comfort:[50150,63750],business:[64600,85000]},warm:{econom:[38250,49300],standard:[50150,63750],comfort:[64600,80750],business:[81600,110500]},turnkey:{econom:[55250,69700],standard:[70550,89250],comfort:[90100,119000],business:[119850,170000]}},
+ mkd:{box:{econom:[35700,46750],standard:[47600,63750],comfort:[64600,80750],business:[81600,106250]},engineered:{econom:[57800,72250],standard:[73100,93500],comfort:[94350,119000],business:[119850,153000]},handover:{econom:[72250,89250],standard:[90100,114750],comfort:[115600,144500],business:[145350,195500]}},
+ commercial:{box:{econom:[32300,44200],standard:[45050,61200],comfort:[62050,80750],business:[81600,110500]},engineered:{econom:[55250,72250],standard:[73100,97750],comfort:[98600,127500],business:[128350,178500]},ready:{econom:[72250,93500],standard:[94350,123250],comfort:[124100,161500],business:[162350,229500]}},
+ recon:{box:{econom:[18000,28000],standard:[29000,43000],comfort:[44000,65000],business:[66000,95000]},engineered:{econom:[35000,52000],standard:[53000,76000],comfort:[77000,108000],business:[109000,150000]},ready:{econom:[52000,78000],standard:[79000,108000],comfort:[109000,145000],business:[146000,210000]}}
+};
+const stageShare={prep:8,earth:8,foundation:16,construct:25,roof:9,facade:10,engineering:14,finish:6,landscape:4};
+function money(n){return Math.round(n).toLocaleString('ru-RU')+' ₽'}
+function currentLevel(){return 'standard'}
+function getMode(){
+ const t=state.type||'private'; const eng=state.systems.length>=4; const fin=state.finish && state.finish!=='none'; const land=state.landscape.length>0; const facade=state.facade!=='simple';
+ if(t==='private') return (eng||fin)?'turnkey':(facade?'warm':'box');
+ if(t==='mkd') return (fin||land||state.systems.includes('lift')||state.systems.includes('fire'))?'handover':(eng||facade?'engineered':'box');
+ if(t==='commercial'||t==='recon') return (fin||land||state.systems.includes('fire'))?'ready':(eng?'engineered':'box');
+ return 'box';
+}
+function coef(){let c=1; const slope=document.getElementById('slope')?.value||'flat'; if(slope==='small')c*=1.08; if(slope==='hard')c*=1.20; if(state.base.includes('basement'))c*=1.25; if(state.base.includes('mansard'))c*=1.07; if(state.base.includes('terrace'))c*=1.05; if(state.roof==='flat'||state.roof==='membrane')c*=1.08; if(['travertine','ventfacade'].includes(state.facade))c*=1.10; if(state.walls==='monolith')c*=1.08; if(state.base.includes('parking'))c*=1.18; return c;}
+function calc(){
+ const type=state.type||'private', mode=getMode(), area=Number(document.getElementById('area')?.value||180), level=currentLevel();
+ let range=(price[type]&&price[type][mode]&&price[type][mode][level]) || price.private.box.standard;
+ let min=range[0]*area*coef(), max=range[1]*area*coef();
+ const extra=extraCost(area); min+=extra[0]; max+=extra[1]; return {type,mode,area,min,max,mid:(min+max)/2,pm:((min+max)/2)/area};
+}
+function extraCost(area){let min=0,max=0; if(state.systems.includes('fire')){min+=area*600; max+=area*2500} if(state.systems.includes('lift')){min+=2800000; max+=5500000} if(state.landscape.includes('retaining')){min+=300000; max+=1100000} if(state.landscape.includes('drainage')){min+=180000; max+=700000} if(state.landscape.includes('asphalt')){min+=220000; max+=800000} if(state.landscape.includes('paving')){min+=160000; max+=650000} if(state.landscape.includes('lights')){min+=80000; max+=350000} if(state.systems.includes('cctv')){min+=80000; max+=450000} return [min,max];}
+function risks(){const r=[]; const docs=document.getElementById('docs')?.value||'none', slope=document.getElementById('slope')?.value||'flat'; if(docs==='none')r.push('Нет проекта и геологии — фундамент и объёмы пока считаются ориентировочно.'); if(docs==='project')r.push('Проект есть, но без геологии выбор фундамента остаётся предварительным.'); if(docs==='geo')r.push('Геология есть — следующий сильный шаг: привязать решения к проекту.'); if(slope==='hard')r.push('Сложный склон может добавить подпорные стены, дренаж и усиленную подготовку основания.'); if(state.base.includes('basement')||state.foundation==='basementFoundation')r.push('Подвал требует заранее продумать гидроизоляцию, дренаж и вентиляцию.'); if(state.roof==='flat'||state.roof==='membrane')r.push('Плоская кровля требует уклонов, воронок и особенно аккуратных примыканий.'); if(['travertine','ventfacade'].includes(state.facade))r.push('Сложный фасад лучше уточнять после выбора системы, крепежа и основания.'); if(state.systems.includes('fire'))r.push('Пожарные системы для МКД и коммерции лучше закладывать сразу, а не в конце.'); if(!r.length)r.push('Критичных зон внимания по введённым данным немного — хороший старт для уточнения сметы.'); return r.slice(0,5)}
+function tips(){const t=['Не начинайте с фасада. Сначала грунт, посадка здания, вода на участке и конструктив.','Самая дорогая ошибка — та, которую заметили после бетона.','Если подрядчик называет точную цену без проекта и осмотра, это не точность, а красивая приманка.']; if(state.base.includes('basement'))t.push('Подвал дорожает не только бетоном: вода, дренаж, вентиляция и вход часто дают основной рост бюджета.'); if(state.landscape.length)t.push('Благоустройство можно делать этапами, но ливнёвку и уклоны лучше продумать заранее.'); if(state.systems.includes('vent'))t.push('Вентиляция — это комфорт. Красивый объект без воздуха быстро начинает раздражать.'); return t.slice(0,5)}
+function complexity(){let s=35; const slope=document.getElementById('slope')?.value||'flat'; if(slope==='small')s+=8; if(slope==='hard')s+=18; if(state.base.includes('basement'))s+=14; if(state.base.includes('parking'))s+=10; if(state.roof==='flat'||state.roof==='membrane')s+=7; if(['travertine','ventfacade'].includes(state.facade))s+=7; if(state.systems.includes('fire'))s+=7; if(state.systems.includes('lift'))s+=10; if(state.walls==='monolith')s+=8; return Math.min(96,s)}
+function readiness(){const docs=document.getElementById('docs')?.value||'none'; if(docs==='full')return 75; if(docs==='project'||docs==='geo')return 48; return 28}
+function selectedText(arr){return arr.map(v=>({basement:'подвал',mansard:'мансарда',terrace:'терраса',parking:'паркинг'}[v]||v)).join(', ')}
+function updateAll(){
+ document.getElementById('sType').textContent=labels[state.type]||'—'; document.getElementById('sArea').textContent=(document.getElementById('area')?.value||180)+' м²'; document.getElementById('sFloors').textContent=document.getElementById('floors')?.value||2; document.getElementById('sMode').textContent=labels[getMode()]||'—';
+ const pct=Math.round((state.step)/6*100); document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('progressNum').textContent=pct+'%';
+ const trust=[['Спокойный расчёт','Сначала параметры, потом ориентир. Так честнее, чем показывать цену без контекста.'],['Инженерная логика','Цена зависит не от одного квадрата, а от грунта, рельефа, инженерии и уровня готовности.'],['Главное — порядок','Когда этапы понятны, бюджет перестаёт быть туманом и становится маршрутом.']][state.step%3]; document.getElementById('trustTitle').textContent=trust[0]; document.getElementById('trustText').textContent=trust[1];
+}
+function renderResult(){const c=calc(); document.getElementById('resultType').textContent=(labels[c.type]||'Объект')+' · КБР · '+(document.getElementById('area').value||180)+' м²'; document.getElementById('budgetRange').textContent=money(c.min)+' — '+money(c.max); document.getElementById('budgetMeta').textContent='Рабочий ориентир: '+money(c.mid); document.getElementById('perMeter').textContent=money(c.pm)+'/м²'; const cx=complexity(); document.getElementById('complexity').textContent=cx+'/100'; document.getElementById('readiness').textContent=readiness()+'%';
+ const stages=[['Подготовка',stageShare.prep],['Земляные работы',stageShare.earth],['Фундамент',stageShare.foundation],['Конструктив',stageShare.construct],['Кровля',stageShare.roof],['Фасад',stageShare.facade],['Инженерия',stageShare.engineering],['Отделка',stageShare.finish],['Благоустройство',stageShare.landscape]];
+ document.getElementById('stageList').innerHTML=stages.map(x=>`<div class="stage"><div class="stage-name">${x[0]}</div><div class="stagebar"><i style="width:${x[1]*3}%"></i></div><div class="stage-val">${x[1]}%</div></div>`).join('');
+ document.getElementById('riskList').innerHTML=risks().map(x=>`<li>${x}</li>`).join(''); document.getElementById('tipList').innerHTML=tips().map(x=>`<li>${x}</li>`).join(''); updateAll();}
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active')); state.step=Math.max(0,Math.min(6,n)); document.querySelector(`[data-step="${state.step}"]`).classList.add('active'); updateAll(); window.scrollTo({top:0,behavior:'smooth'});}
+function nextStep(){if(state.step===1&&!state.type){state.type='private'; document.querySelector('[data-group="type"] .option').classList.add('selected')} go(state.step+1)}
+function prevStep(){go(state.step-1)}
+function showResult(){go(6); renderResult()}
+function restart(){state.step=0; go(0)}
+function showDemo(){state.type='private'; document.querySelector('[data-group="type"] .option[data-value="private"]').classList.add('selected'); document.getElementById('area').value=240; document.getElementById('floors').value=2; state.base=['terrace']; go(2); updateAll()}
+document.addEventListener('click',e=>{
+ const opt=e.target.closest('.option'); if(opt){const group=opt.parentElement.dataset.group; opt.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('selected')); opt.classList.add('selected'); state[group]=opt.dataset.value; updateAll();}
+ const chip=e.target.closest('.chip'); if(chip){const wrap=chip.parentElement; if(wrap.dataset.single){wrap.querySelectorAll('.chip').forEach(x=>x.classList.remove('active')); chip.classList.add('active'); state[wrap.dataset.single]=chip.dataset.value;} if(wrap.dataset.multi){chip.classList.toggle('active'); state[wrap.dataset.multi]=[...wrap.querySelectorAll('.chip.active')].map(x=>x.dataset.value)} updateAll();}
+});
+updateAll();
+</script>
+</body>
+</html>

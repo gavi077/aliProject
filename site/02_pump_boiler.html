@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Контроль насосной или котельной</title>
+<style>
+:root{--accent:#5ae6a8;--bg:#071018;--panel:#0d1924;--panel2:#101f2c;--line:#213545;--text:#e9f2f8;--muted:#87a0b3;--ok:#53e09a;--warn:#ffc857;--bad:#ff667d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,#10273a 0,#071018 34%,#050b10 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{border-right:1px solid var(--line);background:rgba(5,12,18,.86);backdrop-filter:blur(14px);padding:22px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 24px}.logo{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;box-shadow:0 0 28px color-mix(in srgb,var(--accent) 30%,transparent);font-weight:800;color:var(--accent)}.brand b{font-size:13px;letter-spacing:.12em}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nav button{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 12px;border-radius:10px;margin:3px 0;cursor:pointer}.nav button.active,.nav button:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent);color:var(--text);box-shadow:inset 3px 0 var(--accent)}
+.sidefoot{position:absolute;bottom:18px;left:16px;right:16px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:7px}
+.main{padding:22px 24px 40px;overflow:hidden}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px}.title h1{font-size:23px;margin:0 0 5px}.title p{margin:0;color:var(--muted);font-size:13px}.topright{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#0b1721;color:var(--muted);padding:8px 11px;border-radius:999px;font-size:11px}.pill strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{background:linear-gradient(150deg,rgba(18,35,48,.95),rgba(9,20,29,.95));border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:0 16px 45px rgba(0,0,0,.2)}.metric{grid-column:span 3;min-height:105px}.metric small{color:var(--muted);font-size:11px}.metric .v{font-size:27px;font-weight:750;margin-top:18px;letter-spacing:-.03em}.metric .unit{font-size:11px;color:var(--accent);margin-left:5px}.metric:after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--accent),transparent);margin-top:13px}
+.map{grid-column:span 8;min-height:355px}.alerts{grid-column:span 4;min-height:355px}.sensors{grid-column:span 5}.chart{grid-column:span 7}.ai{grid-column:span 7}.logic{grid-column:span 5}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.cardhead b{font-size:13px}.cardhead span{font-size:10px;color:var(--muted)}
+.scheme{position:relative;height:292px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#09141e,#11283a);border:1px solid #223b4e}
+.scheme:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+.route{position:absolute;left:7%;top:51%;width:84%;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:rotate(-8deg);box-shadow:0 0 13px var(--accent)}.zone{position:absolute;width:110px;height:68px;border:1px dashed color-mix(in srgb,var(--accent) 65%,white);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:50%}
+.node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent),0 0 20px var(--accent);animation:pulse 2s infinite}.node label{position:absolute;white-space:nowrap;left:17px;top:-4px;font-size:10px;color:#c8dae7}
+@keyframes pulse{50%{box-shadow:0 0 0 10px transparent,0 0 25px var(--accent)}}
+.alertrow,.sensorrow{display:grid;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:11px}.alertrow{grid-template-columns:40px 1fr auto}.alertrow:last-child,.sensorrow:last-child{border:0}.alertrow time{color:var(--muted)}.sev{font-size:9px;padding:4px 6px;border-radius:999px;border:1px solid var(--line);height:max-content}.sev.high{color:var(--bad)}.sev.mid{color:var(--warn)}.sev.low{color:var(--muted)}
+.sensorrow{grid-template-columns:1.1fr 1.5fr auto}.sensorrow small{color:var(--muted)}.status{width:8px;height:8px;border-radius:50%;margin-top:4px}.status.ok{background:var(--ok)}.status.warn{background:var(--warn)}
+canvas{width:100%;height:210px;display:block}.aiBox{border-left:3px solid var(--accent);padding:12px 13px;background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 10px 10px 0;font-size:12px;line-height:1.55;color:#d8e5ed}.aiActions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.action{border:1px solid var(--line);background:#0b1721;color:var(--text);padding:8px 10px;border-radius:9px;font-size:10px;cursor:pointer}.action:hover{border-color:var(--accent)}
+.rule{display:flex;gap:9px;font-size:11px;line-height:1.4;padding:7px 0;color:#c7d6e0}.rule i{font-style:normal;color:var(--accent);font-weight:700}.view{display:none}.view.active{display:block}.notice{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0a1620;color:var(--muted);font-size:12px;line-height:1.6}.science{margin-top:13px;color:var(--muted);font-size:11px;line-height:1.55}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding-bottom:10px}.nav{display:flex;overflow:auto;gap:4px}.nav button{width:auto;white-space:nowrap}.sidefoot{display:none}.main{padding:16px 12px 30px}.top{display:block}.topright{margin-top:12px;overflow:auto}.metric{grid-column:span 6}.map,.alerts,.sensors,.chart,.ai,.logic{grid-column:span 12}.title h1{font-size:20px}}
+
+.dev-credit-top{display:flex;justify-content:flex-end;align-items:center;margin:0 0 12px;color:var(--accent);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.dev-credit-top span{padding:7px 10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+@media(max-width:900px){.dev-credit-top{justify-content:flex-start;margin-bottom:10px;font-size:9px}}
+</style>
+
+<style id="aliproject-back-button-style">
+.aliproject-back-to-developments{
+  position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,154,91,.38);
+  background:rgba(8,12,20,.82);color:#e1b06d;text-decoration:none;
+  font:700 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-shadow:0 12px 34px rgba(0,0,0,.28);backdrop-filter:blur(10px);
+}
+.aliproject-back-to-developments:hover{background:#c99a5b;color:#111;}
+@media(max-width:640px){.aliproject-back-to-developments{left:10px;bottom:10px;min-height:34px;padding:0 11px;font-size:11px;}}
+</style>
+
+
+<style id="aliproject-back-site-style">
+.aliproject-back-site{
+ position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+ min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,154,91,.40);
+ background:rgba(8,12,20,.86);color:#e1b06d;text-decoration:none;font:800 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-shadow:0 12px 34px rgba(0,0,0,.30);backdrop-filter:blur(10px)
+}
+.aliproject-back-site:hover{background:#c99a5b;color:#111}
+@media(max-width:640px){.aliproject-back-site{left:10px;bottom:10px;min-height:34px;padding:0 11px;font-size:11px}}
+</style>
+
+</head>
+<body>
+<a class="aliproject-back-site" href="index.html?catalog=developments#developments">← На сайт</a>
+<a class="aliproject-back-to-developments" href="index.html?catalog=developments#developments">← К списку разработок</a>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo">SA</div><div><b>THERMO-PUMP</b><small>ИНЖЕНЕРНАЯ СИСТЕМА</small></div></div>
+  <nav class="nav">
+    <button class="active" data-view="overview">Обзор</button>
+    <button data-view="sensors">Датчики</button>
+    <button data-view="events">События</button>
+    <button data-view="assistant">Умный ассистент</button>
+    <button data-view="model">Логика системы</button>
+  </nav>
+  <div class="sidefoot"><span class="dot"></span>Все ключевые узлы на связи<br><span id="clock"></span></div>
+</aside>
+<main class="main"><div class="dev-credit-top"><span>Developed by ALI PROJECT DEVELOPMENT</span></div>
+<div class="top">
+ <div class="title"><h1>Контроль насосной или котельной</h1><p>Параметры оборудования, протечки, перегрев и визуальное подтверждение</p></div>
+ <div class="topright"><div class="pill">Камер: <strong>6</strong></div><div class="pill">Датчиков: <strong>26</strong></div><div class="pill">Режим: <strong>Норма</strong></div></div>
+</div>
+
+<section class="view active" id="overview">
+<div class="grid">
+<div class="card metric"><small>Давление подачи</small><div class="v">4.8<span class="unit">бар</span></div></div><div class="card metric"><small>Температура подачи</small><div class="v">78.2<span class="unit">°C</span></div></div><div class="card metric"><small>Вибрация насоса №2</small><div class="v">3.1<span class="unit">мм/с</span></div></div><div class="card metric"><small>Энергоэффективность</small><div class="v">91<span class="unit">%</span></div></div>
+<div class="card map"><div class="cardhead"><b>Схема объекта и активные узлы</b><span>ЖИВАЯ МОДЕЛЬ</span></div><div class="scheme"><div class="route"></div><div class="zone" style="left:25%;top:22%"></div><div class="zone" style="right:14%;bottom:18%"></div><div class="node" style="left:12%;top:25%"><label>Насос 1</label></div><div class="node" style="left:31%;top:61%"><label>Насос 2</label></div><div class="node" style="left:47%;top:32%"><label>Котёл</label></div><div class="node" style="left:63%;top:68%"><label>Коллектор</label></div><div class="node" style="left:77%;top:22%"><label>Щит АСУ</label></div><div class="node" style="left:84%;top:55%"><label>Вход</label></div></div></div>
+<div class="card alerts"><div class="cardhead"><b>Последние события</b><span>АВТОКЛАССИФИКАЦИЯ</span></div><div class="alertrow"><time>11:40</time><div>Рост вибрации насоса №2 на 22%<br><small style="color:var(--muted)">Датчик V-02</small></div><span class="sev mid">Средний</span></div><div class="alertrow"><time>10:57</time><div>Кратковременное падение давления<br><small style="color:var(--muted)">Контур P-01</small></div><span class="sev low">Низкий</span></div><div class="alertrow"><time>09:21</time><div>Открытие шкафа автоматики<br><small style="color:var(--muted)">Контакт D-04</small></div><span class="sev low">Инфо</span></div></div>
+<div class="card sensors"><div class="cardhead"><b>Состояние подсистем</b><span>ТЕЛЕМЕТРИЯ</span></div><div class="sensorrow"><div>Насос №1</div><small>Давление/ток/вибрация</small><div style="display:flex;gap:8px;align-items:center"><span>Работа</span><i class="status ok"></i></div></div><div class="sensorrow"><div>Насос №2</div><small>Давление/ток/вибрация</small><div style="display:flex;gap:8px;align-items:center"><span>Внимание</span><i class="status warn"></i></div></div><div class="sensorrow"><div>Коллектор</div><small>Температура/давление</small><div style="display:flex;gap:8px;align-items:center"><span>Норма</span><i class="status ok"></i></div></div><div class="sensorrow"><div>Пол машинного зала</div><small>Протечка</small><div style="display:flex;gap:8px;align-items:center"><span>Сухо</span><i class="status ok"></i></div></div><div class="sensorrow"><div>Газовая зона</div><small>Газ/тяга/температура</small><div style="display:flex;gap:8px;align-items:center"><span>Норма</span><i class="status ok"></i></div></div></div>
+<div class="card chart"><div class="cardhead"><b>Тренд ключевого параметра</b><span>ПОСЛЕДНИЕ 6 ЧАСОВ</span></div><canvas id="chart"></canvas></div>
+<div class="card ai"><div class="cardhead"><b>Умный инженер: текущая оценка</b><span>РЕКОМЕНДАЦИЯ, НЕ АВТОРЕШЕНИЕ</span></div><div class="aiBox" id="aiText">Насос №2 демонстрирует устойчивый рост вибрации при почти неизменном расходе. Это пока не авария. Рекомендовано проверить центровку и крепление в ближайшее сервисное окно; продолжать наблюдение за трендом 24 часа.</div><div class="aiActions"><button class="action" onclick="explain()">Объяснить проще</button><button class="action" onclick="makeTask()">Создать задачу</button><button class="action" onclick="buildReport()">Сформировать отчёт</button></div></div>
+<div class="card logic"><div class="cardhead"><b>Активные правила корреляции</b><span>5 СЦЕНАРИЕВ</span></div><div class="rule"><i>↳</i><span>Вибрация растёт + ток растёт + расход падает → вероятное механическое сопротивление</span></div><div class="rule"><i>↳</i><span>Протечка + падение давления → аварийная остановка контура</span></div><div class="rule"><i>↳</i><span>Газ + потеря тяги → критическая тревога и команда на безопасный останов</span></div><div class="rule"><i>↳</i><span>Температура подшипника выше порога → предиктивное обслуживание</span></div><div class="rule"><i>↳</i><span>Сигнал автоматики + видео двери → подтверждение доступа</span></div></div>
+</div>
+</section>
+
+<section class="view" id="sensors"><div class="notice"><b>Датчики и каналы.</b><br><br>Этот экран в боевой версии содержит паспорт каждого прибора: тип, серийный номер, координаты, дату поверки, диапазон, качество сигнала, питание, историю отказов и график. Структура уже заложена, а текущие показатели представлены в режиме опытной эксплуатации.</div></section>
+<section class="view" id="events"><div class="notice"><b>Журнал событий.</b><br><br>Каждая тревога объединяет время, источники данных, кадр/видеофрагмент, значения до и после события, решение оператора и итоговый статус. Кнопки фильтрации и экспорт добавляются после подключения реальной базы данных.</div></section>
+<section class="view" id="assistant"><div class="notice"><b>Умный ассистент.</b><br><br>Ассистент объясняет причину тревоги, показывает использованные сигналы, отделяет факт от предположения и предлагает проверяемый порядок действий. Он не должен самостоятельно объявлять эвакуацию или заменять ответственного инженера.</div></section>
+<section class="view" id="model"><div class="notice"><b>Научно-инженерная основа системы.</b><div class="science">Ключевой принцип — трендовый контроль: важна не только величина параметра, но и скорость его изменения, сочетание нескольких сигналов и подтверждение камерой.</div><br>Архитектура: камеры и приборы → шлюз протоколов → база временных рядов → движок правил → видеоархив → интерфейс → уведомления. Все пороги опытного образца являются предварительными; на реальном объекте они задаются проектом мониторинга и калибруются специалистами.</div></section>
+</main>
+</div>
+<script>
+const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(b.dataset.view).classList.add('active')});
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleString('ru-RU');}
+tick();setInterval(tick,1000);
+const canvas=document.getElementById('chart'),ctx=canvas.getContext('2d');
+function draw(){
+ const dpr=devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}
+ let pts=[];for(let i=0;i<40;i++)pts.push(h*.56+Math.sin(i/5)*18+(Math.random()-.5)*9-i*.25);
+ ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.beginPath();pts.forEach((y,i)=>{let x=i*w/(pts.length-1);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,accent+'55');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fill()
+}
+draw();addEventListener('resize',draw);setInterval(draw,4500);
+const original=document.getElementById('aiText').textContent;
+function explain(){document.getElementById('aiText').textContent='Простыми словами: система заметила не одно случайное значение, а устойчивое сочетание признаков. Сначала нужно проверить оборудование и подтвердить событие независимым способом, затем действовать по регламенту.'}
+function makeTask(){alert('Задача создана и привязана к событию, данным и видео.')}
+function buildReport(){alert('Отчёт сформирован: графики, кадры и журнал решений подготовлены к выгрузке.')}
+setInterval(()=>{document.querySelectorAll('.metric .v').forEach((el,i)=>{if(i<3&&Math.random()>.65){el.style.opacity=.55;setTimeout(()=>el.style.opacity=1,180)}})},1800);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Учёт подотчётных средств — строительный финансовый контроль</title>
+<style>
+:root{--bg:#0b111c;--p:#111827;--l:#2a3443;--g:#c99a5b;--t:#f8fafc;--m:#9ca3af}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#080d16,#111827);color:var(--t);font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px 80px}h1{margin:0 0 8px}.muted{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.kpi,.card{background:rgba(255,255,255,.05);border:1px solid var(--l);border-radius:18px;padding:16px}
+.kpi b{display:block;font-size:28px;margin-top:8px;color:#fff}.form{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px}
+input,select,button{border:1px solid var(--l);border-radius:11px;padding:11px;background:#0d1420;color:#fff}button{background:var(--g);color:#111;font-weight:800;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:11px 8px;border-bottom:1px solid var(--l);text-align:left;font-size:13px}th{color:var(--m)}
+.del{background:transparent;color:#fca5a5;border-color:#7f1d1d;padding:7px 9px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}.form button{grid-column:1/-1}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr}.tablewrap{overflow:auto}}
+</style>
+<style id="aliproject-back-site-style">
+.aliproject-back-site{
+ position:fixed;left:14px;bottom:14px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;
+ min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(201,154,91,.40);
+ background:rgba(8,12,20,.86);color:#e1b06d;text-decoration:none;font:800 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-shadow:0 12px 34px rgba(0,0,0,.30);backdrop-filter:blur(10px)
+}
+.aliproject-back-site:hover{background:#c99a5b;color:#111}
+@media(max-width:640px){.aliproject-back-site{left:10px;bottom:10px;min-height:34px;padding:0 11px;font-size:11px}}
+</style>
+</head><body><a class="aliproject-back-site" href="index.html#calculators">← На сайт</a>
+<div class="wrap"><h1>Учёт подотчётных средств</h1><div class="muted">Авансы, расходы, чеки и текущий остаток по строительному объекту.</div>
+<div class="grid"><div class="kpi">Выдано<b id="adv">0 ₽</b></div><div class="kpi">Расход<b id="spent">0 ₽</b></div><div class="kpi">Остаток<b id="bal">0 ₽</b></div><div class="kpi">Операций<b id="cnt">0</b></div></div>
+<div class="card"><div class="form">
+<input id="person" placeholder="Ответственный">
+<input id="purpose" placeholder="Назначение">
+<input id="amount" type="number" min="0" step="0.01" placeholder="Сумма ₽">
+<select id="type"><option value="expense">Расход</option><option value="advance">Аванс</option></select>
+<button id="add">Добавить</button></div>
+<div class="toolbar"><button id="clear" class="del">Очистить журнал</button></div>
+<div class="tablewrap"><table><thead><tr><th>Дата</th><th>Ответственный</th><th>Назначение</th><th>Тип</th><th>Сумма</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div></div>
+<script>
+const key='aliproject-expense-v1';let data=JSON.parse(localStorage.getItem(key)||'[]');
+const fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+' ₽';
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function render(){rows.innerHTML='';let a=0,s=0;data.forEach((x,i)=>{x.type==='advance'?a+=x.amount:s+=x.amount;let tr=document.createElement('tr');tr.innerHTML=`<td>${x.date}</td><td>${x.person}</td><td>${x.purpose}</td><td>${x.type==='advance'?'Аванс':'Расход'}</td><td>${fmt(x.amount)}</td><td><button class="del" onclick="del(${i})">×</button></td>`;rows.appendChild(tr)});adv.textContent=fmt(a);spent.textContent=fmt(s);bal.textContent=fmt(a-s);cnt.textContent=data.length}
+function del(i){data.splice(i,1);save()}window.del=del;
+add.onclick=()=>{let amount=Number(document.getElementById('amount').value);if(!amount)return;data.unshift({date:new Date().toLocaleDateString('ru-RU'),person:person.value||'—',purpose:purpose.value||'—',amount,type:type.value});document.getElementById('amount').value='';save()}
+clear.onclick=()=>{if(confirm('Очистить весь журнал?')){data=[];save()}};render();
+</script></body></html>
