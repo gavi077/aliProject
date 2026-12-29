@@ -1,0 +1,36 @@
+name: Restore website to GitHub
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download website archive
+        uses: actions/download-artifact@v4
+        with:
+          name: aliproject-backup
+          path: site/
+          github-token: ${{ github.token }}
+          run-id: 52537641905
+
+      - name: Check website files
+        run: |
+          du -sh site
+          find site -type f | wc -l
+          test -n "$(find site -type f -print -quit)"
+          find site -type f -size +99M -print
+          find site -type f -size +99M -print -quit | grep -q . && exit 1 || true
+
+      - name: Check sensitive files
+        run: |
+          find site -type f \( -name '.env*' -o -name '*.sql' -o -name '*.pem' -o -name '*.key' -o -name 'wp-config.php' -o -name 'config.php' \) -print
