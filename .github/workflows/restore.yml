@@ -34,3 +34,12 @@ jobs:
       - name: Check sensitive files
         run: |
           find site -type f \( -name '.env*' -o -name '*.sql' -o -name '*.pem' -o -name '*.key' -o -name 'wp-config.php' -o -name 'config.php' \) -print
+
+                - name: Save website to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '\n/site/api/config.php\n' >> .gitignore
+          git add .gitignore site/
+          git commit -m "Import ALI PROJECT website from REG.RU"
+          git push origin main
