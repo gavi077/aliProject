@@ -1,0 +1,169 @@
+:root {
+  --ap-ink: #f3f6fa;
+  --ap-soft: #c1ccda;
+  --ap-edge: #536274;
+  --ap-panel: #111d2b;
+  --ap-accent: #ecc188;
+  --ap-rule: #354456;
+  --ap-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ap-grid: linear-gradient(90deg, #9ad8ff12 1px, transparent 1px),
+             linear-gradient(#9ad8ff12 1px, transparent 1px);
+}
+:root[data-theme="blueprint"] {
+  --ap-accent: #8fe6ff;
+  --ap-panel: #092948;
+  --ap-edge: #6094b9;
+  --ap-rule: #39658b;
+  --ap-soft: #cce5f6;
+}
+#projects, #scope { scroll-margin-top: 114px; }
+.lens-controls, .ap-status, .lens-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lens-controls, .ap-status { justify-content: space-between; }
+.lens-controls { margin: 0 0 26px; }
+.lens-switch { gap: 6px; padding: 5px; background: #081421; border: 1px solid var(--ap-rule); border-radius: 17px; }
+.lens-switch button, .blueprint-toggle {
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  background: transparent;
+  line-height: 1.35;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+  color: var(--ap-ink);
+}
+.lens-switch small { display: block; font-size: 12px; font-weight: 400; margin-top: 3px; }
+.blueprint-toggle { display: inline-flex; gap: 10px; align-items: center; border-color: var(--ap-edge); }
+.blueprint-toggle::before {
+  content: ""; width: 18px; height: 18px; border: 1px solid currentColor;
+  background: linear-gradient(90deg,currentColor 1px,transparent 1px),linear-gradient(currentColor 1px,transparent 1px);
+  background-size: 6px 6px; background-position: -1px -1px;
+}
+.lens-switch button:hover, .blueprint-toggle:hover { border-color: var(--ap-accent); }
+.header .blueprint-toggle { padding: 8px 12px; font: 600 13px var(--ap-mono); flex-shrink: 0; }
+.header .nav { margin-left: auto; }
+[data-theme="blueprint"] .header {
+  background: var(--ap-grid), #071e36;
+  background-size: 28px 28px;
+  border-color: var(--ap-edge);
+}
+@media (max-width: 980px) {
+  .header .container { position: relative; gap: 16px; }
+  .header .blueprint-toggle { position: absolute; right: 0; top: 24px; }
+  #scope, #projects, .scope .scope-panel { scroll-margin-top: 170px; }
+}
+.lens-switch [aria-pressed="true"], .blueprint-toggle[aria-pressed="true"] { color: #0c1925; background: var(--ap-accent); }
+:where(.lens-switch button,.blueprint-toggle,#scope :is(button,input,textarea,a),.project-card-link):focus-visible {
+  outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #166ca0;
+}
+html:not([data-lens="engineering"]) [data-layer="engineering"],
+html[data-lens="engineering"] [data-layer="business"] { display: none !important; }
+#projects .project-card-content [data-layer], .portfolio-object-body p[data-layer] {
+  color: var(--ap-soft); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere;
+}
+#projects .project-card-content h3 { color: var(--ap-ink); }
+#projects .project-card-link { cursor: pointer; font-family: inherit; }
+#projects .project-card { background-color: var(--ap-panel); }
+#projects .project-card [data-layer] strong, #projects .project-ref { color: var(--ap-accent); }
+#projects .project-ref, .ap-status { font: 600 13px/1.5 var(--ap-mono); letter-spacing: .04em; }
+#projects .project-ref { display: inline-block; margin-bottom: 12px; }
+.ap-status { margin-top: 24px; padding: 18px 0; border-top: 1px solid var(--ap-edge); color: var(--ap-soft); }
+.ap-status .blueprint-toggle { font-size: 13px; }
+.ap-status output { color: var(--ap-accent); }
+[data-theme="blueprint"] body :is(#projects,#scope,.footer,.services,.video-section,.calculators-section,.knowledge-section,.project-brief-section) {
+  background: var(--ap-grid), #071e36;
+  background-size: 28px 28px;
+}
+[data-theme="blueprint"] body :is(#projects,#scope,.services,.video-section,.calculators-section,.knowledge-section,.project-brief-section) .section-title :is(h2,p) {
+  color: var(--ap-ink);
+}
+[data-theme="blueprint"] body :is(.project-card,.portfolio-object-card,.federal-program-card) {
+  --cross: linear-gradient(var(--ap-accent) 0 0);
+  border: 1px solid var(--ap-edge);
+  border-radius: 4px;
+  background: var(--ap-panel);
+  box-shadow: none;
+}
+[data-theme="blueprint"] :is(.project-card,.portfolio-object-card,.federal-program-card)::after {
+  content: ""; position: absolute; inset: 8px; z-index: 1; pointer-events: none;
+  background: var(--cross) left 7px top / 1px 15px, var(--cross) left top 7px / 15px 1px,
+              var(--cross) right 7px bottom / 1px 15px, var(--cross) right bottom 7px / 15px 1px;
+  background-repeat: no-repeat;
+}
+[data-theme="blueprint"] #projects .project-ref { align-self: flex-start; padding: 4px 10px; border: 1px solid var(--ap-edge); }
+[data-theme="blueprint"] #projects .project-card-content { background-image: var(--ap-grid); background-size: 28px 28px; }
+.comparison { margin: clamp(24px,4vw,48px) 0 0; border: 1px solid var(--ap-edge); border-radius: 20px; overflow: hidden; background: var(--ap-panel); }
+.comparison-stage {
+  --split: 50%;
+  position: relative; isolation: isolate; aspect-ratio: 2 / 1; overflow: hidden;
+  color: white; background: #082441;
+}
+.comparison-stage img, .comparison-stage svg, .comparison-stage input {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0;
+}
+.comparison-plan {
+  position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  background: var(--ap-grid), #0a355d; background-size: 24px 24px;
+}
+.comparison-stage::after, .comparison-handle {
+  position: absolute; left: var(--split); transform: translateX(-50%); background: white; pointer-events: none;
+}
+.comparison-stage::after { content: ""; top: 0; bottom: 0; width: 2px; }
+.comparison-handle {
+  z-index: 1; top: calc(50% - 23px); width: 46px; height: 46px; border-radius: 50%;
+  font: 700 21px/46px var(--ap-mono); text-align: center; color: #082441; box-shadow: 0 3px 14px #0005;
+}
+.comparison-stage input {
+  appearance: none; padding: 0; border: 0; opacity: 0; z-index: 2; cursor: ew-resize; touch-action: pan-y;
+}
+.comparison-stage input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.comparison-stage input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.comparison-stage:focus-within { outline: 4px solid #ffdb95; outline-offset: -5px; }
+.comparison-tag { position: absolute; top: 16px; padding: 7px 12px; border-radius: 6px; background: #061423e8; font: 600 13px var(--ap-mono); }
+.comparison-tag:first-of-type { left: 16px; }
+.comparison-tag:last-of-type { right: 16px; }
+.comparison figcaption { display: grid; gap: 6px; padding: 20px 24px; color: var(--ap-soft); font-size: 14px; line-height: 1.5; }
+.comparison strong { color: var(--ap-ink); font-size: 19px; }
+@media (max-width: 640px) {
+  .lens-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .lens-switch button { padding: 10px 6px; text-align: center; font-size: 14px; }
+  .lens-switch small { font-size: 11px; }
+  .comparison-stage { aspect-ratio: 4/3; }
+  .comparison figcaption { padding: 16px; }
+  .ap-status { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto !important; }
+  html body *, html body *::before, html body *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important;
+  }
+}
+#projects .project-cover { background: #152638; }
+#projects .project-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#project-brief .section-title p { color: #c1ccda; }
+/* Avoid initial layout and paint of the long sections outside the viewport. */
+@media screen {
+  :is(#projects,#video,#calculators,#knowledge,#faq,#scope,#project-brief) {
+    content-visibility: auto; contain-intrinsic-block-size: auto 720px;
+  }
+  #projects { contain-intrinsic-block-size: auto 1880px; }
+  #calculators { contain-intrinsic-block-size: auto 1250px; }
+}
+@media screen and (max-width: 640px) {
+  #projects { contain-intrinsic-block-size: auto 3150px; }
+  #calculators { contain-intrinsic-block-size: auto 2180px; }
+  #video, #knowledge { contain-intrinsic-block-size: auto 1120px; }
+  #project-brief { contain-intrinsic-block-size: auto 1800px; }
+}
+@media screen and (max-width: 900px) {
+  body.ap-reading #araLauncherV11, body.ap-reading #prbMsg { visibility: hidden !important; }
+}

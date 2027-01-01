@@ -1,2 +1,8 @@
 
 /site/api/config.php
+
+# Local secrets for lead delivery
+.env
+.env.*
+!.env.example
+/site/api/scope.local.php

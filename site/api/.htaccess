@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(?i)^(?:\..*|config\.php|scope-lib\.php|scope\.local\.php|.*\.(?:log|bak|ini|txt))$">
+    Require all denied
+</FilesMatch>

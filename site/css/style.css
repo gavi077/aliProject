@@ -359,9 +359,13 @@ img {
   color: var(--white);
   background:
     linear-gradient(110deg, rgba(17, 19, 21, 0.96) 0%, rgba(17, 19, 21, 0.84) 45%, rgba(17, 19, 21, 0.42) 100%),
-    url("../images/hero.jpg");
+    var(--hero-photo, url("../images/hero.webp"));
   background-size: cover;
   background-position: center;
+}
+
+@media (max-width: 760px) {
+  .hero { --hero-photo: url("../images/hero-mobile.webp"); }
 }
 
 .hero::before {
@@ -1407,7 +1411,7 @@ footer .container {
       rgba(12, 20, 36, 0.86) 45%,
       rgba(8, 14, 28, 0.90) 100%
     ),
-    url("../images/project-1.jpg") center center / cover no-repeat !important;
+    url("../images/project-1.webp") center center / cover no-repeat !important;
   color: #ffffff !important;
 }
 
