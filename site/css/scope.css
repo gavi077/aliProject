@@ -21,7 +21,17 @@
 }
 .scope-options label:hover, .scope-options label:has(:checked) { border-color: var(--ap-accent); background: #ffffff0b; }
 .scope-options label:focus-within { outline: 2px solid var(--ap-accent); outline-offset: 3px; }
-.scope-options small { display: block; margin-top: 6px; color: var(--ap-soft); font-weight: 400; }
+.scope-fields-stack { display: grid; gap: 20px; }
+.scope-fields-stack legend { font-size: 1rem; margin-bottom: 9px; }
+.scope-fields-stack .scope-note { margin: 0 0 12px; }
+.scope-number { display: grid; gap: 8px; }
+.scope-number input {
+  padding: 10px 12px; width: min(100%, 18rem); min-height: 44px; box-sizing: border-box;
+  background: #081421; border: 1px solid var(--ap-edge); border-radius: 8px; color: var(--ap-ink); font: inherit;
+}
+#scope-step-error:empty { display: none; }
+#scope-step-error { color: var(--ap-accent); margin: 12px 0 0; }
+#scope-documents { padding-inline-start: 20px; }
 .scope input:is([type="radio"],[type="checkbox"]) { flex: 0 0 auto; margin: 0; width: 20px; height: 20px; accent-color: var(--ap-accent); }
 .scope-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .scope :is(.scope-primary,.scope-secondary) {
@@ -43,9 +53,8 @@
 #scope-answers dd { font-weight: 600; margin: 0; }
 #scope-answers dt { color: var(--ap-soft); }
 #scope-phases { padding: 0; margin: 0; }
-#scope-phases li, .scope-total { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--ap-rule); }
-#scope-phases strong, .scope-total strong { white-space: nowrap; font-family: var(--ap-mono); }
-.scope-total { color: var(--ap-accent); font-size: 20px; }
+#scope-phases li { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--ap-rule); }
+#scope-phases strong { white-space: nowrap; font-family: var(--ap-mono); }
 #scope-contact { margin-top: 24px; border-top: 1px solid var(--ap-rule); }
 #scope-contact label { display: block; }
 #scope-contact .scope-fields label { margin: 0; }
@@ -65,6 +74,7 @@
   #scope-steps .scope-actions { flex-direction: column-reverse; }
   #scope-phases li { font-size: 14px; }
 }
+@page { size: A4; margin: 12mm; }
 @media print {
   body.scope-printing > :not(main), body.scope-printing main > :not(#scope), body.scope-printing #scope :is(.scope-head,#scope-status,.scope-progress,#scope-steps,#scope-contact,.scope-actions,#scope-delivery,#scope-reset,#scope-fallback,#scope-finish > .scope-note) {
     display: none !important;
@@ -73,10 +83,15 @@
     color: #111 !important; background: white !important; margin: 0; padding: 0;
     width: 100%; max-width: none; height: auto; overflow: visible; border: 0; box-shadow: none;
   }
-  body.scope-printing #scope-sheet { padding: 8mm; border: 1pt solid #152536; font: 11pt/1.35 Arial,sans-serif; }
+  body.scope-printing #scope-sheet { padding: 5mm; border: 1pt solid #152536; font: 10pt/1.26 Arial,sans-serif; }
   body.scope-printing #scope-sheet * { color: #152536; border-color: #506070; break-inside: avoid; }
   body.scope-printing #scope-sheet .scope-code { border-bottom: 2pt solid; font: bold 12pt monospace; padding-bottom: 10pt; }
-  body.scope-printing #scope-sheet dl { grid-template-columns: 35mm 1fr; gap: 6pt; }
   body.scope-printing #scope-sheet h3 { font-size: 20pt; }
-  body.scope-printing #scope-sheet .scope-note { font-size: 9pt; }
+  body.scope-printing #scope-sheet h4 { margin: 12pt 0 5pt; font-size: 11pt; }
+  body.scope-printing #scope-sheet dl { margin: 0; grid-template-columns: 35mm 1fr; gap: 3pt 7pt; }
+  body.scope-printing #scope-sheet dd { margin: 0; }
+  body.scope-printing #scope-sheet ul { margin: 0; }
+  body.scope-printing #scope-phases li { padding: 4pt 0; }
+  body.scope-printing #scope-sheet .scope-note { font-size: 8.5pt; margin: 7pt 0 0; }
+  body.scope-printing #scope-sheet { break-inside: avoid; }
 }

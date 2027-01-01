@@ -36,7 +36,7 @@ function scopeTicket(int $time, string $key): string {
     return $time . '.' . hash_hmac('sha256', 'scope:' . $time, $key);
 }
 
-// The browser sends selection IDs only. All descriptions and estimates come from the server's matrix.
+// Validate selections and dimensions before assembling a server-side estimate.
 function scopeValidate(string $raw, array $matrix, string $key, int $now): array {
     try {
         $data = json_decode($raw, false, 8, JSON_THROW_ON_ERROR);
@@ -44,8 +44,7 @@ function scopeValidate(string $raw, array $matrix, string $key, int $now): array
     $invalid = [422, ''];
     if (!is_object($data) || count(get_object_vars($data)) !== 8
         || ($data->version ?? null) !== $matrix['version'] || ($data->consent ?? null) !== true
-        || ($data->company_url ?? null) !== '' || !is_array($data->answers ?? null)
-        || count($data->answers) !== 4) return $invalid;
+        || ($data->company_url ?? null) !== '' || !is_object($data->answers ?? null)) return $invalid;
 
     foreach (['name','contact','comment','token'] as $field) {
         if (!is_string($data->$field ?? null)) return $invalid;
@@ -66,28 +65,60 @@ function scopeValidate(string $raw, array $matrix, string $key, int $now): array
         || !preg_match('/^.{0,800}$/usD', $comment)
         || preg_match('~[\x00-\x09\x0B-\x1F\x7F]|\p{Cf}|https?://~iu', $comment)) return $invalid;
 
-    [$id, $task, $size, $readiness] = $data->answers;
-    if (!is_string($id) || !isset($matrix['directions'][$id])) return $invalid;
-    $direction = $matrix['directions'][$id];
-    $questions = [$direction, ...$matrix['questions']];
-    $lines = ['Пред-ТЗ №' . bin2hex(random_bytes(5)), $matrix['start']['label'] . ' — ' . $direction['label']];
-    $factor = 1;
-    foreach ([$task, $size, $readiness] as $i => $index) {
-        if (!is_int($index) || !isset($questions[$i]['options'][$index])) return $invalid;
-        $option = $questions[$i]['options'][$index];
-        $lines[] = ($i ? $questions[$i]['label'] : $matrix['taskLabel']) . ' — ' . $option['label'];
-        $factor *= $option['factor'];
-    }
-    $total = [0, 0];
-    foreach ($direction['phases'] as $phase) {
-        $weeks = [];
-        foreach ($phase['weeks'] as $i => $base) {
-            $weeks[$i] = (int)ceil($base * $factor);
-            $total[$i] += $weeks[$i];
+    $answers = get_object_vars($data->answers);
+    $fields = array_merge(...array_column($matrix['steps'], 'fields'));
+    if (count($answers) !== count($fields)) return $invalid;
+    $lines = ['Пред-ТЗ №' . bin2hex(random_bytes(5))];
+    foreach ($fields as $field) {
+        $id = $field['id'];
+        if (!array_key_exists($id, $answers)) return $invalid;
+        $value = $answers[$id];
+        if (!isset($field['options'])) {
+            if ($value !== null && (!is_int($value) || $value < $field['min'] || $value > $field['max'])) {
+                return $invalid;
+            }
+            $label = $value ?? 'Уточняется';
+        } elseif ($field['multiple'] ?? false) {
+            if (!is_array($value) || count($value) > count($field['options'])
+                || (!$value && ($field['required'] ?? false))) return $invalid;
+            $seen = [];
+            foreach ($value as $choice) {
+                if (!is_string($choice) || !isset($field['options'][$choice]) || isset($seen[$choice])) {
+                    return $invalid;
+                }
+                $seen[$choice] = true;
+            }
+            $chosen = array_intersect_key($field['options'], $seen);
+            $label = $chosen ? implode(', ', $chosen) : ($id === 'inputs' ? 'Не предоставлены' : 'Уточняются');
+        } else {
+            if (!is_string($value) || !isset($field['options'][$value])) return $invalid;
+            $label = $field['options'][$value];
         }
-        $lines[] = $phase['label'] . ' — ' . implode('–', array_unique($weeks)) . ' нед.';
+        $lines[] = $field['label'] . ' — ' . $label;
     }
-    $lines[] = 'Итого — ' . implode('–', array_unique($total)) . ' нед.';
+    $lines[] = "\nДокументы для старта";
+    foreach ($matrix['documents'] as $doc) {
+        if (isset($doc['without']) && in_array($doc['without'], $answers['inputs'], true) ||
+            isset($doc['directions']) && !in_array($answers['direction'], $doc['directions'], true) ||
+            isset($doc['stages']) && !in_array($answers['stage'], $doc['stages'], true) ||
+            isset($doc['risk']) && !in_array($doc['risk'], $answers['risks'], true) ||
+            isset($doc['anyRisk']) && !array_intersect($doc['anyRisk'], $answers['risks']) ||
+            ($doc['withSystems'] ?? false) && !$answers['systems']) continue;
+        $lines[] = '• ' . $doc['label'];
+    }
+
+    $lines[] = "\nОриентировочный план работ";
+    $allowance = count(array_diff($answers['risks'], ['schedule']))
+        + (int)(($answers['area'] ?? 0) > 10000 || ($answers['storeys'] ?? 0) > 12)
+        + (int)(count($answers['systems']) >= 4);
+    foreach ($matrix['phases'] as $phase) {
+        if (isset($phase['role']) && !in_array($phase['role'], $answers['roles'], true)) continue;
+        [$min, $max] = $phase['weeks'];
+        $from = (int)ceil($min * (10 + $allowance) / 10);
+        $to = (int)ceil($max * (10 + 2 * $allowance) / 10);
+        $lines[] = $phase['label'] . ' — ' . $from . '–' . $to . ' нед.';
+    }
+    $lines[] = $matrix['estimateNote'];
     $lines[] = 'Имя — ' . $name;
     $lines[] = 'Контакт — ' . $contact;
     $lines[] = 'Согласие получено — ' . gmdate('c', $now);

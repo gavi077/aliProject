@@ -11,28 +11,8 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://aliproject.ru/projects/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aliproject.ru/video/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aliproject.ru/calculators/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://aliproject.ru/knowledge/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://aliproject.ru/contacts/</loc>
-    <lastmod>2026-09-27</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -71,8 +51,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://aliproject.ru/knowledge/skolko-stoit-postroit-dom-2026.html</loc>
-    <lastmod>2026-09-27</lastmod>
+    <loc>https://aliproject.ru/knowledge/skolko-stoit-postroit-dom-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -369,5 +349,45 @@
     <loc>https://aliproject.ru/objects/tolstogo-3-4.html</loc>
     <lastmod>2026-09-27</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/igi-fundament-mkd-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/monolit-seismika.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/parking-ovik-eom-pb.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/audit-psd-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/slabotochka-videoanalitika-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/stroykontrol-skrytye-raboty-mkd.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/fasady-vitrazhi-krovlya.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/ird-tu-kriticheskiy-put-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/tochka-kotlovan-monitoring.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aliproject.ru/knowledge/tim-bim-kontrol-stroyki-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

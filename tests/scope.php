@@ -13,7 +13,13 @@ $key = bin2hex(random_bytes(32));
 $now = time();
 $matrix = json_decode(file_get_contents(__DIR__ . '/../site/js/scope-config.json'), true, 16, JSON_THROW_ON_ERROR);
 $valid = [
-    'version' => $matrix['version'], 'answers' => ['build', 0, 1, 2],
+    'version' => $matrix['version'],
+    'answers' => [
+        'direction' => 'housing', 'stage' => 'design', 'inputs' => ['gpzu', 'igi'],
+        'area' => 12000, 'storeys' => 12, 'structure' => 'concrete', 'levels' => 'parking',
+        'systems' => ['hvac', 'water', 'power', 'fire'], 'risks' => ['seismic'],
+        'roles' => ['design', 'startup']
+    ],
     'name' => 'Тест проекта', 'contact' => '@scope_test', 'consent' => true,
     'company_url' => '', 'comment' => "Первая строка\nВторая строка",
     'token' => scopeTicket($now - 5, $key)
@@ -22,9 +28,16 @@ $tests = [
     [[], 200],
     [['name' => 'И'], 422],
     [['company_url' => 'bot'], 422],
-    [['answers' => ['build', 0, 0, '1']], 422],
-    [['answers' => ['unknown', 0, 1, 2]], 422],
-    [['answers' => ['security', 1, -1, 1]], 422],
+    [['answers' => ['housing', 0, 0, '1']], 422],
+    [['answers' => array_replace($valid['answers'], ['direction' => 'unknown'])], 422],
+    [['answers' => array_replace($valid['answers'], ['area' => -1])], 422],
+    [['answers' => array_replace($valid['answers'], ['storeys' => '12'])], 422],
+    [['answers' => array_replace($valid['answers'], ['systems' => ['hvac', 'hvac']])], 422],
+    [['answers' => array_replace($valid['answers'], ['inputs' => ['unknown']])], 422],
+    [['answers' => array_replace($valid['answers'], ['roles' => []])], 422],
+    [['answers' => array_replace($valid['answers'], ['roles' => (object)['0' => 'design']])], 422],
+    [['answers' => $valid['answers'] + ['extra' => 1]], 422],
+    [['answers' => array_replace($valid['answers'], ['area' => null, 'storeys' => null])], 200],
     [['consent' => false], 422],
     [['name' => "Иван\nТест"], 422],
     [['contact' => '+7 (900) 000-00-00'], 200],
@@ -46,23 +59,14 @@ foreach ($tests as $i => [$changes, $status]) {
 }
 expectEqual(scopeValidate('{', $matrix, $key, $now)[0], 400, 'invalid JSON');
 
-$count = 0;
-foreach ($matrix['directions'] as $id => $direction) {
-    foreach ($direction['options'] as $task => $_) {
-        foreach ($matrix['questions'][0]['options'] as $size => $_) {
-            foreach ($matrix['questions'][1]['options'] as $readiness => $_) {
-                $valid['answers'] = [$id, $task, $size, $readiness];
-                [$code, $message] = scopeValidate(json_encode($valid, JSON_THROW_ON_ERROR), $matrix, $key, $now);
-                expectEqual($code, 200, 'matrix');
-                expectEqual(str_contains($message, $direction['label']), true, 'direction');
-                if ($valid['answers'] === ['combined', 1, 1, 1]) {
-                    expectEqual(str_contains($message, 'Итого — 17–37 нед.'), true, 'phase rounding');
-                }
-                $count++;
-            }
-        }
-    }
+[$status, $message] = scopeValidate(json_encode($valid, JSON_THROW_ON_ERROR), $matrix, $key, $now);
+expectEqual($status, 200, 'valid brief');
+foreach (['Площадь, м² — 12000', 'ИГИ', 'Сейсмичность района', 'ТУ, доступные мощности',
+          'Уточнение геофизических данных', 'Проектирование / аудит ПСД — 4–13 нед.'] as $expected) {
+    expectEqual(str_contains($message, $expected), true, $expected);
 }
+expectEqual(str_contains($message, 'ГПЗУ и ограничения участка'), false, 'existing document');
+expectEqual(str_contains($message, 'Подготовка СМР'), false, 'unselected phase');
 
 $dir = sys_get_temp_dir() . '/ali-scope-' . bin2hex(random_bytes(8));
 if (!mkdir($dir, 0700)) throw new RuntimeException('Cannot create private test directory');
@@ -77,4 +81,4 @@ try {
     foreach (glob($dir . '/scope-*.json') as $file) unlink($file);
     rmdir($dir);
 }
-echo "OK: 21 validation checks, $count estimates, 6 rate-limit checks\n";
+echo "OK: engineering brief, strict validation and rate limiting\n";

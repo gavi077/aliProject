@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ru" data-lens="business">
+<html lang="ru">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-KTJGVGTFBE"></script>
@@ -2778,10 +2778,10 @@ body.awards-open{overflow:hidden !important;}
 @media(max-width:600px){.awards-modal{padding:8px}.awards-modal__content{padding:14px;border-radius:22px}.awards-grid{grid-template-columns:1fr;gap:14px}.award-card__frame{min-height:250px}.award-card__frame img{height:auto;max-height:65vh}.award-lightbox{padding:8px}.award-lightbox__content{padding:10px;border-radius:20px}.award-lightbox__content>img{padding:6px;border-width:5px;}}
 </style>
 <link rel="stylesheet" href="css/layout.css"/>
-<link rel="stylesheet" href="css/project-lens.css"/>
-<link rel="stylesheet" href="css/scope.css"/>
-<script defer src="js/project-lens.js"></script>
-<script defer src="js/scope.js"></script>
+<link rel="stylesheet" href="css/project-display.css"/>
+<link rel="stylesheet" href="css/scope.css?v=2"/>
+<script defer src="js/project-display.js"></script>
+<script defer src="js/scope.js?v=2"></script>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -2803,7 +2803,7 @@ body.awards-open{overflow:hidden !important;}
 <span class="logo-video">▶ Знакомство за 60 сек</span>
 <span class="intro-experience"><strong>Более 15 лет</strong><span>в строительстве и инженерии</span></span>
 </a>
-<nav class="nav"><a data-ali-section="top" href="?section=top">Главная</a><a data-ali-section="services" href="?section=services">Услуги</a><a data-ali-section="projects" href="?section=projects">Объекты</a><a data-ali-section="video" href="?section=video">Видео</a><a data-ali-section="developments" href="?section=developments">Разработки</a><a data-ali-section="knowledge" href="?section=knowledge">База знаний</a><a data-ali-section="contacts" href="?section=contacts">Контакты</a></nav>
+<nav class="nav"><a data-ali-section="top" href="?section=top">Главная</a><a data-ali-section="services" href="?section=services">Услуги</a><a data-ali-section="projects" href="?section=projects">Объекты</a><a data-ali-section="video" href="?section=video">Видео</a><a data-ali-section="developments" href="?section=developments">Разработки</a><a href="knowledge/">База знаний</a><a data-ali-section="contacts" href="?section=contacts">Контакты</a></nav>
 <button type="button" class="blueprint-toggle" data-toggle-blueprint aria-pressed="false" aria-label="CAD · Чертёжная сетка" title="Чертёжная сетка">CAD</button>
 </div>
 </header>
@@ -2850,21 +2850,13 @@ body.awards-open{overflow:hidden !important;}
         «Мы не делим стройку на красивые и незаметные этапы. Для нас каждый узел, каждый метр и каждое решение работают на один общий результат.»
       </p>
 </div>
-<div class="lens-controls">
-  <div class="lens-switch" role="group" aria-label="Режим просмотра проектов">
-    <button type="button" data-set-lens="business" aria-pressed="true">Бизнес<small>Для руководителя</small></button>
-    <button type="button" data-set-lens="engineering" aria-pressed="false">Инженерия<small>Для специалиста</small></button>
-  </div>
-  <button type="button" class="blueprint-toggle" data-toggle-blueprint aria-pressed="false">Чертёжная сетка</button>
-</div>
 <div class="projects-grid">
 <div class="project-card" data-open-object-panel="objects-mkd"><a aria-label="Постоянная ссылка на раздел" class="ali-deep-link ali-deep-link--top" href="?object=mkd" title="Постоянная ссылка">↗</a>
 <div class="project-image project-cover"><img loading="lazy" decoding="async" src="images/project-1.webp" fetchpriority="low" alt=""/></div>
 <div class="project-card-content">
 <span class="project-ref">PRJ-01</span>
 <h3>Многоквартирные дома</h3>
-<p data-layer="business">Подготовить корпуса к заселению без переделок в готовых квартирах. <strong>Сроки.</strong> Увязать сроки фасадных работ, пуска инженерных систем и сдачи паркинга по корпусам.</p>
-<p data-layer="engineering"><strong>Состав.</strong> ЖК «Форум», «Стрелка» и им. Л. Н. Толстого. Сети корпусов, паркинг и фасады. <strong>Контроль.</strong> Сверить узлы проходок и трассы дымоудаления до закрытия шахт. Для приёмки нужны протоколы испытаний.</p>
+<p>ЖК «Форум», ЖК им. Л. Н. Толстого, ЖК «Стрелка»: конструктив, инженерия, фасады, паркинги, благоустройство и развитие городской среды.</p>
 <button type="button" class="project-card-link">Открыть портфолио</button>
 </div>
 </div>
@@ -2873,8 +2865,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="project-card-content">
 <span class="project-ref">PRJ-02</span>
 <h3>Частные, коммерческие и социальные объекты</h3>
-<p data-layer="business">Открыть помещение или двор к согласованной дате и сохранить доступ к соседним зданиям. <strong>Сроки.</strong> Согласовать ввод коммуникаций до отделки, укладку покрытий после подземных работ.</p>
-<p data-layer="engineering"><strong>Состав.</strong> Дома, коммерческие помещения, благоустройство. Вводы, водоотвод, покрытия и освещение. <strong>Контроль.</strong> Свести отметки входов и проездов. Проверить уклоны, доступ к узлам и акты скрытых работ.</p>
+<p>Частные дома, коммерческие помещения, общественные пространства, фонтаны, аллеи, детские зоны, асфальтирование и благоустройство.</p>
 <button type="button" class="project-card-link">Открыть портфолио</button>
 </div>
 </div>
@@ -2883,8 +2874,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="project-card-content">
 <span class="project-ref">PRJ-03</span>
 <h3>Инженерные и фасадные решения</h3>
-<p data-layer="business">Обеспечить бесперебойную работу здания и удобное обслуживание сетей. <strong>Сроки.</strong> Предусмотреть в графике пусконаладку и проверку совместной работы систем до передачи объекта.</p>
-<p data-layer="engineering"><strong>Состав.</strong> Электроснабжение, вентиляция, насосные группы, видеонаблюдение и контроль доступа. <strong>Контроль.</strong> Проверить резервное питание и сценарии автоматики. Для IP-камер уточнить совместимость ONVIF и профили RTSP по паспортам.</p>
+<p>Электрика, слаботочные системы, вентиляция, дымоудаление, пожарка, насосные, ТП, газификация, видеонаблюдение, домофония и ворота.</p>
 <button type="button" class="project-card-link">Открыть портфолио</button>
 </div>
 </div>
@@ -2893,64 +2883,11 @@ body.awards-open{overflow:hidden !important;}
 <div class="project-card-content">
 <span class="project-ref">PRJ-04</span>
 <h3>Специальные программы, выставки, награды</h3>
-<p data-layer="business">Оценить пригодность технологии для объекта до масштабирования. <strong>Сроки.</strong> Разделить сроки пилота и внедрения. Решение о тиражировании опереть на результаты испытаний.</p>
-<p data-layer="engineering"><strong>Состав.</strong> Мониторинг гидроузлов и природных рисков. Измерительные посты, каналы связи, сбор данных и оповещение. <strong>Контроль.</strong> Определить требования к задержке и резервированию. Согласовать протокол обмена и программу проверки отказов.</p>
+<p>Объекты и специальные проекты, реализуемые в рамках федеральных, региональных и отраслевых программ.</p>
 <button type="button" class="project-card-link">Открыть портфолио</button>
 </div>
 </div>
 </div>
-<figure class="comparison">
-  <div class="comparison-stage" data-comparison>
-    <img src="images/objects/forum-1-2.webp" alt="Фасад первых двух корпусов ЖК «Форум»" width="1200" height="896" loading="lazy" decoding="async"/>
-    <div class="comparison-plan" aria-hidden="true">
-      <svg viewBox="0 0 1200 896" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#cef3ff" stroke-width="1.8">
-        <defs>
-          <pattern id="facade-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
-            <path d="M0 0V8" stroke="#79ceff" stroke-width="2"/>
-          </pattern>
-        </defs>
-        <path d="M66 656L79 371L170 319V303L224 269V259L277 237L298 246L316 231V202L358 170V162L396 134V124L441 89V102L490 64V74L589 0H1110L1147 682L1080 700L994 507Z" fill="#114775" fill-opacity=".72"/>
-        <path d="M98 650L110 353M163 638L171 303M220 632L226 264M275 620L277 239M316 613L316 201M354 609L358 162M393 602L398 126M436 594L441 89M487 588L490 64M536 578L533 42M581 573L576 12M637 562L634 0M708 550L703 0M780 540L776 0M900 521L889 0M996 506L982 0M1068 586L1041 0"/>
-        <path d="M68 602L995 399M70 560L991 301M72 521L988 200M74 485L987 100M76 445L958 0M78 407L825 0M80 383L706 0" opacity=".52" stroke-dasharray="9 6"/>
-        <g stroke-width="1.5">
-          <path d="M406 591V188Q406 155 419 151Q433 143 432 178V592M228 628L232 311Q240 269 247 293L246 625"/>
-          <path d="M16 665L995 506L1066 584L1078 693L0 710ZM995 506L1022 690M0 692L1007 595L1071 627M58 659L43 706M164 642L142 705M271 624L252 704M378 607L358 703M473 590L450 702M574 575L561 701M673 559L663 699M773 543L765 697M876 526L871 695M929 517L927 695"/>
-          <path fill="url(#facade-hatch)" d="M0 695L1022 676V693L0 710ZM1060 0H1086L1127 689L1100 684Z"/>
-          <path d="M0 710L1078 694L1100 850L0 793M92 710V797M210 708V802M360 703V809M505 701V817M681 699V827M817 697V835M991 695V844"/>
-          <path d="M82 605L95 602V628L82 630ZM88 604V629M82 568L95 564V590L82 593ZM88 566V592M82 530L95 526V552L82 556ZM88 528V554M82 493L95 488V514L82 518ZM88 491V516M82 456L95 450V476L82 481ZM88 453V479M82 418L95 411V437L82 444ZM88 415V441M82 381L95 373V399L82 406ZM88 377V403"/>
-          <path d="M112 599L125 596V623L112 625ZM118 597V624M112 559L125 556V583L112 586ZM118 558V585M112 520L125 516V543L112 547ZM118 518V545M112 481L125 475V503L112 508ZM118 478V505M112 442L125 435V463L112 468ZM118 439V466M112 402L125 395V423L112 429ZM118 399V426M112 363L125 355V382L112 390ZM118 359V386"/>
-          <path d="M130 595L141 592V620L130 622ZM135 594V621M130 554L141 551V579L130 582ZM135 553V581M130 514L141 510V538L130 541ZM135 512V540M130 473L141 469V497L130 501ZM135 471V499M130 433L141 428V456L130 461ZM135 431V458M130 393L141 387V415L130 420ZM135 390V418M130 352L141 345V373L130 380ZM135 349V377"/>
-          <path d="M145 592L158 589V618L145 620ZM151 590V619M145 550L158 547V575L145 578ZM151 549V577M145 509L158 504V533L145 537ZM151 507V535M145 467L158 462V491L145 496ZM151 465V493M145 426L158 420V449L145 454ZM151 423V452M145 384L158 377V406L145 413ZM151 381V410M145 343L158 335V364L145 371ZM151 339V368"/>
-          <path d="M177 585L194 581V612L177 614ZM185 583V613M177 541L194 537V567L177 571ZM185 539V569M177 498L194 492V522L177 527ZM185 495V525M177 454L194 447V478L177 484ZM185 451V481M177 411L194 403V433L177 440ZM185 407V437M177 367L194 358V388L177 397ZM185 363V393M177 324L194 314V344L177 353ZM185 319V349"/>
-          <path d="M201 580L216 576V608L201 610ZM208 578V609M201 535L216 530V562L201 565ZM208 533V564M201 490L216 484V516L201 520ZM208 487V518M201 444L216 438V470L201 475ZM208 442V473M201 399L216 392V424L201 430ZM208 396V427M201 354L216 346V378L201 385ZM208 351V382M201 309L216 300V332L201 340ZM208 305V336"/>
-          <path d="M255 568L270 565V599L255 601ZM262 567V600M255 520L270 515V549L255 553ZM262 518V551M255 471L270 466V500L255 504ZM262 469V502M255 422L270 416V450L255 455ZM262 420V453M255 374L270 367V400L255 407ZM262 371V404M255 325L270 317V351L255 358ZM262 322V355M255 277L270 268V301L255 310ZM262 273V306"/>
-          <path d="M285 562L305 558V593L285 596ZM295 560V594M285 511L305 506V541L285 546ZM295 508V543M285 461L305 454V489L285 495ZM295 457V492M285 410L305 402V437L285 445ZM295 406V441M285 360L305 350V385L285 394ZM295 355V390M285 309L305 298V334L285 344ZM295 304V339M285 259L305 247V282L285 293ZM295 253V287"/>
-          <path d="M335 551L351 548V585L335 588ZM343 549V586M335 497L351 493V530L335 534ZM343 495V532M335 444L351 438V475L335 480ZM343 441V478M335 390L351 383V421L335 426ZM343 387V423M335 336L351 328V366L335 373ZM343 332V369M335 282L351 274V311L335 319ZM343 278V315M335 229L351 219V256L335 265ZM343 224V261"/>
-          <path d="M365 545L391 539V578L365 583ZM378 542V580M365 489L391 482V521L365 527ZM378 485V524M365 433L391 424V463L365 471ZM378 429V467M365 378L391 367V406L365 415ZM378 372V411M365 322L391 310V349L365 360ZM378 316V354M365 266L391 252V291L365 304ZM378 259V298M365 210L391 195V234L365 248ZM378 203V241"/>
-          <path d="M409 535L427 532V572L409 575ZM418 533V574M409 477L427 472V512L409 517ZM418 474V515M409 418L427 412V453L409 458ZM418 415V455M409 360L427 352V393L409 399ZM418 356V396M409 301L427 293V333L409 341ZM418 297V337M409 242L427 233V273L409 282ZM418 238V278M409 184L427 173V214L409 224ZM418 178V219"/>
-          <path d="M447 527L479 521V563L447 569ZM463 524V566M447 466L479 457V500L447 508ZM463 462V504M447 405L479 394V437L447 447ZM463 400V442M447 344L479 331V374L447 386ZM463 338V380M447 283L479 268V311L447 325ZM463 276V318M447 222L479 205V248L447 264ZM463 213V256M447 161L479 142V185L447 203ZM463 151V194"/>
-          <path d="M499 516L524 511V556L499 560ZM511 514V558M499 452L524 445V490L499 496ZM511 448V493M499 387L524 379V424L499 431ZM511 383V428M499 323L524 313V358L499 367ZM511 318V362M499 259L524 247V292L499 302ZM511 253V297M499 194L524 181V226L499 238ZM511 188V232M499 130L524 115V159L499 173ZM511 122V167"/>
-          <path d="M587 498L618 491V540L587 545ZM602 494V543M587 427L618 419V468L587 475ZM602 423V472M587 357L618 347V396L587 405ZM602 352V400M587 287L618 274V323L587 335ZM602 281V329M587 217L618 202V251L587 265ZM602 210V258M587 147L618 130V179L587 194ZM602 139V187M587 77L618 58V107L587 124ZM602 68V116"/>
-          <path d="M646 485L691 475V528L646 535ZM668 480V532M646 411L691 398V451L646 461ZM668 405V456M646 337L691 322V374L646 387ZM668 329V381M646 263L691 245V297L646 313ZM668 254V305M646 189L691 168V220L646 239ZM668 179V230M646 115L691 91V143L646 165ZM668 103V154M646 41L691 14V66L646 91ZM668 28V79"/>
-          <path d="M719 469L761 460V516L719 523ZM740 465V519M719 391L761 379V434L719 444ZM740 385V439M719 312L761 298V353L719 365ZM740 305V359M719 233L761 216V271L719 287ZM740 225V279M719 154L761 135V190L719 208ZM740 145V199M719 76L761 53V109L719 129ZM740 64V119M719 -3L761 -28V27L719 51ZM740 -16V39"/>
-          <path d="M794 453L859 440V499L794 510ZM826 447V505M794 370L859 352V411L794 427ZM826 361V419M794 286L859 264V324L794 343ZM826 275V334M794 203L859 176V236L794 259ZM826 190V248M794 119L859 88V148L794 176ZM826 104V162M794 35L859 0V60L794 92ZM826 18V76"/>
-          <path d="M918 427L965 417V481L918 489ZM941 422V485M918 335L965 322V387L918 398ZM941 329V392M918 244L965 228V292L918 306ZM941 236V299M918 152L965 133V197L918 214ZM941 143V206M918 60L965 38V103L918 123ZM941 49V113M918 -31L965 -57V8L918 31ZM941 -44V20"/>
-        </g>
-        <g stroke="#86e4ff" stroke-width="1.3">
-          <path d="M36 354V813M21 370H88M21 656H112M21 795H94M28 378L44 362M28 664L44 648M28 803L44 787M0 817L1150 879"/>
-          <path d="M0 310H228L318 399M0 766H220L358 703M1210 320H1020L935 386" stroke-dasharray="6 4"/>
-          <circle cx="318" cy="399" r="6"/><circle cx="358" cy="703" r="6"/><circle cx="935" cy="386" r="6"/>
-        </g>
-      </svg>
-    </div>
-    <span class="comparison-tag">Схема</span><span class="comparison-tag">Реальность</span>
-    <i class="comparison-handle" aria-hidden="true">‹›</i>
-    <input type="range" min="0" max="100" value="50" aria-label="Доля схемы фасада" aria-describedby="forum-help"/>
-  </div>
-  <figcaption><strong>ЖК «Форум» · корпуса 1 и 2</strong>
-    <span id="forum-help">Передвиньте разделитель пальцем, мышью или стрелками. Контурная схема выполнена по фотографии и не предназначена для обмеров.</span>
-  </figcaption>
-</figure>
 </div>
 </section>
 <section class="video-section video-section-v11" id="video">
@@ -3035,7 +2972,7 @@ body.awards-open{overflow:hidden !important;}
 <span class="expert-pulse__label">Совет из практики</span>
 <strong id="expertPulseText">Геология участка стоит дешевле исправления трещин в уже построенном фундаменте.</strong>
 </div>
-<div class="knowledge-grid"><a class="knowledge-card" href="knowledge/skolko-stoit-postroit-dom-2026.html"><span>Актуально · 2026</span><h3>Сколько реально стоит построить дом в 2026 году</h3><p>Почему цена за квадрат ничего не говорит без состава работ и инженерии.</p></a><a class="knowledge-card" href="knowledge/kak-vybrat-podryadchika.html"><span>Заказчику</span><h3>Как выбрать подрядчика и не покупать обещания</h3><p>Что проверить до договора, аванса и выхода на площадку.</p></a>
+<div class="knowledge-grid"><a class="knowledge-card" href="knowledge/skolko-stoit-postroit-dom-2027.html"><span>Актуально · 2027</span><h3>Сколько реально стоит построить дом в 2027 году</h3><p>Почему цена за квадрат ничего не говорит без состава работ и инженерии.</p></a><a class="knowledge-card" href="knowledge/kak-vybrat-podryadchika.html"><span>Заказчику</span><h3>Как выбрать подрядчика и не покупать обещания</h3><p>Что проверить до договора, аванса и выхода на площадку.</p></a>
 <a class="knowledge-card" href="knowledge/geologiya-uchastka.html"><span>01 · Основание</span><h3>Почему геология участка — не место для экономии</h3><p>Какие риски появляются, когда фундамент проектируют по предположениям, а не по данным грунта.</p></a>
 </div>
 <div class="knowledge-actions">
@@ -3070,7 +3007,7 @@ body.awards-open{overflow:hidden !important;}
     <div class="scope-head">
       <span class="scope-code">ПЛАНИРОВАНИЕ</span>
       <h2 id="scope-heading">Составьте пред-ТЗ</h2>
-      <p>Четыре вопроса о проекте. Получите план работ и примерные сроки без регистрации.</p>
+      <p>Шесть шагов для подготовки инженерного пред-ТЗ, перечня исходников и предварительного плана работ.</p>
     </div>
     <div class="scope-panel">
       <p id="scope-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -3078,7 +3015,8 @@ body.awards-open{overflow:hidden !important;}
       <form id="scope-steps" hidden>
         <fieldset>
           <legend tabindex="-1" id="scope-question"></legend>
-          <div class="scope-options"></div>
+          <div class="scope-fields-stack"></div>
+          <p id="scope-step-error" role="status"></p>
         </fieldset>
         <div class="scope-actions">
           <button type="button" class="scope-secondary" data-back>Назад</button>
@@ -3090,17 +3028,20 @@ body.awards-open{overflow:hidden !important;}
           <p class="scope-code">ALI PROJECT DEVELOPMENT · aliproject.ru</p>
           <h3 id="scope-summary" tabindex="-1">Карточка пред-ТЗ</h3>
           <dl id="scope-answers"></dl>
+          <h4>Документы для старта</h4>
+          <ul id="scope-documents"></ul>
           <h4>Ориентировочный план работ</h4>
           <ol id="scope-phases"></ol>
-          <p class="scope-total">Итого <strong id="scope-total"></strong></p>
-          <p class="scope-note">Предварительная оценка при последовательном выполнении фаз. Поставки и внешние согласования в расчёт не входят. Сроки уточняются после проверки исходных данных.</p>
+          <p class="scope-note" id="scope-estimate-note"></p>
         </article>
         <div class="scope-actions">
           <button type="button" data-back class="scope-secondary">Изменить ответы</button>
           <button type="button" id="scope-print" class="scope-secondary">Скачать / распечатать PDF</button>
           <a id="scope-telegram" class="scope-primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Обсудить этот расчёт в Telegram ↗</a>
+          <button type="button" id="scope-copy" class="scope-secondary" hidden>Скопировать полное пред-ТЗ</button>
         </div>
-        <p class="scope-note">В Telegram выберите получателя. В сообщение попадёт только резюме проекта без контактных данных.</p>
+        <p class="scope-note">В Telegram выберите получателя. В сообщении будут данные проекта без контактов.</p>
+        <p class="scope-note" id="scope-share-status" role="status"></p>
         <form id="scope-contact" method="post" class="ym-disable-keys" data-clarity-mask="true" hidden>
           <h4>Получить обратную связь</h4>
           <div class="scope-fields">
@@ -3141,12 +3082,12 @@ body.awards-open{overflow:hidden !important;}
 </main>
 <footer class="footer">
 <div class="container">
-<p>© 2026 ALI PROJECT DEVELOPMENT</p>
+<p>© 2027 ALI PROJECT DEVELOPMENT</p>
 <p>Строительство · Инженерия · Технический надзор · Нальчик / КБР / проекты по России</p>
 </div>
 <div class="container ap-status" aria-label="Сведения о сборке" role="group">
   <span>ALI PROJECT / v20.0</span>
-  <output id="lens-status" aria-live="polite">Бизнес · Стандарт</output>
+  <output id="cad-status" aria-live="polite">Стандарт</output>
   <button type="button" class="blueprint-toggle" data-toggle-blueprint aria-pressed="false">Чертёжная сетка</button>
 </div>
 </footer>
@@ -3230,76 +3171,106 @@ body.awards-open{overflow:hidden !important;}
       </p>
 </div>
 <div class="portfolio-grid">
-<div aria-label="Открыть подробный кейс: ЖК «Форум» — 1 и 2 корпуса" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-forum-1-2" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=forum-1-2" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
-<img loading="lazy" alt="ЖК Форум — 1 и 2 корпуса" onerror="this.classList.add('image-missing')" src="images/objects/forum-1-2.jpg"/>
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=forum-1-2" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
+<img loading="lazy" alt="ЖК Форум — 1 и 2 корпуса" onerror="this.classList.add('image-missing')" src="images/objects/forum-1-2.webp"/>
+<div class="comparison-plan"><img src="images/drawings/forum-1-2.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">Реализованный объект</span>
 <h4>ЖК «Форум» - 1 и 2 корпуса</h4>
-<p data-layer="business">Современный жилой ансамбль из двух корпусов с единой архитектурной и инженерной концепцией, подземным паркингом и продуманной жилой средой.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Два корпуса и подземный паркинг. Проверить стык вентиляции паркинга и жилой части, границы пожарных отсеков и доступ для обслуживания.</p>
+<p>Современный жилой ансамбль из двух корпусов с единой архитектурной и инженерной концепцией, подземным паркингом и продуманной жилой средой.</p>
 <div class="portfolio-tags"><span>2</span><span>корпуса</span><span>Паркинг</span><span>Жилая</span><span>среда</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-forum-1-2">Открыть кейс</button>
 </div>
 </div>
-<div aria-label="Открыть подробный кейс: ЖК «Форум» — 3 корпус" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-forum-3" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=forum-3" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=forum-3" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
 <img loading="lazy" alt="ЖК Форум — 3 корпус" onerror="this.classList.add('image-missing')" src="images/objects/forum-3.jpg"/>
+<div class="comparison-plan"><img src="images/drawings/forum-3.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">Реализованный объект</span>
 <h4>ЖК «Форум» - 3 корпус</h4>
-<p data-layer="business">Третий корпус комплекса в центральной части Нальчика, реализованный на месте демонтированной ветхой застройки как продолжение проекта «Форум».</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Третий корпус на месте старой застройки. Перед земляными работами сверить трассы действующих сетей и зоны примыкания к соседним зданиям.</p>
+<p>Третий корпус комплекса в центральной части Нальчика, реализованный на месте демонтированной ветхой застройки как продолжение проекта «Форум».</p>
 <div class="portfolio-tags"><span>Центр</span><span>города</span><span>Реновация</span><span>Новый</span><span>корпус</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-forum-3">Открыть кейс</button>
 </div>
 </div>
-<div aria-label="Открыть подробный кейс: ЖК им. Л. Н. Толстого — 1 блок" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-tolstogo-1" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-1" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-1" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
 <img alt="ЖК имени Л. Н. Толстого — 1 блок" decoding="async" loading="lazy" onerror="this.classList.add('image-missing')" src="images/objects/tolstogo-1.jpg"/>
+<div class="comparison-plan"><img src="images/drawings/tolstogo-1.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">Реализованный объект</span>
 <h4>ЖК им. Л. Н. Толстого - 1 блок</h4>
-<p data-layer="business">Первый блок жилого комплекса имени Л. Н. Толстого с современным фасадом, подземным паркингом и вкладом в обновление центральной городской среды.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Первый блок, фасад и подземный паркинг. Контрольные узлы — гидроизоляция подземной части, примыкания и отвод воды.</p>
+<p>Первый блок жилого комплекса имени Л. Н. Толстого с современным фасадом, подземным паркингом и вкладом в обновление центральной городской среды.</p>
 <div class="portfolio-tags"><span>Вентфасад</span><span>Клинкер</span><span>Паркинг</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-tolstogo-1">Открыть кейс</button>
 </div>
 </div>
-<div aria-label="Открыть подробный кейс: ЖК им. Л. Н. Толстого — 2 блок" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-tolstogo-2" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-2" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-2" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
 <img alt="ЖК имени Л. Н. Толстого — 2 блок" decoding="async" loading="lazy" onerror="this.classList.add('image-missing')" src="images/objects/tolstogo-2.jpg"/>
+<div class="comparison-plan"><img src="images/drawings/tolstogo-2.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">Реализованный объект</span>
 <h4>ЖК им. Л. Н. Толстого - 2 блок</h4>
-<p data-layer="business">Второй блок комплекса, продолжающий архитектурную концепцию проекта и усиливающий обновление центральной части города.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Второй блок комплекса. Сверить высотные отметки, точки присоединения сетей и раскладку фасада между очередями.</p>
+<p>Второй блок комплекса, продолжающий архитектурную концепцию проекта и усиливающий обновление центральной части города.</p>
 <div class="portfolio-tags"><span>ЖК</span><span>Толстого</span><span>Центр</span><span>Реновация</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-tolstogo-2">Открыть кейс</button>
 </div>
 </div>
-<div aria-label="Открыть подробный кейс: ЖК им. Л. Н. Толстого — 3 и 4 блоки" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-tolstogo-3-4" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-3-4" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=tolstogo-3-4" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
 <img alt="ЖК имени Л. Н. Толстого — 3 и 4 блоки" decoding="async" loading="lazy" onerror="this.classList.add('image-missing')" src="images/objects/tolstogo-3-4.jpg"/>
+<div class="comparison-plan"><img src="images/drawings/tolstogo-3-4.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">В стадии строительства</span>
 <h4>ЖК им. Л. Н. Толстого - 3 и 4 блоки</h4>
-<p data-layer="business">Третий и четвёртый блоки в стадии строительства, продолжающие развитие комплекса и реновацию территории бывшей барачной застройки.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Блоки 3 и 4. При поэтапном строительстве проверить временные подъезды, разделение стройплощадки и действующей территории.</p>
+<p>Третий и четвёртый блоки в стадии строительства, продолжающие развитие комплекса и реновацию территории бывшей барачной застройки.</p>
 <div class="portfolio-tags"><span>Строится</span><span>2</span><span>блока</span><span>Развитие</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-tolstogo-3-4">Открыть кейс</button>
 </div>
 </div>
-<div aria-label="Открыть подробный кейс: ЖК «Стрелка»" class="portfolio-object-card portfolio-case-trigger" data-open-case="case-strelka" role="button" tabindex="0"><a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=strelka" title="Постоянная ссылка">↗</a>
-<div class="portfolio-object-image" data-placeholder="Фото будет добавлено">
+<div class="portfolio-object-card">
+<a aria-label="Постоянная ссылка на кейс" class="ali-deep-link" href="?case=strelka" title="Постоянная ссылка">↗</a>
+<div class="portfolio-object-image comparison-stage" data-comparison>
 <img alt="ЖК Стрелка" decoding="async" loading="lazy" onerror="this.classList.add('image-missing')" src="images/objects/strelka-mkd.jpg"/>
+<div class="comparison-plan"><img src="images/drawings/strelka-mkd.svg" loading="lazy" decoding="async" alt="Контурная схема по фотографии. Отметка условная."/></div>
+<span class="comparison-tag" aria-hidden="true">Схема</span><span class="comparison-tag" aria-hidden="true">Реальность</span>
+<span class="comparison-handle" aria-hidden="true">‹›</span>
+<input type="range" min="0" max="100" value="50" aria-label="Доля схемы на фотографии" disabled/>
 </div>
 <div class="portfolio-object-body">
 <span class="portfolio-status">Масштабный проект</span>
 <h4>ЖК «Стрелка»</h4>
-<p data-layer="business">Масштабный жилой комплекс из семи корпусов с закрытой территорией, единым подземным паркингом, аллеями, мини-стадионом и сохранённой берёзовой рощей.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Семь корпусов и общий подземный паркинг. Согласовать схему перемещения транспорта, эвакуацию и трассы сетей на общей территории.</p>
+<p>Масштабный жилой комплекс из семи корпусов с закрытой территорией, единым подземным паркингом, аллеями, мини-стадионом и сохранённой берёзовой рощей.</p>
 <div class="portfolio-tags"><span>7 корпусов</span><span>Паркинг</span><span>Благоустройство</span></div>
+<button class="portfolio-case-link" type="button" data-open-case="case-strelka">Открыть кейс</button>
 </div>
 </div>
  Чтобы добавить объект №7-15: скопируй любой блок portfolio-object-card и поменяй фото, название, описание и метки. 
@@ -3324,8 +3295,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Частные объекты</span>
 <h4>Частные дома и коттеджи</h4>
-<p data-layer="business">Частные дома, коттеджи и таунхаусы разных форматов - от компактных семейных решений до индивидуальных проектов повышенного уровня.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Коттеджи и таунхаусы. Проверить привязку фундамента к геологии, вводы коммуникаций и тепловой контур.</p>
+<p>Частные дома, коттеджи и таунхаусы разных форматов - от компактных семейных решений до индивидуальных проектов повышенного уровня.</p>
 <div class="portfolio-tags"><span>Частные</span><span>дома</span><span>Коттеджи</span><span>Под</span><span>ключ</span></div>
 </div>
 </div>
@@ -3336,8 +3306,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Коммерческие объекты</span>
 <h4>Коммерческие помещения</h4>
-<p data-layer="business">Офисы, торговые площади, помещения для услуг, общепита и бизнеса с учётом функциональности, входных групп и будущей эксплуатации.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Входные группы и помещения для бизнеса. Сопоставить выделенную мощность и воздухообмен с технологией арендатора.</p>
+<p>Офисы, торговые площади, помещения для услуг, общепита и бизнеса с учётом функциональности, входных групп и будущей эксплуатации.</p>
 <div class="portfolio-tags"><span>Коммерция</span><span>Инженерка</span><span>Отделка</span></div>
 </div>
 </div>
@@ -3348,8 +3317,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Благоустройство</span>
 <h4>Благоустройство жилых комплексов</h4>
-<p data-layer="business">Дворы, прогулочные зоны, детские площадки, озеленение, освещение и маршруты, которые превращают комплекс в удобную среду для жизни.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Наружное освещение, озеленение и пешеходная сеть. Сверить отметки, трассы кабелей и места посадок.</p>
+<p>Дворы, прогулочные зоны, детские площадки, озеленение, освещение и маршруты, которые превращают комплекс в удобную среду для жизни.</p>
 <div class="portfolio-tags"><span>Двор</span><span>Озеленение</span><span>Среда</span></div>
 </div>
 </div>
@@ -3360,8 +3328,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Инфраструктура</span>
 <h4>Детские и спортивные зоны</h4>
-<p data-layer="business">Детские площадки, спортивные зоны и элементы дворовой инфраструктуры, которые превращают жилой комплекс из коробки в нормальную среду для людей.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Игровые и спортивные площадки. Проверить зоны падения, свойства покрытия и узлы крепления оборудования.</p>
+<p>Детские площадки, спортивные зоны и элементы дворовой инфраструктуры, которые превращают жилой комплекс из коробки в нормальную среду для людей.</p>
 <div class="portfolio-tags"><span>Площадки</span><span>Спорт</span><span>Двор</span></div>
 </div>
 </div>
@@ -3372,8 +3339,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Улицы и проезды</span>
 <h4>Благоустройство улиц и проездов</h4>
-<p data-layer="business">Благоустройство улиц, дорог, внутренних проездов, подъездных путей и прилегающих территорий для безопасной эксплуатации объектов.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Дорожное основание, асфальт и водоотвод. Приёмка по отметкам, уклонам и результатам контроля уплотнения.</p>
+<p>Благоустройство улиц, дорог, внутренних проездов, подъездных путей и прилегающих территорий для безопасной эксплуатации объектов.</p>
 <div class="portfolio-tags"><span>Асфальт</span><span>Проезды</span><span>Эксплуатация</span></div>
 </div>
 </div>
@@ -3384,8 +3350,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Городская среда</span>
 <h4>Фонтаны и общественные пространства</h4>
-<p data-layer="business">Фонтаны и общественные пространства как точки притяжения, которые формируют настроение улицы и живой облик города.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Чаша, циркуляция воды и подсветка. Контроль герметичности, доступа к насосам и электробезопасности.</p>
+<p>Фонтаны и общественные пространства как точки притяжения, которые формируют настроение улицы и живой облик города.</p>
 <div class="portfolio-tags"><span>Фонтаны</span><span>Город</span><span>Среда</span></div>
 </div>
 </div>
@@ -3396,8 +3361,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Городская инфраструктура</span>
 <h4>Аллеи и пешеходные зоны</h4>
-<p data-layer="business">Городские аллеи, пешеходные зоны и прогулочные маршруты, создающие спокойный ритм города и ежедневный комфорт жителей.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Пешеходные маршруты и освещение. Контроль поперечных уклонов и доступности по применимой редакции СП 59.13330.</p>
+<p>Городские аллеи, пешеходные зоны и прогулочные маршруты, создающие спокойный ритм города и ежедневный комфорт жителей.</p>
 <div class="portfolio-tags"><span>Аллеи</span><span>Пешеходные</span><span>зоны</span></div>
 </div>
 </div>
@@ -3408,8 +3372,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Историческая среда</span>
 <h4>Реставрация исторических зданий</h4>
-<p data-layer="business">Восстановление зданий исторической и архитектурной ценности с уважением к облику города и памяти места.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Исторические фасады. До начала работ сверить обмеры, карту дефектов и совместимость материалов.</p>
+<p>Восстановление зданий исторической и архитектурной ценности с уважением к облику города и памяти места.</p>
 <div class="portfolio-tags"><span>Реставрация</span><span>Наследие</span><span>Нальчик</span></div>
 </div>
 </div>
@@ -3435,8 +3398,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Электроснабжение</span>
 <h4>Электроснабжение и вводы в квартиры</h4>
-<p data-layer="business">Кабельные линии, вводы, щитовые решения и логика электроснабжения, от которой зависит безопасная эксплуатация здания.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Вводы, кабельные линии и щиты. Сопоставить сечения и аппараты защиты с нагрузкой. Приёмка по проекту и протоколам электролаборатории.</p>
+<p>Кабельные линии, вводы, щитовые решения и логика электроснабжения, от которой зависит безопасная эксплуатация здания.</p>
 <div class="portfolio-tags"><span>Электрика</span><span>Вводы</span><span>ВРУ</span></div>
 </div>
 </div>
@@ -3447,8 +3409,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Слаботочные системы</span>
 <h4>Слаботочные системы</h4>
-<p data-layer="business">Связь, интернет, домофония, телевидение и сервисные сети, которые делают объект современным и управляемым.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Сети связи, домофония и телевидение. Разделить трассы с силовыми кабелями и проверить маркировку портов.</p>
+<p>Связь, интернет, домофония, телевидение и сервисные сети, которые делают объект современным и управляемым.</p>
 <div class="portfolio-tags"><span>Интернет</span><span>Домофония</span><span>ТВ</span></div>
 </div>
 </div>
@@ -3459,8 +3420,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Вентиляция</span>
 <h4>Вентиляция и дымоудаление</h4>
-<p data-layer="business">Вентиляция, шахты, каналы, оборудование и дымоудаление как основа безопасности и правильного воздухообмена.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Вентканалы, шахты и противодымная защита. Проверить режимы вентиляторов и клапанов по проекту и СП 7.13130.</p>
+<p>Вентиляция, шахты, каналы, оборудование и дымоудаление как основа безопасности и правильного воздухообмена.</p>
 <div class="portfolio-tags"><span>Вентиляция</span><span>Дымоудаление</span><span>Паркинг</span></div>
 </div>
 </div>
@@ -3471,8 +3431,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Коммерческая вентиляция</span>
 <h4>Приточно-вытяжная вентиляция для коммерции</h4>
-<p data-layer="business">Приточно-вытяжные решения для коммерции с учётом назначения помещения, нагрузки, запахов и будущего обслуживания.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Приток и вытяжка коммерческих помещений. Сверить баланс воздуха, шум и доступ к фильтрам по проекту и СП 60.13330.</p>
+<p>Приточно-вытяжные решения для коммерции с учётом назначения помещения, нагрузки, запахов и будущего обслуживания.</p>
 <div class="portfolio-tags"><span>Приток</span><span>Вытяжка</span><span>Рекуперация</span></div>
 </div>
 </div>
@@ -3483,8 +3442,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Пожарная безопасность</span>
 <h4>Пожарная безопасность и пожаротушение</h4>
-<p data-layer="business">Системы пожарной безопасности, автоматики и пожаротушения, где важна согласованность каждого узла.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Автоматика и пожаротушение. Проверить матрицу пуска, обратные сигналы и взаимодействие с дымоудалением.</p>
+<p>Системы пожарной безопасности, автоматики и пожаротушения, где важна согласованность каждого узла.</p>
 <div class="portfolio-tags"><span>ОПС</span><span>Дымососы</span><span>Пожаротушение</span></div>
 </div>
 </div>
@@ -3495,8 +3453,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Водоснабжение</span>
 <h4>Водоснабжение и насосные системы</h4>
-<p data-layer="business">Водоснабжение, насосные группы и технические узлы, обеспечивающие стабильную работу объекта.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Насосная группа и распределительная сеть. Проверить напор в расчётной точке, защиту насосов и режим резервирования.</p>
+<p>Водоснабжение, насосные группы и технические узлы, обеспечивающие стабильную работу объекта.</p>
 <div class="portfolio-tags"><span>Вода</span><span>Насосы</span><span>Водоотведение</span></div>
 </div>
 </div>
@@ -3507,8 +3464,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Энергетика</span>
 <h4>ТП и электроснабжение комплекса</h4>
-<p data-layer="business">ТП, мощность, кабельные линии и энергетическая инфраструктура, рассчитанная на работу всего комплекса.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> ТП и питающие линии. Сверить расчётную нагрузку, категории питания и селективность защит.</p>
+<p>ТП, мощность, кабельные линии и энергетическая инфраструктура, рассчитанная на работу всего комплекса.</p>
 <div class="portfolio-tags"><span>ТП</span><span>Мощность</span><span>Щитовые</span></div>
 </div>
 </div>
@@ -3519,8 +3475,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Газоснабжение</span>
 <h4>Газификация объектов</h4>
-<p data-layer="business">Газификация объектов с учётом требований безопасности, трасс, вводов и взаимодействия с другими системами.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Трассы и вводы газа. Контроль пересечений, доступности арматуры и протоколов испытаний на герметичность.</p>
+<p>Газификация объектов с учётом требований безопасности, трасс, вводов и взаимодействия с другими системами.</p>
 <div class="portfolio-tags"><span>Газ</span><span>Сети</span><span>Увязка</span></div>
 </div>
 </div>
@@ -3531,8 +3486,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Безопасность</span>
 <h4>Видеонаблюдение и системы безопасности</h4>
-<p data-layer="business">Видеонаблюдение и безопасность для дворов, подъездов, паркингов, входных групп и технических зон.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Камеры, сеть и архив. Уточнить профили ONVIF, параметры потока RTSP, ночную освещённость и расчёт глубины архива.</p>
+<p>Видеонаблюдение и безопасность для дворов, подъездов, паркингов, входных групп и технических зон.</p>
 <div class="portfolio-tags"><span>CCTV</span><span>Безопасность</span><span>УК</span></div>
 </div>
 </div>
@@ -3543,8 +3497,7 @@ body.awards-open{overflow:hidden !important;}
 <div class="portfolio-object-body">
 <span class="portfolio-status">Доступ</span>
 <h4>Домофония, доступ и ворота</h4>
-<p data-layer="business">Домофония, контроль доступа и ворота для удобного и безопасного ежедневного сценария эксплуатации.</p>
-<p data-layer="engineering"><strong>Проверка решения.</strong> Домофон, контроллер и привод ворот. Проверить сценарии прохода, аварийного открытия и потери питания.</p>
+<p>Домофония, контроль доступа и ворота для удобного и безопасного ежедневного сценария эксплуатации.</p>
 <div class="portfolio-tags"><span>Домофония</span><span>Доступ</span><span>Ворота</span></div>
 </div>
 </div>
@@ -5883,6 +5836,27 @@ document.addEventListener('DOMContentLoaded', function () {
     return mark;
   }
 
+  function setVideoPoster(video, src) {
+    const poster = src.replace(/^videos\//, 'images/video-posters/').replace(/\.mp4$/i, '.webp');
+    video.poster = poster;
+    video.preload = 'none';
+    const preview = new Image();
+    preview.onload = function () {
+      const card = video.closest('[data-unified-video]');
+      if (!card) return;
+      const landscape = preview.naturalWidth > preview.naturalHeight * 1.12;
+      card.classList.toggle('is-landscape-video', landscape);
+      card.classList.toggle('is-portrait-video', !landscape);
+    };
+    preview.onerror = function () {
+      video.removeAttribute('poster');
+      video.preload = 'metadata';
+      video.querySelector('source').src = src + '#t=0.1';
+      video.load();
+    };
+    preview.src = poster;
+  }
+
   function createSectionVideoCard(src, number, title, description, visibleIndex) {
     const post = document.createElement('div');
     post.className = 'video-panel__post';
@@ -5909,8 +5883,7 @@ document.addEventListener('DOMContentLoaded', function () {
     source.src = src;
     source.type = 'video/mp4';
     video.appendChild(source);
-    const sectionPoster = src.replace(/^videos\//,'images/').replace(/\.MP4$/i,'.jpg');
-    video.poster = sectionPoster.replace(/-\d+\.jpg$/, '.jpg');
+    setVideoPoster(video, src);
     video.addEventListener('loadedmetadata', function(){
       const landscape = video.videoWidth > video.videoHeight * 1.12;
       post.classList.toggle('is-landscape-video', landscape);
@@ -6077,8 +6050,7 @@ document.addEventListener('DOMContentLoaded', function () {
     source.src = src;
     source.type = 'video/mp4';
     video.appendChild(source);
-    const casePoster = src.replace(/^videos\/objects\//,'images/objects/').replace(/\.MP4$/i,'.jpg');
-    video.poster = casePoster.replace(/-video-\d+\.jpg$/, '.jpg');
+    setVideoPoster(video, src);
     video.addEventListener('loadedmetadata', function(){
       const landscape = video.videoWidth > video.videoHeight * 1.12;
       card.classList.toggle('is-landscape-video', landscape);
@@ -7214,7 +7186,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const paragraphs=Array.from(card.querySelectorAll('.federal-program-card__body p')).map(p=>p.textContent);
     const image='images/objects/federal-program-'+n+'.jpg';
     const video='videos/objects/federal-program-'+n+'-video-01.MP4';
-    const poster=image;
+    const poster=video.replace(/^videos\//, 'images/video-posters/').replace(/\.mp4$/i,'.webp');
 
     let modal=document.getElementById('federalCaseDynamic');
     if(!modal){
@@ -7238,6 +7210,14 @@ document.addEventListener('DOMContentLoaded', function(){
       wrap.innerHTML='<video controls playsinline preload="none" poster="'+poster+'"><source src="'+video+'" type="video/mp4"></video>';
       media.appendChild(wrap);
       const v=wrap.querySelector('video');
+      const preview = new Image();
+      preview.onerror = function () {
+        v.removeAttribute('poster');
+        v.preload = 'metadata';
+        v.querySelector('source').src = video + '#t=0.1';
+        v.load();
+      };
+      preview.src = poster;
       v.addEventListener('loadedmetadata',function(){
         const landscape=v.videoWidth>v.videoHeight*1.12;
         wrap.classList.toggle('is-landscape-video',landscape);
@@ -7391,7 +7371,7 @@ setTimeout(goWhatsApp,1800)})})();</script>
   function routeTitle(){
     const p=new URLSearchParams(location.search);
     let el=null, title='ALI PROJECT DEVELOPMENT';
-    if(p.get('case')) el=document.querySelector('[data-open-case="case-'+CSS.escape(p.get('case'))+'"] h4');
+    if(p.get('case')) el=document.querySelector('[data-open-case="case-'+CSS.escape(p.get('case'))+'"]')?.closest('.portfolio-object-card')?.querySelector('h4');
     else if(p.get('federal')) el=document.querySelector('[data-open-federal-case="'+CSS.escape(p.get('federal'))+'"] h4');
     else if(p.get('object')) el=document.querySelector('#objects-'+CSS.escape(p.get('object'))+' .object-portfolio-head h3');
     else if(p.get('service')) el=document.querySelector('#'+(serviceMap[p.get('service')]||'')+' h3');

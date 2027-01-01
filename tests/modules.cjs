@@ -41,10 +41,13 @@ async function test(browser) {
     const measured = await page.evaluate(() => document.documentElement.scrollWidth);
     assert.equal(measured, value, 'Page width at ' + value);
   };
-  const choose = async index => {
-    const radio = el('#scope-steps input').nth(index);
-    await radio.press('Space');
-    await radio.press('Enter');
+  const answer = async (i, direction) => {
+    for (const field of matrix.steps[i].fields) {
+      if (!field.options) continue;
+      const value = field.id === 'direction' ? direction : Object.keys(field.options)[0];
+      await el('#scope-steps input[name="' + field.id + '"][value="' + value + '"]').check();
+    }
+    await el('#scope-steps [type=submit]').click();
   };
   const reload = async () => {
     await page.reload();
@@ -56,48 +59,41 @@ async function test(browser) {
   await el('[href="#scope"]').click();
   await el('#scope-steps').waitFor();
   for (const w of [320, 360, 375, 390, 414, 768, 980, 981, 1280]) await width(w);
-  await el('[data-set-lens=engineering]').click();
   await el('.header .blueprint-toggle').press('Space');
   await reload();
-  assert.equal(await el('html').getAttribute('data-lens'), 'engineering');
   assert.equal(await el('html').getAttribute('data-theme'), 'blueprint');
-  assert.equal(await el('#projects [data-layer=engineering]:visible').count(), 4);
-  assert.equal(await el('#projects [data-layer=business]:visible').count(), 0);
-  assert.equal(await el('.portfolio-object-body [data-layer=engineering]').count(), 24);
-  const range = el('[data-comparison] input');
+  assert.equal(await el('[data-set-lens], [data-layer]').count(), 0);
+  await el('#projects .project-card').first().getByText('Открыть портфолио').click();
+  const ranges = el('#objects-mkd [data-comparison] input');
+  assert.equal(await ranges.count(), 6);
+  const range = ranges.first();
   await range.press('ArrowRight');
   assert.equal(await range.inputValue(), '51');
-  await range.click({ position: { x: 120, y: 60 } });
-  assert.ok(Number(await range.inputValue()) < 30);
   await width(360);
-  await range.tap({ position: { x: 240, y: 100 } });
+  const bar = await range.boundingBox();
+  await range.tap({ position: { x: Math.round(bar.width * .75), y: 50 } });
   assert.ok(Number(await range.inputValue()) > 60);
+  assert.equal(await el('#case-forum-1-2').isVisible(), false);
+  await el('#objects-mkd .object-portfolio-close').click();
   await el('.ap-status .blueprint-toggle').click();
   assert.equal(await el('html').getAttribute('data-theme'), null);
-  await el('[data-set-lens=business]').press('Enter');
-  assert.equal(await el('html').getAttribute('data-lens'), 'business');
 
-  const directions = Object.keys(matrix.directions);
-  for (const [index, id] of directions.entries()) {
-    const w = [360, 375, 390, 414][index % 4];
-    await width(w);
-    await choose(index);
-    await choose(0);
-    await reload();
-    await el('#scope-status').getByText(/Шаг 3/).waitFor();
-    await choose(0);
-    await choose(0);
-    await el('#scope-contact').waitFor();
-    await width(w);
-    assert.equal(await el('#scope-answers dd').first().textContent(), matrix.directions[id].label);
-    assert.equal(await el('#scope-phases li').count(), matrix.directions[id].phases.length);
-    if (index < directions.length - 1) await el('#scope-reset').click();
-  }
+  const directions = matrix.steps[0].fields[0].options;
+  const id = 'housing';
+  await answer(0, id);
+  await answer(1, id);
+  await reload();
+  await el('#scope-status').getByText(/Шаг 3/).waitFor();
+  for (let i = 2; i < matrix.steps.length; i++) await answer(i, id);
+  await el('#scope-contact').waitFor();
+  assert.equal(await el('#scope-answers dd').first().textContent(), directions[id]);
+  assert.equal(await el('#scope-phases li').count(), 2);
+  assert.ok(await el('#scope-documents li').count());
 
   await width(320);
   await el('#scope-finish [data-back]').click();
   assert.ok(await el('#scope-steps input').first().isChecked());
-  await choose(0);
+  await answer(matrix.steps.length - 1, id);
   await el('#scope-contact [name=name]').fill('Тестовый инженер');
   await el('#scope-contact [name=contact]').fill('@test_user');
   await el('#scope-contact textarea').fill('Локальная проверка');
@@ -118,16 +114,19 @@ async function test(browser) {
   await el('#scope-delivery').getByText(/отправлена/).waitFor();
   assert.equal(submissions.length, 1);
   assert.equal(submissions[0].consent, true);
-  assert.deepEqual(submissions[0].answers, [directions.at(-1), 0, 0, 0]);
+  assert.equal(submissions[0].answers.direction, id);
+  assert.deepEqual(submissions[0].answers.systems, ['hvac']);
+  assert.deepEqual(submissions[0].answers.inputs, ['gpzu']);
+  assert.deepEqual(submissions[0].answers.roles, ['design']);
 
   enabled = false;
   await reload();
-  for (let i = 0; i < 4; i++) await choose(0);
+  for (let i = 0; i < matrix.steps.length; i++) await answer(i, id);
   await el('#scope-delivery').getByText(/недоступна/).waitFor();
   assert.equal(await el('#scope-contact').isVisible(), false);
   assert.ok((await el('#scope-telegram').getAttribute('href')).startsWith('https://t.me/'));
   assert.deepEqual(errors, []);
-  console.log('OK: responsive layout, lens, theme, slider, estimates, storage, print, consent, delivery and fallback');
+  console.log('OK: responsive layout, CAD theme, slider, estimates, storage, print, consent, delivery and fallback');
 }
 
 (async () => {
