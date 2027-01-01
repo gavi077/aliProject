@@ -24,7 +24,8 @@ def action(service, method, params, count):
 def campaign():
     result = get("campaigns", {"SelectionCriteria": {"Ids": [CAMPAIGN_ID]},
         "FieldNames": ["Id", "Name", "State", "Status"],
-        "UnifiedCampaignFieldNames": ["BiddingStrategy"]})["Campaigns"]
+        "UnifiedCampaignFieldNames": ["BiddingStrategy"],
+        "UnifiedCampaignSearchStrategyPlacementTypesFieldNames": list(PLACEMENTS)})["Campaigns"]
     require(len(result) == 1 and result[0]["Name"] == CFG["name"] and result[0]["State"] == "SUSPENDED",
             "Ожидалась существующая остановленная кампания ALIProject")
     return result[0]["UnifiedCampaign"]["BiddingStrategy"]
@@ -64,7 +65,8 @@ def main(start):
     search = {"BiddingStrategyType": "WB_MAXIMUM_CLICKS", "PlacementTypes": PLACEMENTS,
               "WbMaximumClicks": {"BidCeiling": 10_000_000, "CustomPeriodBudget": budget}}
     strategy = {"Search": search, "Network": {"BiddingStrategyType": "SERVING_OFF"}}
-    if campaign()["Search"].get("WbMaximumClicks") != search["WbMaximumClicks"]:
+    current = campaign()["Search"].get("WbMaximumClicks", {})
+    if current.get("BidCeiling") != 10_000_000 or current.get("CustomPeriodBudget") != budget:
         action("campaigns", "update", {"Campaigns": [{"Id": CAMPAIGN_ID,
             "UnifiedCampaign": {"BiddingStrategy": strategy}}]}, 1)
     updated = campaign()
