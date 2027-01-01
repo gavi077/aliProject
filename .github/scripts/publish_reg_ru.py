@@ -1,5 +1,5 @@
 """Manual, incremental REG.RU deployment. The FTP account is rooted at the site."""
-from ftplib import FTP_TLS, error_perm
+from ftplib import FTP, FTP_TLS, error_perm, error_temp
 from io import BytesIO
 from pathlib import PurePosixPath
 from secrets import token_hex
@@ -37,27 +37,46 @@ def changes():
     return result
 
 
+class HostingFTP(FTP_TLS):
+    """Reuse the authenticated TLS session for protected data connections."""
+    phase = "connect"
+
+    def ntransfercmd(self, cmd, rest=None):
+        if not self._prot_p:
+            raise RuntimeError("Unprotected data channel")
+        sock, size = FTP.ntransfercmd(self, cmd, rest)
+        try:
+            return self.context.wrap_socket(
+                sock, server_hostname=self.host, session=self.sock.session
+            ), size
+        except Exception:
+            sock.close()
+            raise
+
+
 def read(ftp, path):
     buf = BytesIO()
-    try:
-        ftp.retrbinary("RETR " + path, buf.write)
-    except error_perm as problem:
-        if not str(problem).startswith("550"):
-            raise
-        # Distinguish a missing file from an unreadable existing file.
-        parent = PurePosixPath(path).parent
-        while True:
-            try:
-                entries = ftp.nlst(str(parent))
-            except error_perm as missing:
-                if not str(missing).startswith("550") or str(parent) == ".":
-                    raise
-                path, parent = str(parent), parent.parent
-                continue
-            if PurePosixPath(path).name in {PurePosixPath(e).name for e in entries}:
-                raise
-            return None
+    ftp.retrbinary("RETR " + path, buf.write)
     return buf.getvalue()
+
+
+def inventory(ftp, paths):
+    # Only inspect directories that contain files in the release.
+    directories = sorted({d for n in paths for d in PurePosixPath(n).parents},
+                         key=lambda p: len(p.parts))
+    found = set()
+    for directory in directories:
+        if directory != PurePosixPath(".") and str(directory) not in found:
+            continue
+        ftp.phase = "list " + str(directory)
+        try:
+            names = [name for name, _ in ftp.mlsd(str(directory))]
+        except error_perm as exc:
+            if str(exc)[:3] not in ("500", "501", "502", "504"):
+                raise
+            names = [PurePosixPath(n).name for n in ftp.nlst(str(directory))]
+        found.update(str(directory / name) for name in names if name not in ("", ".", ".."))
+    return found
 
 
 def save(ftp, path, data):
@@ -78,11 +97,13 @@ def save(ftp, path, data):
 
 def publish(ftp, files, write):
     ftp.cwd("/")
+    present = inventory(ftp, files)
     queue = []
     # The BASE commit is the backup, but only when it matches byte for byte.
     for path in sorted(files, key=lambda n: (n != "index.html", n)):
         old, new = files[path]
-        found = read(ftp, path)
+        ftp.phase = "verify " + path
+        found = read(ftp, path) if path in present else None
         if found == new:
             continue
         if found != old:
@@ -95,17 +116,16 @@ def publish(ftp, files, write):
     try:
         folders = {p for path in queue for p in PurePosixPath(path).parents if str(p) != "."}
         for directory in sorted(folders, key=lambda p: len(p.parts)):
-            try:
-                ftp.cwd("/" + str(directory))
-                ftp.cwd("/")
-            except error_perm:
-                ftp.cwd("/")
+            if str(directory) not in present:
+                ftp.phase = "mkdir " + str(directory)
                 ftp.mkd(str(directory))
                 created.append(str(directory))
+        fresh = inventory(ftp, files)
         # A visitor can request the new page only after all dependent assets exist.
         for path in sorted(queue, key=lambda n: (n == "index.html", n.endswith((".html", ".xml")), n)):
             old, new = files[path]
-            if read(ftp, path) != old:
+            ftp.phase = "write " + path
+            if (read(ftp, path) if path in fresh else None) != old:
                 raise RuntimeError("Concurrent change")
             save(ftp, path, new)
             updated.append(path)
@@ -139,15 +159,20 @@ def main():
     if not all([host, user, password]):
         sys.exit("Missing REG.RU credentials.")
     context = ssl.create_default_context()
-    with FTP_TLS(context=context, timeout=35) as ftp:
+    with HostingFTP(context=context, timeout=35) as ftp:
         ftp.connect(host)
         ftp.login(user, password)
         ftp.prot_p()
-        publish(ftp, files, os.getenv("OPERATION") == "publish")
+        try:
+            publish(ftp, files, os.getenv("OPERATION") == "publish")
+        except Exception as exc:
+            print("Phase:", ftp.phase, flush=True)
+            raise
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        sys.exit("FTPS deployment stopped: " + type(exc).__name__)
+        code = str(exc)[:3] if isinstance(exc, (error_perm, error_temp)) else ""
+        sys.exit(f"FTPS deployment stopped: {type(exc).__name__} {code}")
