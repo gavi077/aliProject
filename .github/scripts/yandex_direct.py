@@ -55,7 +55,8 @@ def request(service, params):
         raise DirectError(f"Direct connection failed on {service}: {type(exc).__name__}") from None
     if "error" in data:
         error = data["error"]
-        raise DirectError(f"Direct API error {error.get('error_code', 'unknown')} on {service}")
+        raise DirectError(f"Direct API error {error.get('error_code', 'unknown')} on {service}: "
+                          f"{error.get('error_string', '')} {error.get('error_detail', '')}")
     return data["result"]
 
 
