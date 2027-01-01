@@ -20,7 +20,8 @@ def substitute(value, ids):
 
 def mutate(service, method, params, count):
     result = api(service, method, params)[method.capitalize() + "Results"]
-    errors = [str(err["Code"]) for item in result for err in item.get("Errors", [])]
+    errors = [f'{err.get("Code")}: {err.get("Message", "")} {err.get("Details", "")}'
+              for item in result for err in item.get("Errors", [])]
     ids = [item["Id"] for item in result if "Id" in item]
     print(f"{service}.{method} · ID {ids}", flush=True)
     require(not errors and len(ids) == count,
