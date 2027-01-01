@@ -1,0 +1,24 @@
+name: Read Yandex Direct campaign
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_id:
+        description: Numeric Yandex Direct campaign ID
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read campaign without changes
+        env:
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN }}
+          CAMPAIGN_ID: ${{ inputs.campaign_id }}
+        run: python3 .github/scripts/yandex_direct_inspect.py "$CAMPAIGN_ID"
