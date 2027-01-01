@@ -48,9 +48,29 @@ def legacy(method, param=None):
             result = json.load(response)
     except (HTTPError, URLError) as exc:
         raise RuntimeError(f"{method}: {type(exc).__name__} {getattr(exc, 'code', '')}") from None
-    if "error_code" in result:
-        raise RuntimeError(f"{method}: Direct error {result['error_code']} {result.get('error_str', '')}")
+    if "error_code" in result or "error" in result:
+        error = result.get("error", result)
+        message = str(error.get("error_detail", "")).replace(body["token"], "[REDACTED]")
+        raise RuntimeError(f"{method}: Direct error {error.get('error_code')} "
+                           f"{error.get('error_str', error.get('error_string', ''))} {message[:500]}")
     return result["data"]
+
+
+def search_volume(regions):
+    req = Request("https://api.direct.yandex.com/json/v501/keywordsresearch", data=json.dumps({
+        "method": "hasSearchVolume", "params": {
+            "SelectionCriteria": {"Keywords": [f'"{p}"' for p in PHRASES], "RegionIds": regions},
+            "FieldNames": ["Keyword", "AllDevices"],
+        }}).encode(), headers={"Content-Type": "application/json", "Accept-Language": "ru",
+                              "Authorization": "Bearer " + os.environ["YANDEX_DIRECT_TOKEN"]})
+    with build_opener(NoRedirect).open(req, timeout=25) as response:
+        result = json.load(response)
+    if "error" in result:
+        error = result["error"]
+        print("search_volume_error", error.get("error_code"), error.get("error_string"), flush=True)
+    else:
+        print("search_volume", json.dumps(result["result"]["HasSearchVolumeResults"],
+                                          ensure_ascii=False), flush=True)
 
 
 def main():
@@ -73,18 +93,25 @@ def main():
             levels = (search.get("AuctionBids") or {}).get("AuctionBidItems", [])
             print("existing_bid", json.dumps({"phrase": mapping[item["KeywordId"]], "levels": levels},
                                              ensure_ascii=False), flush=True)
+    try:
+        search_volume(regions)
+    except (HTTPError, URLError, KeyError) as exc:
+        print("search_volume_unavailable", type(exc).__name__, getattr(exc, "code", ""), flush=True)
     forecast_id = legacy("CreateNewForecast", {"Phrases": [f'"{p}"' for p in PHRASES], "GeoID": regions,
-        "Currency": "RUB", "AuctionBids": "Yes", "CommonMinusWords": campaign["NegativeKeywords"]["Items"]})
+        "Currency": "RUB", "AuctionBids": "Yes"})
     print("forecast_id", forecast_id, flush=True)
     for attempt in range(24):
         entries = legacy("GetForecastList")
-        if any(str(e.get("ForecastID")) == str(forecast_id) and e.get("Status") == "Done" for e in entries):
+        status = next((e.get("StatusForecast") for e in entries
+                       if str(e.get("ForecastID")) == str(forecast_id)), None)
+        if status == "Done":
             forecast = legacy("GetForecast", forecast_id)
             print("forecast_result", json.dumps(forecast, ensure_ascii=False), flush=True)
             return
+        if status == "Failed":
+            raise RuntimeError("Direct forecast failed")
         if attempt == 0:
-            print("forecast_queue", [{"status": e.get("Status")} for e in entries
-                                     if str(e.get("ForecastID")) == str(forecast_id)], flush=True)
+            print("forecast_queue", status, flush=True)
         time.sleep(8)
     raise RuntimeError("Forecast did not finish during workflow")
 
