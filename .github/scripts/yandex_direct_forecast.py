@@ -2,7 +2,6 @@
 import json
 import os
 import time
-from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -42,7 +41,8 @@ def legacy(method, param=None):
         body["param"] = param
     live = "live/" if method in {"CreateNewForecast", "GetForecast"} else ""
     req = Request(f"https://api.direct.yandex.ru/{live}v4/json/",
-                  data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                  data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
+                  headers={"Content-Type": "application/json; charset=UTF-8"})
     try:
         with build_opener(NoRedirect).open(req, timeout=25) as response:
             result = json.load(response)
@@ -98,7 +98,7 @@ def main():
     except (HTTPError, URLError, KeyError) as exc:
         print("search_volume_unavailable", type(exc).__name__, getattr(exc, "code", ""), flush=True)
     forecast_id = legacy("CreateNewForecast", {"Phrases": [f'"{p}"' for p in PHRASES], "GeoID": regions,
-        "Currency": "RUB", "AuctionBids": "Yes"})
+        "Currency": "RUB", "AuctionBids": "Yes", "CommonMinusWords": campaign["NegativeKeywords"]["Items"]})
     print("forecast_id", forecast_id, flush=True)
     for attempt in range(24):
         entries = legacy("GetForecastList")
