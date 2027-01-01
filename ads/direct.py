@@ -45,7 +45,7 @@ def prepare():
     search = {"BiddingStrategyType": "HIGHEST_POSITION",
               "PlacementTypes": {"SearchResults": "YES", "ProductGallery": "NO",
                                  "Maps": "NO", "SearchOrganizationList": "NO"}}
-    schedule = [", ".join([str(day)] + ["100" if 8 <= hour < 20 else "0"
+    schedule = [",".join([str(day)] + ["100" if 8 <= hour < 20 else "0"
                                         for hour in range(24)]) for day in range(1, 8)]
     campaign = {"Name": CFG["name"], "StartDate": "$START_DATE",
                 "TimeZone": "Europe/Moscow", "NegativeKeywords": {"Items": CFG["negative"]},
