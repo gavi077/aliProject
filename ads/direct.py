@@ -40,6 +40,8 @@ def creative(lines, maximum, size, word_max):
 def prepare():
     require(CFG["status"] == "LOCAL_DRAFT" and CFG["origin"] == "https://aliproject.ru",
             "Проверьте согласованный домен и статус")
+    require(0 < CFG["bid_rub"] <= CFG["max_bid_rub"] == 15,
+            "Ставка превышает согласованный предел 15 ₽")
     groups, phrases, ads, seen = [], [], [], set()
     # Placeholder strings are replaced by numeric IDs and budgets only after approval.
     search = {"BiddingStrategyType": "HIGHEST_POSITION",

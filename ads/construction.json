@@ -103,5 +103,6 @@
     "Нальчик и вся КБР"
   ],
   "daily_rub": 300,
-  "bid_rub": 10
+  "bid_rub": 10,
+  "max_bid_rub": 15
 }
