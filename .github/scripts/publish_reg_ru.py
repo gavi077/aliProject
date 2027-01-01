@@ -9,32 +9,63 @@ import ssl
 import subprocess
 import sys
 
-BASE = "ea946b5fdb0121867482632b8146b1b5477b1db0"
-RELEASE = "f1d3b07d2cb447ccdba7802a7a9a3641538541c8"
+# Only deploy public files. Never mirror deletions, dotfiles or private server data.
+EXCLUDE_DIRS = {"data", "logs", "log", "tmp", "backups", "backup", "private", "vendor",
+                "node_modules", "tests", "test", "docs", "uploads", "config", "secrets"}
+EXCLUDE_NAMES = {"config.php", "scope.local.php", ".env", "htaccess", "db.php", "install.php",
+                 "seed.php", "readme.txt", "upload_readme.txt"}
+PUBLIC_PHP = {"api/scope.php", "api/scope-lib.php", "api/alismart.php", "comments/api.php",
+              "og-router.php"}
+PUBLIC_TYPES = {".html", ".css", ".js", ".mjs", ".webp", ".jpg", ".jpeg", ".avif", ".gif",
+                ".png", ".ico", ".svg", ".mp4", ".webm", ".woff", ".woff2", ".webmanifest"}
+PUBLIC_OTHER = {"feed.xml", "sitemap.xml", "robots.txt", "llms.txt", "js/scope-config.json"}
+
+
+def excluded(name):
+    path = PurePosixPath(name)
+    if not name or path.is_absolute() or str(path) != name or ".." in path.parts:
+        return True
+    if any(part.startswith(".") or part.casefold() in EXCLUDE_DIRS for part in path.parts):
+        return True
+    if not re.fullmatch(r"[\w./-]+", name) or path.name.casefold() in EXCLUDE_NAMES:
+        return True
+    if name in PUBLIC_PHP or name in PUBLIC_OTHER:
+        return False
+    if re.match(r"(?:yandex_|google|bing|mailru|[a-f0-9]{24,}\.html)", path.name, re.I):
+        return True
+    if re.search(r"(?:^|[./_-])(?:config|local|secret[s]?|token[s]?|password|env|backup|bak|old|log|private)(?:[./_-]|$)", name, re.I):
+        return True
+    return path.suffix.lower() not in PUBLIC_TYPES
 
 
 def git(*args):
     return subprocess.check_output(["git", *args])
 
 
-def changes():
-    if git("diff", "--name-only", RELEASE, "HEAD", "--", "site/"):
-        sys.exit("The release is stale. Review the new changes first.")
-    rows = git("diff", "--name-status", "--no-renames", BASE, RELEASE, "--", "site/").decode().splitlines()
-    result = {}
-    for row in rows:
-        kind, path = row.split("\t")
-        name = path.removeprefix("site/")
-        file = PurePosixPath(name)
-        if (kind not in {"M", "A"} or not re.fullmatch(r"[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*", name)
-                or ".." in name or name.startswith(".") or "/." in name and name != "api/.htaccess"
-                or (name.startswith("api/") and name not in {"api/.htaccess", "api/scope-lib.php", "api/scope.php"})):
-            sys.exit("Unexpected path in release.")
-        old = git("show", BASE + ":" + path) if kind == "M" else None
-        result[str(file)] = (old, git("show", RELEASE + ":" + path))
-    if not result.get("index.html", (None,))[0]:
+def changes(base, release):
+    def tree(ref):
+        data = git("ls-tree", "-rz", ref, "--", "site/")
+        entries = {}
+        for item in data.split(b"\0"):
+            if not item:
+                continue
+            info, path = item.split(b"\t", 1)
+            mode, kind, sha = info.split()
+            path = path.decode().removeprefix("site/")
+            if mode in (b"100644", b"100755") and kind == b"blob" and not excluded(path):
+                entries[path] = sha.decode()
+        return entries
+
+    old, new = tree(base), tree(release)
+    if "index.html" not in old or "index.html" not in new:
         sys.exit("Missing reference index.")
-    return result
+    files = {}
+    for name, sha in new.items():
+        # Check the document root even for a release with no changed HTML.
+        if name == "index.html" or sha != old.get(name):
+            previous = git("cat-file", "blob", old[name]) if name in old else None
+            files[name] = (previous, git("cat-file", "blob", sha))
+    return files
 
 
 class HostingFTP(FTP_TLS):
@@ -99,7 +130,7 @@ def publish(ftp, files, write):
     ftp.cwd("/")
     present = inventory(ftp, files)
     queue = []
-    # The BASE commit is the backup, but only when it matches byte for byte.
+    # The prior commit is the backup only when it matches byte for byte.
     for path in sorted(files, key=lambda n: (n != "index.html", n)):
         old, new = files[path]
         ftp.phase = "verify " + path
@@ -154,7 +185,10 @@ def publish(ftp, files, write):
 
 
 def main():
-    files = changes()
+    base = os.environ.get("BASE_SHA", "")
+    if not re.fullmatch("[0-9a-f]{40}", base):
+        sys.exit("Provide a valid last deployed BASE_SHA.")
+    files = changes(base, "HEAD")
     host, user, password = (os.getenv(key) for key in ("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD"))
     if not all([host, user, password]):
         sys.exit("Missing REG.RU credentials.")
@@ -164,8 +198,8 @@ def main():
         ftp.login(user, password)
         ftp.prot_p()
         try:
-            publish(ftp, files, os.getenv("OPERATION") == "publish")
-        except Exception as exc:
+            publish(ftp, files, sys.argv[1:] == ["--publish"])
+        except Exception:
             print("Phase:", ftp.phase, flush=True)
             raise
 

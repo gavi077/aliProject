@@ -1,0 +1,44 @@
+name: Publish site to REG.RU
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: aliproject-reg-ru
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find the last successful manual deployment on main
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          endpoint="repos/$GITHUB_REPOSITORY/actions/workflows/deploy-to-regru.yml/runs"
+          base=$(gh api "$endpoint?branch=main&event=workflow_dispatch&status=success&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // ""')
+          # First deployment through this workflow follows the verified REG.RU release.
+          base=${base:-f1d3b07d2cb447ccdba7802a7a9a3641538541c8}
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$base" "$GITHUB_SHA"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Verify and transfer public changes under site/ via FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BASE_SHA: ${{ steps.previous.outputs.base }}
+        run: python3 .github/scripts/publish_reg_ru.py --publish
