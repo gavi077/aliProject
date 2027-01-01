@@ -101,7 +101,7 @@ def statistics(start, end):
 
 def main():
     parser = argparse.ArgumentParser(description="Read-only Yandex Direct API v5 client")
-    parser.add_argument("action", choices=["check", "campaigns", "ads", "keywords", "adgroups", "statistics"])
+    parser.add_argument("action", choices=["check", "limits", "campaigns", "ads", "keywords", "adgroups", "statistics"])
     parser.add_argument("--from-date", default=(date.today() - timedelta(days=30)).isoformat())
     parser.add_argument("--to-date", default=date.today().isoformat())
     args = parser.parse_args()
@@ -109,6 +109,12 @@ def main():
         if args.action == "check":
             result = request("clients", {"FieldNames": ["Currency"]})
             print(json.dumps({"connected": True, "clients": len(result.get("Clients", []))}))
+        elif args.action == "limits":
+            clients = request("clients", {"FieldNames": ["Currency"]}).get("Clients", [])
+            currencies = request("dictionaries", {"DictionaryNames": ["Currencies"]}).get("Currencies", [])
+            print(json.dumps({"client_currencies": [c["Currency"] for c in clients],
+                              "currencies": [c for c in currencies if c.get("Currency") in
+                                             {a["Currency"] for a in clients}]}, ensure_ascii=False))
         elif args.action == "statistics":
             date.fromisoformat(args.from_date)
             date.fromisoformat(args.to_date)
