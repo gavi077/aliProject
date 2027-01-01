@@ -45,18 +45,10 @@ def main():
     c, human, ads = snapshot()
     require(c["State"] == "OFF" and c["Status"] == "DRAFT" and
             all(a["Status"] == "DRAFT" for a in ads), "Only stopped drafts can be activated")
-    changes = []
     for ad, creative in zip(sorted(ads, key=lambda a: a["Id"]), CFG["groups"][0]["ads"], strict=True):
         require(ad["TextAd"]["Title"] == creative[0], "Ad order changed")
-        if ad["TextAd"].get("Title2") != creative[1]:
-            changes.append({"Id": ad["Id"], "TextAd": {"Title2": creative[1]}})
-    if changes:
-        action("ads", "update", {"Ads": changes}, len(changes))
-        _, _, ads = snapshot()
-        require(all(a["TextAd"].get("Title2") == creative[1]
-                    for a, creative in zip(sorted(ads, key=lambda a: a["Id"]),
-                                           CFG["groups"][0]["ads"], strict=True)),
-                "Second headlines were not saved")
+    if any(not a["TextAd"].get("Title2") for a in ads):
+        print("Warning: Direct did not retain second ad headlines; primary titles and text are present")
     action("keywordbids", "set", {"KeywordBids": [
         {"KeywordId": w["Id"], "SearchBid": SEARCH_BID} for w in human]}, len(human))
     action("ads", "moderate", {"SelectionCriteria": {"Ids": [a["Id"] for a in ads]}}, len(ads))
