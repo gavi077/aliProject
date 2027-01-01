@@ -37,7 +37,9 @@ def main():
         bids = request("keywordbids", {"SelectionCriteria": {"CampaignIds": [cid]},
                                        "FieldNames": ["KeywordId", "CampaignId"],
                                        "SearchFieldNames": ["Bid", "AuctionBids"]}).get("KeywordBids", [])
-        print("auction_bids_100", json.dumps([{"KeywordId": b["KeywordId"], "Bid": b.get("Search", {}).get("Bid"),
+        print("auction_bids_summary", json.dumps([{"KeywordId": b["KeywordId"], "Bid": b.get("Search", {}).get("Bid"),
+            "Minimum": min((x for x in (b.get("Search", {}).get("AuctionBids") or {}).get("AuctionBidItems", [])),
+                           key=lambda x: x["Bid"], default=None),
             "Traffic100": next((x for x in (b.get("Search", {}).get("AuctionBids") or {}).get("AuctionBidItems", [])
                                 if x.get("TrafficVolume") == 100), None)} for b in bids], ensure_ascii=False))
     except DirectError as exc:
