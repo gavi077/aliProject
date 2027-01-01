@@ -26,10 +26,13 @@ def main():
     words = request("keywords", {"SelectionCriteria": {"CampaignIds": [cid]},
                                   "FieldNames": ["Id", "Keyword", "AdGroupId", "CampaignId", "State"]}).get("Keywords", [])
     print("keywords", json.dumps(words, ensure_ascii=False))
-    ads = request("ads", {"SelectionCriteria": {"CampaignIds": [cid]},
-                          "FieldNames": ["Id", "AdGroupId", "CampaignId", "State", "Status", "Type"],
-                          "TextAdFieldNames": ["Title", "Title2", "Text", "Href", "SitelinkSetId", "AdExtensionIds"]}).get("Ads", [])
-    print("ads", json.dumps(ads, ensure_ascii=False))
+    try:
+        ads = request("ads", {"SelectionCriteria": {"CampaignIds": [cid]},
+                              "FieldNames": ["Id", "AdGroupId", "CampaignId", "State", "Status", "Type"],
+                              "TextAdFieldNames": ["Title", "Title2", "Text", "Href", "SitelinkSetId", "AdExtensionIds"]}).get("Ads", [])
+        print("ads", json.dumps(ads, ensure_ascii=False))
+    except DirectError as exc:
+        print("ads_details_unavailable", str(exc))
     try:
         bids = request("keywordbids", {"SelectionCriteria": {"CampaignIds": [cid]},
                                        "FieldNames": ["KeywordId", "CampaignId"],
