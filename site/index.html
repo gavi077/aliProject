@@ -2781,7 +2781,7 @@ body.awards-open{overflow:hidden !important;}
 <link rel="stylesheet" href="css/project-display.css?v=2"/>
 <link rel="stylesheet" href="css/scope.css?v=2"/>
 <script defer src="js/project-display.js"></script>
-<script defer src="js/scope.js?v=2"></script>
+<script defer src="js/scope.js?v=3"></script>
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -2793,7 +2793,8 @@ body.awards-open{overflow:hidden !important;}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112015022', 'ym');
 
-    ym(112015022, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    window.ALI_METRIKA_ID = 112015022;
+    ym(window.ALI_METRIKA_ID, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img alt="" src="https://mc.yandex.ru/watch/112015022" style="position:absolute; left:-9999px;"/></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -7336,7 +7337,7 @@ window.ALIComments={mount,refreshAll:mountComments};
  setInterval(()=>{i=(i+1)%tips.length;el.textContent=tips[i]},6500);
 })();
 </script>
-<script id="aliproject-growth-v3-script">(function(){function goal(n,p){try{if(window.ALI_METRIKA_ID&&typeof ym==='function')ym(window.ALI_METRIKA_ID,'reachGoal',n,p||{});if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.includes('wa.me/'))goal('whatsapp_click');else if(h.startsWith('tel:'))goal('phone_click');else if(h.startsWith('mailto:'))goal('email_click');else if(h.includes('services/'))goal('service_page_click',{href:h});else if(h.includes('knowledge/'))goal('knowledge_click',{href:h})},true);var f=document.getElementById('projectBriefForm');if(f)f.addEventListener('submit',function(e){e.preventDefault();
+<script id="aliproject-growth-v3-script">(function(){function goal(n,p){try{if(window.ALI_METRIKA_ID&&typeof ym==='function')ym(window.ALI_METRIKA_ID,'reachGoal',n,p||{});if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}}document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.includes('wa.me/'))goal('whatsapp_click');else if(h.startsWith('https://t.me/'))goal('telegram_click');else if(h.startsWith('tel:'))goal('phone_click');else if(h.startsWith('mailto:'))goal('email_click');else if(h.includes('services/'))goal('service_page_click',{href:h});else if(h.includes('knowledge/'))goal('knowledge_click',{href:h})},true);var f=document.getElementById('projectBriefForm');if(f)f.addEventListener('submit',function(e){e.preventDefault();
       if (typeof window.ym === 'function') { try { window.ym(112015022, 'reachGoal', 'object_brief_submit'); } catch (err) {} }var d=new FormData(f),lines=['Здравствуйте, хочу обсудить объект через ALIProject.'];[['Объект','object'],['Город','city'],['Этап','stage'],['Направление','direction'],['Задача','task'],['Имя','name']].forEach(function(x){var v=(d.get(x[1])||'').toString().trim();if(v)lines.push(x[0]+': '+v)});var waUrl='https://wa.me/79287001057?text='+encodeURIComponent(lines.join('\n'));
 var moved=false;
 function goWhatsApp(){if(moved)return;moved=true;window.location.href=waUrl;}
@@ -7385,16 +7386,28 @@ setTimeout(goWhatsApp,1800)})})();</script>
   }
   function applyMeta(){
     const u=new URL(location.href);u.hash='';
+    // Campaign parameters belong in the address bar only.
+    for(const key of [...u.searchParams.keys()]){
+      if(isTracking(key)) u.searchParams.delete(key);
+    }
     canonicalEl().href=u.origin+u.pathname+u.search;
     const title=routeTitle();
     document.title=(title==='ALI PROJECT DEVELOPMENT'?title:title+' | ALIProject');
     const d=metaDescription();
-    if(d && location.search) d.content='ALIProject: '+title+'. Прямой раздел сайта с отдельным постоянным URL.';
+    if(d && u.search) d.content='ALIProject: '+title+'. Прямой раздел сайта с отдельным постоянным URL.';
     let og=document.querySelector('meta[property="og:url"]');
     if(!og){og=document.createElement('meta');og.setAttribute('property','og:url');document.head.appendChild(og);}
     og.content=u.origin+u.pathname+u.search;
   }
-  function routeUrl(key,value){return '?'+encodeURIComponent(key)+'='+encodeURIComponent(value);}
+  function isTracking(key){return /^(?:yclid$|utm_)/i.test(key);}
+  function routeUrl(key,value){
+    const next=new URLSearchParams([[key,value]]);
+    for(const [k,v] of new URLSearchParams(location.search)){
+      if(isTracking(k)) next.append(k,v);
+    }
+    return '?'+next.toString();
+  }
+  window.aliRouteUrl=routeUrl;
   function pushRoute(key,value){
     const q=routeUrl(key,value);
     if(location.search!==q) history.pushState({aliRoute:true},'',q);
@@ -7510,7 +7523,7 @@ setTimeout(goWhatsApp,1800)})})();</script>
     if(!a)return;
     e.preventDefault();
     const slug=a.getAttribute('data-development-link');
-    history.pushState({aliDevelopment:true},'', '?development='+encodeURIComponent(slug));
+    history.pushState({aliDevelopment:true},'', window.aliRouteUrl('development',slug));
     openCatalogForDevelopment(slug);
     const title=titles[slug]||'Разработка';
     document.title=title+' | ALIProject';
@@ -7596,7 +7609,7 @@ setTimeout(goWhatsApp,1800)})})();</script>
   const modal=document.getElementById('awardsModal');
   const light=document.getElementById('awardLightbox');
   const awards={1:{title:'Благодарность Председателя Парламента КБР',desc:'За существенный вклад в развитие строительной отрасли. Нальчик, 23 сентября 2020 года.',img:'images/awards/award-01.jpg'},2:{title:'Почётная грамота Нальчикской городской электросетевой компании',desc:'За добросовестный труд, высокие показатели в работе и профессиональные достижения. Нальчик, 2010 год.',img:'images/awards/award-02.jpg'},3:{title:'Грамота КБРОО «Точка опоры»',desc:'За активное участие в проектах по профилактике девиантного поведения в молодёжной среде.',img:'images/awards/award-03.jpg'},4:{title:'Благодарность КБРОО «Патриот»',desc:'За безвозмездную помощь в реализации социально значимых общественных проектов. 2023 год.',img:'images/awards/award-04.jpg'},5:{title:'Благодарность «Института проблем молодёжи»',desc:'За активное участие в реализации социально значимых проектов. 2024 год.',img:'images/awards/award-05.jpg'},6:{title:'Благодарность «Волонтёрского центра»',desc:'За всестороннюю поддержку проектов, направленных на патриотическое воспитание молодёжи Кабардино-Балкарской Республики. 2024 год.',img:'images/awards/award-06.jpg'},7:{title:'Благодарность «Института гражданских инициатив»',desc:'За всестороннюю поддержку и содействие в реализации социально значимых программ и проектов. 2024 год.',img:'images/awards/award-07.jpg'},8:{title:'Сертификат Центра культурного развития Нальчика',desc:'За вклад в реализацию культурных инициатив на территории Кабардино-Балкарской Республики.',img:'images/awards/award-08.jpg'},9:{title:'Благодарность Международной мастерской писателей СКФО',desc:'За помощь в организации и проведении мероприятий Международной мастерской писателей Северо-Кавказского федерального округа. Нальчик, 2023 год.',img:'images/awards/award-09.jpg'},10:{title:'Сертификат ITV: системы безопасности и видеонаблюдения',desc:'Подтверждение прохождения курса по построению систем безопасности и видеонаблюдения на основе программно-аппаратного комплекса «Интеллект», 23-25 мая 2011 года.',img:'images/awards/award-10.jpg'}};
-  function openAwards(push){if(!modal)return;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('awards-open');if(push && history.pushState)history.pushState(null,'','?awards=1');}
+  function openAwards(push){if(!modal)return;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('awards-open');if(push && history.pushState)history.pushState(null,'',window.aliRouteUrl('awards','1'));}
   function closeAwards(){if(!modal)return;modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('awards-open');}
   function openAward(n){const a=awards[n];if(!a||!light)return;light.querySelector('img').src=a.img;light.querySelector('img').alt=a.title;light.querySelector('h4').textContent=a.title;light.querySelector('p').textContent=a.desc;light.classList.add('is-open');light.setAttribute('aria-hidden','false');document.body.classList.add('awards-open');}
   function closeAward(){if(!light)return;light.classList.remove('is-open');light.setAttribute('aria-hidden','true');const im=light.querySelector('img');if(im)im.removeAttribute('src');if(!modal.classList.contains('is-open'))document.body.classList.remove('awards-open');}

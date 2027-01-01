@@ -315,6 +315,10 @@
         contact.reset();
         finish.querySelector('[data-back]').hidden = true;
         delivery.textContent = 'Заявка отправлена. Спасибо! Карточку можно сохранить в PDF.';
+        // Keep contact details and the specification out of analytics.
+        try {
+          if (window.ALI_METRIKA_ID) window.ym?.(window.ALI_METRIKA_ID, 'reachGoal', 'scope_request_sent');
+        } catch { /* A blocked counter must not interfere with delivery. */ }
         try { sessionStorage.removeItem(storage); } catch { /* Optional storage. */ }
       } else if (status === 403) {
         ticket = null;
