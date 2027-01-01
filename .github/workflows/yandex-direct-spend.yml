@@ -1,0 +1,36 @@
+name: Read Yandex Direct spend and search queries
+
+on:
+  workflow_dispatch:
+    inputs:
+      campaign_id:
+        description: Campaign ID
+        type: string
+        default: '718253071'
+      from_date:
+        description: Start date YYYY-MM-DD (optional)
+        type: string
+      to_date:
+        description: End date YYYY-MM-DD (optional)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read spend and actual queries
+        env:
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN }}
+          CAMPAIGN_ID: ${{ inputs.campaign_id }}
+          FROM_DATE: ${{ inputs.from_date }}
+          TO_DATE: ${{ inputs.to_date }}
+        run: |
+          args=(--campaign-id "$CAMPAIGN_ID")
+          if [ -n "$FROM_DATE" ]; then args+=(--from-date "$FROM_DATE"); fi
+          if [ -n "$TO_DATE" ]; then args+=(--to-date "$TO_DATE"); fi
+          python3 .github/scripts/yandex_direct_spend.py "${args[@]}"
