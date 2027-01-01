@@ -66,6 +66,14 @@ async function test(browser) {
   await el('#projects .project-card').first().getByText('Открыть портфолио').click();
   const ranges = el('#objects-mkd [data-comparison] input');
   assert.equal(await ranges.count(), 6);
+  // A moving range alone does not mean the drawing is visible above the photo.
+  assert.ok(await ranges.evaluateAll(inputs => inputs.every(input => {
+    const stage = input.parentElement;
+    const layer = selector => Number(getComputedStyle(stage.querySelector(selector)).zIndex);
+    return layer('.comparison-plan') > layer(':scope > img') &&
+      layer('.comparison-tag') > layer('.comparison-plan') &&
+      layer('input') > layer('.comparison-handle');
+  })));
   const range = ranges.first();
   await range.press('ArrowRight');
   assert.equal(await range.inputValue(), '51');

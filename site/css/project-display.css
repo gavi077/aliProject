@@ -98,6 +98,7 @@
   position: relative;
   isolation: isolate;
   height: auto;
+  min-height: 0;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #fafbfd;
@@ -109,15 +110,22 @@
   height: 100%;
   margin: 0;
 }
-#objects-mkd .comparison-stage img { object-fit: fill; }
+#objects-mkd .comparison-stage img {
+  /* Override the legacy portfolio photo layer inside this isolated stack. */
+  z-index: 0;
+  object-fit: fill;
+  pointer-events: none;
+}
 .comparison-plan {
   position: absolute;
+  z-index: 1;
   inset: 0;
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
   background: #fff;
 }
 .comparison-stage::after, .comparison-handle {
   position: absolute;
+  z-index: 2;
   left: var(--split);
   transform: translateX(-50%);
   background: #fff;
@@ -125,13 +133,13 @@
 }
 .comparison-stage::after { content: ""; top: 0; bottom: 0; width: 2px; box-shadow: 0 0 0 1px #273749; }
 .comparison-handle {
-  z-index: 1; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%;
+  z-index: 3; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%;
   font: 700 22px/44px var(--ap-mono); text-align: center; color: #142437; box-shadow: 0 2px 9px #0005;
 }
 .comparison-stage input {
-  appearance: none; padding: 0; border: 0; opacity: 0; z-index: 2; cursor: ew-resize; touch-action: pan-y;
+  -webkit-appearance: none; appearance: none; padding: 0; border: 0; opacity: 0; z-index: 4; cursor: ew-resize; touch-action: pan-y;
 }
-.comparison-stage input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.comparison-stage input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 100%; }
 .comparison-stage input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
 .comparison-stage:focus-within { outline: 3px solid #d78516; outline-offset: -3px; }
 .comparison-stage:has(input:disabled) {
@@ -140,7 +148,7 @@
 .comparison-stage:has(input:disabled) :is(.comparison-tag, .comparison-handle),
 .comparison-stage:has(input:disabled)::after { display: none; }
 .comparison-tag {
-  position: absolute; top: 10px; pointer-events: none; padding: 4px 8px; border-radius: 5px;
+  position: absolute; z-index: 2; top: 10px; pointer-events: none; padding: 4px 8px; border-radius: 5px;
   background: #112135; color: #fff; font: 600 11px/1.4 var(--ap-mono);
 }
 .comparison-tag:first-of-type { left: 10px; }
