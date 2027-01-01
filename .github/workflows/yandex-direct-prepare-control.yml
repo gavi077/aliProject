@@ -1,0 +1,29 @@
+name: Prepare paused construction supervision test
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First full day in Moscow time (YYYY-MM-DD)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yandex-direct-718253071
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save settings while campaign stays suspended
+        working-directory: ads
+        env:
+          YANDEX_DIRECT_TOKEN: ${{ secrets.YANDEX_DIRECT_TOKEN }}
+          START_DATE: ${{ inputs.start }}
+        run: python3 prepare_control_experiment.py "$START_DATE"
