@@ -29,7 +29,7 @@ def main():
     try:
         ads = request("ads", {"SelectionCriteria": {"CampaignIds": [cid]},
                               "FieldNames": ["Id", "AdGroupId", "CampaignId", "State", "Status", "Type"],
-                              "TextAdFieldNames": ["Title", "Title2", "Text", "Href", "SitelinkSetId", "AdExtensionIds"]}).get("Ads", [])
+                              "TextAdFieldNames": ["Title", "Title2", "Text", "Href", "SitelinkSetId", "AdExtensions"]}).get("Ads", [])
         print("ads", json.dumps(ads, ensure_ascii=False))
     except DirectError as exc:
         print("ads_details_unavailable", str(exc))
@@ -37,7 +37,9 @@ def main():
         bids = request("keywordbids", {"SelectionCriteria": {"CampaignIds": [cid]},
                                        "FieldNames": ["KeywordId", "CampaignId"],
                                        "SearchFieldNames": ["Bid", "AuctionBids"]}).get("KeywordBids", [])
-        print("auction_bids", json.dumps(bids, ensure_ascii=False))
+        print("auction_bids_100", json.dumps([{"KeywordId": b["KeywordId"], "Bid": b.get("Search", {}).get("Bid"),
+            "Traffic100": next((x for x in (b.get("Search", {}).get("AuctionBids") or {}).get("AuctionBidItems", [])
+                                if x.get("TrafficVolume") == 100), None)} for b in bids], ensure_ascii=False))
     except DirectError as exc:
         print("auction_bids_unavailable", str(exc))
 
