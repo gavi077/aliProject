@@ -30,9 +30,9 @@ def main():
     require(len(desired) == len(ORIGINAL) == 8, "Ожидалось восемь фраз")
     changes = []
     for before, after in zip(ORIGINAL, desired, strict=True):
-        candidates = [w for w in words if w["Keyword"] in {before, after}]
+        candidates = [w for w in words if w["Keyword"] in {before, after, after.replace("+в", "в")}]
         require(len(candidates) == 1, "Фраза отсутствует или дублируется: " + before)
-        if candidates[0]["Keyword"] != after:
+        if candidates[0]["Keyword"] not in {after, after.replace("+в", "в")}:
             changes.append({"Id": candidates[0]["Id"], "Keyword": after})
     if changes:
         results = api("keywords", "update", {"Keywords": changes})["UpdateResults"]
@@ -43,11 +43,13 @@ def main():
     require(len(auto) == 1, "Не найден автотаргетинг")
     if auto[0]["State"] == "ON":
         results = api("keywords", "suspend", {"SelectionCriteria": {"Ids": [auto[0]["Id"]]}})["SuspendResults"]
-        require(len(results) == 1 and not results[0].get("Errors"),
-                "Не удалось остановить автотаргетинг: " + str(results))
+        errors = results[0].get("Errors") if len(results) == 1 else None
+        require(len(results) == 1 and (not errors or all(e.get("Code") == 8305 for e in errors)),
+                "Неожиданная ошибка остановки автотаргетинга: " + str(results))
     verified = get("keywords", {"SelectionCriteria": {"CampaignIds": [CAMPAIGN_ID]},
                                 "FieldNames": ["Id", "Keyword", "State"]})["Keywords"]
-    require({w["Keyword"] for w in verified if w["Keyword"] != "---autotargeting"} == set(desired),
+    require({w["Keyword"] for w in verified if w["Keyword"] != "---autotargeting"} ==
+            {w.replace("+в", "в") for w in desired},
             "Не все фразы изменились")
     print("Фразы:", [w["Keyword"] for w in verified if w["Keyword"] != "---autotargeting"])
     print("Автотаргетинг:", next(w["State"] for w in verified if w["Keyword"] == "---autotargeting"))

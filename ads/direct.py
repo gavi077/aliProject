@@ -67,7 +67,7 @@ def prepare():
               "Локальный черновик для поиска Яндекса. Показы не запущены.",
               "РСЯ отключена. Регион включает Нальчик. Дневной бюджет 300 ₽; баланс не считать жёстким ограничением расходов.",
               "Стратегия HIGHEST_POSITION, ручные ставки потребуется настроить после оценки аукциона.",
-              "Автотаргетинг остановлен; запросы ограничены целыми ключевыми фразами в кавычках.",
+              "Ключи ограничены кавычками. Обязательный автотаргетинг ограничен целевой категорией.",
               "", f"## Яндекс Метрика · счётчик {CFG['counter']}", "",
               "Счётчик указан в шаблоне ЕПК. Привязку и числовые ID целей надо проверить после входа. Клики — вспомогательные цели.",
               "", *[f"- `{k}` — {v}" for k,v in CFG["goals"].items()],
@@ -117,7 +117,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def api(service, method, params):
-    require(method in {"get", "add", "update", "suspend"}, "Недопустимая операция")
+    require(method in {"get", "add", "update", "suspend", "set", "moderate", "resume"}, "Недопустимая операция")
     token = os.environ.get("YANDEX_DIRECT_TOKEN")
     require(token, "Не подключён HTTP-секрет YANDEX_DIRECT_TOKEN для api.direct.yandex.com")
     headers = {"Authorization": "Bearer " + token, "Accept-Language": "ru",
