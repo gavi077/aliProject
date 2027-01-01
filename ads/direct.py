@@ -131,7 +131,9 @@ def api(service, method, params):
     with build_opener(NoRedirect).open(request, timeout=25) as response:
         body = json.load(response)
     if "error" in body:
-        raise ValueError(f'Ошибка Директа {body["error"].get("error_code")}. Проверьте доступ приложения.')
+        error = body["error"]
+        detail = str(error.get("error_detail", "")).replace(token, "[REDACTED]")
+        raise ValueError(f'Ошибка Директа {service}.{method} {error.get("error_code")}: {detail[:500]}')
     return body["result"]
 
 

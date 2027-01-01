@@ -32,7 +32,8 @@ def campaign():
 
 def keywords():
     return get("keywords", {"SelectionCriteria": TARGET,
-        "FieldNames": ["Id", "Keyword", "State", "AutotargetingSettings"]})["Keywords"]
+        "FieldNames": ["Id", "Keyword", "State"],
+        "AutotargetingSettingsCategoriesFieldNames": ["Exact", "Narrow", "Alternative", "Accessory", "Broader"]})["Keywords"]
 
 
 def ads():
